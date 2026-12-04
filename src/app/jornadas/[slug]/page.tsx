@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { getJornadas, getJornadaBySlug } from "@/lib/sanity";
 
 export const revalidate = 300;
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+import site from "@/data/site.json";
+
+const siteUrl = site.url;
 
 export async function generateStaticParams() {
   const eventos = await getJornadas();
