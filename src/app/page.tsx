@@ -4,8 +4,6 @@ import jornadas from "@/data/jornadas.json";
 import { Jornada } from "@/lib/types";
 
 const eventos = jornadas as Jornada[];
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
-
 export const metadata: Metadata = {
   title: "Jornadas gastronómicas en Asturias este fin de semana | Agenda",
   description: "Descubre qué jornadas gastronómicas hay este fin de semana en Asturias: fechas, concejos, platos protagonistas y toda la información para organizar tu escapada.",
