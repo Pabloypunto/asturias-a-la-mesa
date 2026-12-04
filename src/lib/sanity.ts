@@ -5,7 +5,7 @@ export const sanityClient = createClient({
   projectId: "0klidosb",
   dataset: "production",
   apiVersion: "2026-12-04",
-  useCdn: true,
+  useCdn: false,
 });
 
 const jornadaProjection = `
