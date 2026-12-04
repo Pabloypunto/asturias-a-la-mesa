@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import jornadas from "@/data/jornadas.json";
-import { Jornada } from "@/lib/types";
+import { getJornadas } from "@/lib/sanity";
 
-export const dynamic = "force-dynamic";
-const eventos = jornadas as Jornada[];
+export const revalidate = 300;
 const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
 export const metadata: Metadata = {
   title: "Calendario de jornadas gastronómicas en Asturias",
   description: "Consulta el calendario anual de jornadas gastronómicas en Asturias. Selecciona un mes para ver las fechas, localidades y detalles de cada cita.",
@@ -21,7 +20,8 @@ function monthHref(month: number, year: number) {
   return `/calendario/${meses[month]}-${year}/`;
 }
 
-export default function CalendarioPage() {
+export default async function CalendarioPage() {
+  const eventos = await getJornadas();
   const now = new Date();
   const year = now.getFullYear();
   const monthActual = now.getMonth();
