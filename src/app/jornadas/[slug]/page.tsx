@@ -35,7 +35,14 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
   const [evento, eventos] = await Promise.all([getJornadaBySlug(slug), getJornadas()]);
   if (!evento) notFound();
 
-  const relacionadas = eventos.filter(e => e.slug !== evento.slug && (e.concejo === evento.concejo || e.comarca === evento.comarca)).slice(0, 3);
+  const relacionadas = eventos
+    .filter(e => e.slug !== evento.slug)
+    .sort((a, b) => {
+      const relevancia = (e: typeof evento) =>
+        e.concejo && e.concejo === evento.concejo ? 0 :
+        e.comarca && e.comarca === evento.comarca ? 1 : 2;
+      return relevancia(a) - relevancia(b) || a.fecha_inicio.localeCompare(b.fecha_inicio);
+    });
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Event",
     name: evento.nombre, description: evento.descripcion || evento.descripcion_corta,
@@ -121,8 +128,23 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
     </div>
 
     {relacionadas.length > 0 && <section className="detail-related">
-      <div><span className="eyebrow">CERCA DE AQUÍ</span><h2>También puede interesarte</h2></div>
-      <div className="detail-related-list">{relacionadas.map(e => <Link key={e.slug} href={`/jornadas/${e.slug}/`}><span>{e.localidad} · {e.comarca}</span><strong>{e.nombre}</strong><i>↗</i></Link>)}</div>
+      <div className="detail-related-heading">
+        <div><span className="eyebrow">SIGUE DESCUBRIENDO</span><h2>Otras jornadas gastronómicas</h2><p>Más citas para seguir recorriendo Asturias a través de su gastronomía.</p></div>
+        <Link className="detail-related-all" href="/jornadas-gastronomicas/">Ver todas las jornadas ↗</Link>
+      </div>
+      <div className="detail-related-track" aria-label="Otras jornadas gastronómicas">
+        {relacionadas.map(e => <article className="detail-related-card" key={e.slug}>
+          <Link className="detail-related-card-link" href={`/jornadas/${e.slug}/`}>
+            {e.imagen ? <div className="detail-related-image"><img src={e.imagen} alt={e.producto_protagonista || e.nombre} loading="lazy" /></div> : <div className="detail-related-placeholder"><strong>{String(new Date(e.fecha_inicio + "T00:00:00").getDate()).padStart(2, "0")}</strong><span>{new Date(e.fecha_inicio + "T00:00:00").toLocaleDateString("es-ES", { month: "long" })}</span></div>}
+            <div className="detail-related-card-content">
+              <span>{e.localidad}{e.concejo && e.concejo !== e.localidad ? ` · ${e.concejo}` : ""}</span>
+              <strong>{e.nombre}</strong>
+              <small>{formatDate(e.fecha_inicio)} — {formatDate(e.fecha_fin)}</small>
+              <i aria-hidden="true">↗</i>
+            </div>
+          </Link>
+        </article>)}
+      </div>
     </section>}
     <footer className="detail-footer-links"><Link href="/jornadas-gastronomicas/">← Volver a todas las jornadas</Link><Link href="/calendario/">Ver calendario de Asturias ↗</Link></footer>
   </article>;
