@@ -1,7 +1,17 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import jornadas from "@/data/jornadas.json";
 import { Jornada } from "@/lib/types";
 
 const eventos = jornadas as Jornada[];
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+
+export const metadata: Metadata = {
+  title: "Jornadas gastronómicas en Asturias este fin de semana | Agenda",
+  description: "Descubre qué jornadas gastronómicas hay este fin de semana en Asturias: fechas, concejos, platos protagonistas y toda la información para organizar tu escapada.",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true }
+};
 
 function getWeekendRange() {
   const today = new Date();
@@ -16,13 +26,17 @@ function getWeekendRange() {
   return { start: saturday, end: sunday };
 }
 
+function formatDate(date: string) {
+  return new Date(date + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" });
+}
+
 export default function HomePage() {
   const { start, end } = getWeekendRange();
   const finDeSemana = eventos.filter((evento) => {
     const inicio = new Date(evento.fecha_inicio + "T00:00:00");
     const fin = new Date(evento.fecha_fin + "T23:59:59");
     return inicio <= end && fin >= start;
-  });
+  }).sort((a,b) => a.fecha_inicio.localeCompare(b.fecha_inicio));
 
   return (
     <>
@@ -31,7 +45,7 @@ export default function HomePage() {
           <span className="eyebrow">AGENDA GASTRONÓMICA DE ASTURIAS</span>
           <h1>Asturias,<br /><em>servida en la mesa.</em></h1>
           <p>Las jornadas gastronómicas que merecen una escapada. Descubre qué se cocina en Asturias y dónde disfrutarlo.</p>
-          <a className="text-link hero-link" href="/jornadas-gastronomicas/">Explorar jornadas <span aria-hidden="true">↗</span></a>
+          <Link className="text-link hero-link" href="/jornadas-gastronomicas/">Explorar jornadas <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="hero-note"><span>01</span><span>Descubre<br />el sabor de aquí</span></div>
       </section>
@@ -40,11 +54,10 @@ export default function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow">PLANES CON SABOR</span>
-            <h2>Este fin de semana</h2>
+            <h2>Jornadas gastronómicas este fin de semana</h2>
           </div>
           <span className="section-aside">Lo que se cuece en Asturias</span>
         </div>
-
         {finDeSemana.length > 0 ? (
           <div className="event-grid">
             {finDeSemana.map((evento) => (
@@ -52,9 +65,9 @@ export default function HomePage() {
                 <div className="event-card-image" aria-hidden="true"><span>ASTURIAS A LA MESA</span></div>
                 <div className="event-card-content">
                   <span className="event-location">{evento.localidad}{evento.concejo ? ` · ${evento.concejo}` : ""}</span>
-                  <h3><a href={`/jornadas/${evento.slug}/`}>{evento.nombre}</a></h3>
+                  <h3><Link href={`/jornadas/${evento.slug}/`}>{evento.nombre}</Link></h3>
                   <p>{evento.descripcion_corta}</p>
-                  <span className="event-dates">{evento.fecha_inicio} — {evento.fecha_fin}</span>
+                  <span className="event-dates">{formatDate(evento.fecha_inicio)} — {formatDate(evento.fecha_fin)}</span>
                 </div>
               </article>
             ))}
@@ -64,9 +77,10 @@ export default function HomePage() {
             <span className="empty-icon">✳</span>
             <h3>Estamos preparando la próxima agenda.</h3>
             <p>Estamos recopilando y verificando las próximas jornadas gastronómicas de Asturias. Vuelve pronto para descubrir nuevos planes.</p>
-            <a className="text-link" href="/jornadas-gastronomicas/">Consultar todas las jornadas <span aria-hidden="true">↗</span></a>
+            <Link className="text-link" href="/jornadas-gastronomicas/">Consultar todas las jornadas <span aria-hidden="true">↗</span></Link>
           </div>
         )}
+        <p className="section-aside" style={{ marginTop: 24 }}>Consulta también el <Link href="/calendario/">calendario gastronómico de Asturias</Link> y las <Link href="/jornadas-gastronomicas/">próximas jornadas confirmadas</Link>.</p>
       </section>
 
       <section className="intro-band">
