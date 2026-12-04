@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getJornadas, getJornadaBySlug } from "@/lib/sanity";
-import type { Jornada } from "@/lib/types";
 
 export const revalidate = 300;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
