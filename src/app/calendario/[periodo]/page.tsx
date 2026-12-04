@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import jornadas from "@/data/jornadas.json";
-import { Jornada } from "@/lib/types";
+import { getJornadas } from "@/lib/sanity";
 
-export const dynamic = "force-dynamic";
-const eventos = jornadas as Jornada[];
+export const revalidate = 300;
 const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
 function parsePeriodo(periodo: string) {
-  const match = periodo.match(/^([a-z]+)-(\d{4})$/);
+  const match = periodo.match(/^([a-z]+)-(\\d{4})$/);
   if (!match) return null;
   const month = meses.indexOf(match[1]);
   const year = Number(match[2]);
@@ -42,6 +40,8 @@ export default async function MesCalendarioPage({ params }: Props) {
   const { periodo } = await params;
   const parsed = parsePeriodo(periodo);
   if (!parsed) notFound();
+
+  const eventos = await getJornadas();
   const start = new Date(parsed.year, parsed.month, 1);
   const end = new Date(parsed.year, parsed.month + 1, 0, 23, 59, 59);
   const delMes = eventos.filter(e => {
