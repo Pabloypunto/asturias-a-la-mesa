@@ -62,11 +62,13 @@ function normalizarJornada(documento: SanityJornada): Jornada {
   };
 }
 
+const cacheOptions = { next: { revalidate: 300, tags: ["jornadas"] } };
+
 export async function getJornadas(): Promise<Jornada[]> {
   const documentos = await sanityClient.fetch<SanityJornada[]>(
     `*[_type == "jornada" && publicada == true] | order(fecha_inicio asc) { ${jornadaProjection} }`,
     {},
-    { next: { revalidate: 300 } }
+    cacheOptions
   );
 
   return documentos.map(normalizarJornada);
@@ -76,7 +78,7 @@ export async function getJornadaBySlug(slug: string): Promise<Jornada | undefine
   const documento = await sanityClient.fetch<SanityJornada | null>(
     `*[_type == "jornada" && publicada == true && slug.current == $slug][0] { ${jornadaProjection} }`,
     { slug },
-    { next: { revalidate: 300 } }
+    cacheOptions
   );
 
   return documento ? normalizarJornada(documento) : undefined;
@@ -87,6 +89,6 @@ export async function comprobarConexionSanity() {
   return sanityClient.fetch(
     '*[_type == "jornada" && publicada == true][0...1]{ _id, nombre }',
     {},
-    { next: { revalidate: 300 } }
+    cacheOptions
   );
 }
