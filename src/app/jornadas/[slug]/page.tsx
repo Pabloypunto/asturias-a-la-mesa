@@ -1,33 +1,39 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import jornadas from "@/data/jornadas.json";
-import { Jornada } from "@/lib/types";
+import { getJornadas, getJornadaBySlug } from "@/lib/sanity";
+import type { Jornada } from "@/lib/types";
 
-const eventos = jornadas as Jornada[];
+export const revalidate = 300;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
-export function generateStaticParams() { return eventos.map((evento) => ({ slug: evento.slug })); }
-export const dynamicParams = false;
-function getEvent(slug: string) { return eventos.find((evento) => evento.slug === slug); }
+
+export async function generateStaticParams() {
+  const eventos = await getJornadas();
+  return eventos.map((evento) => ({ slug: evento.slug }));
+}
+
 function formatDate(date: string, year = false) {
   return new Date(date + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", ...(year ? { year: "numeric" } : {}) });
 }
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const evento = getEvent(slug);
+  const evento = await getJornadaBySlug(slug);
   if (!evento) return { title: "Jornada no encontrada", robots: { index: false, follow: false } };
   return {
-    title: `${evento.nombre} en ${evento.localidad} | Fechas y detalles`,
-    description: evento.descripcion_corta,
+    title: evento.seo_title || `${evento.nombre} en ${evento.localidad} | Fechas y detalles`,
+    description: evento.seo_description || evento.descripcion_corta,
     alternates: { canonical: `/jornadas/${evento.slug}/` },
-    openGraph: { title: evento.nombre, description: evento.descripcion_corta, type: "article", url: `/jornadas/${evento.slug}/` },
+    openGraph: { title: evento.seo_title || evento.nombre, description: evento.seo_description || evento.descripcion_corta, type: "article", url: `/jornadas/${evento.slug}/` },
     robots: { index: true, follow: true }
   };
 }
+
 export default async function JornadaPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const evento = getEvent(slug);
+  const [evento, eventos] = await Promise.all([getJornadaBySlug(slug), getJornadas()]);
   if (!evento) notFound();
+
   const relacionadas = eventos.filter(e => e.slug !== evento.slug && (e.concejo === evento.concejo || e.comarca === evento.comarca)).slice(0, 3);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Event",
@@ -51,6 +57,7 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
     ]
   };
   const enlacesEstablecimientos = evento.enlaces_establecimientos || [];
+
   return <article className="event-detail-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
@@ -82,7 +89,7 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
           <h2>{evento.producto_protagonista || "La propuesta gastronómica"}</h2>
           {evento.menu && <p>{evento.menu}</p>}
         </section>}
-        {evento.participantes && <section className="detail-participants">
+        {evento.participantes && evento.participantes.length > 0 && <section className="detail-participants">
           <span className="eyebrow">DÓNDE DISFRUTARLA</span>
           <h2>Establecimientos participantes</h2>
           <ul>{evento.participantes.map(nombre => { const enlace = enlacesEstablecimientos.find(item => item.nombre === nombre); return <li key={nombre}>{enlace ? <a href={enlace.url} target="_blank" rel="noopener noreferrer">{nombre} ↗</a> : nombre}</li>; })}</ul>
