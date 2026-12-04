@@ -28,6 +28,7 @@ export default async function JornadasPage() {
       {eventos.length > 0 ? <div className="event-grid">
         {eventos.map((evento) => (
           <article className="event-card" key={evento.slug}>
+            {evento.imagen ? <div className="event-card-image"><img src={evento.imagen} alt={evento.producto_protagonista || evento.nombre} loading="lazy" /></div> : <div className="event-card-index" aria-hidden="true"><strong>{String(new Date(evento.fecha_inicio + "T00:00:00").getDate()).padStart(2, "0")}</strong><span>{new Date(evento.fecha_inicio + "T00:00:00").toLocaleDateString("es-ES", { month: "long" })}</span></div>}
             <div className="event-card-content">
               <span className="event-location">{evento.localidad}{evento.concejo ? ` · ${evento.concejo}` : ""}</span>
               <h3><Link href={`/jornadas/${evento.slug}/`}>{evento.nombre}</Link></h3>
