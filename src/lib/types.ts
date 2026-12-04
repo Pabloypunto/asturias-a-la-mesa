@@ -13,6 +13,11 @@ export type Jornada = {
   menu?: string;
   precio?: string;
   participantes?: string[];
+  enlaces_establecimientos?: { nombre: string; url: string }[];
+  organizador?: string;
+  imagen_credito?: string;
+  imagen_licencia?: string;
+  imagen_fuente_url?: string;
   direccion?: string;
   telefono?: string;
   reservas_url?: string;
