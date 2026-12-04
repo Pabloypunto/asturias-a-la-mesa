@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
@@ -25,20 +26,20 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="es">
       <body>
         <header className="site-header">
-          <a className="brand" href="/" aria-label="Asturias a la Mesa, inicio">
+          <Link className="brand" href="/" aria-label="Asturias a la Mesa, inicio">
             <span className="brand-mark">AM</span>
             <span>Asturias <i>a la</i> Mesa</span>
-          </a>
+          </Link>
           <nav aria-label="Navegación principal">
-            <a href="/">Este fin de semana</a>
-            <a href="/jornadas-gastronomicas/">Jornadas</a>
-            <a href="/calendario/">Calendario</a>
-            <a href="/sobre-nosotros/">El proyecto</a>
+            <Link href="/">Este fin de semana</Link>
+            <Link href="/jornadas-gastronomicas/">Jornadas</Link>
+            <Link href="/calendario/">Calendario</Link>
+            <Link href="/sobre-nosotros/">El proyecto</Link>
           </nav>
         </header>
         <main>{children}</main>
         <footer className="site-footer">
-          <a className="footer-brand" href="/">Asturias a la Mesa</a>
+          <Link className="footer-brand" href="/">Asturias a la Mesa</Link>
           <p>Una agenda gastronómica para descubrir Asturias.</p>
           <span>Descubre · Disfruta · Saborea Asturias</span>
         </footer>
