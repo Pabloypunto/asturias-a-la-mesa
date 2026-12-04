@@ -1,0 +1,21 @@
+export type Jornada = {
+  slug: string;
+  nombre: string;
+  descripcion_corta: string;
+  descripcion?: string;
+  fecha_inicio: string;
+  fecha_fin: string;
+  localidad: string;
+  concejo?: string;
+  comarca?: string;
+  producto_protagonista?: string;
+  imagen?: string;
+  menu?: string;
+  precio?: string;
+  participantes?: string[];
+  direccion?: string;
+  telefono?: string;
+  reservas_url?: string;
+  fuente_url: string;
+  ultima_verificacion: string;
+};
