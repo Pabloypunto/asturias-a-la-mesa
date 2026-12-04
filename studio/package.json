@@ -1,0 +1,17 @@
+{
+  "name": "asturias-a-la-mesa-studio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "deploy": "sanity deploy --url asturias-a-la-mesa --yes --schema-required"
+  },
+  "dependencies": {
+    "@sanity/vision": "^4.0.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "sanity": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
