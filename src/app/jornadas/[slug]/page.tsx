@@ -36,7 +36,6 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     location: { "@type": "Place", name: evento.localidad, address: { "@type": "PostalAddress", addressLocality: evento.localidad, addressRegion: "Asturias", addressCountry: "ES" } },
-    organizer: { "@type": "Organization", name: "Organización de la jornada" },
     url: `${siteUrl}/jornadas/${evento.slug}/`
   };
   return <article className="event-detail-page">
