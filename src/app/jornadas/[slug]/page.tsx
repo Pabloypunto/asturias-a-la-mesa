@@ -77,6 +77,7 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
         <small>{evento.localidad.toUpperCase()}</small>
       </aside>
     </header>
+    {evento.imagen && <img className="detail-feature-image" src={evento.imagen} alt={evento.producto_protagonista || evento.nombre} />}
 
     <div className="detail-layout">
       <div className="detail-article">
