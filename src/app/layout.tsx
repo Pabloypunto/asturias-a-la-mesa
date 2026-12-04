@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://asturiasalamesa.es"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Asturias a la Mesa | Jornadas gastronómicas en Asturias",
     template: "%s | Asturias a la Mesa"
