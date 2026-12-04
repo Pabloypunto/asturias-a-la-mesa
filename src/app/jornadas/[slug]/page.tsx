@@ -135,7 +135,7 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
       <div className="detail-related-track" aria-label="Otras jornadas gastronómicas">
         {relacionadas.map(e => <article className="detail-related-card" key={e.slug}>
           <Link className="detail-related-card-link" href={`/jornadas/${e.slug}/`}>
-            {e.imagen ? <div className="detail-related-image"><img src={e.imagen} alt={e.producto_protagonista || e.nombre} loading="lazy" /></div> : <div className="detail-related-placeholder"><strong>{String(new Date(e.fecha_inicio + "T00:00:00").getDate()).padStart(2, "0")}</strong><span>{new Date(e.fecha_inicio + "T00:00:00").toLocaleDateString("es-ES", { month: "long" })}</span></div>}
+            <div className="detail-related-placeholder"><strong>{String(new Date(e.fecha_inicio + "T00:00:00").getDate()).padStart(2, "0")}</strong><span>{new Date(e.fecha_inicio + "T00:00:00").toLocaleDateString("es-ES", { month: "long" })}</span></div>
             <div className="detail-related-card-content">
               <span>{e.localidad}{e.concejo && e.concejo !== e.localidad ? ` · ${e.concejo}` : ""}</span>
               <strong>{e.nombre}</strong>
