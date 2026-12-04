@@ -7,7 +7,7 @@ export const revalidate = 300;
 const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
 function parsePeriodo(periodo: string) {
-  const match = periodo.match(/^([a-z]+)-(\\d{4})$/);
+  const match = periodo.match(/^([a-z]+)-(\d{4})$/);
   if (!match) return null;
   const month = meses.indexOf(match[1]);
   const year = Number(match[2]);
