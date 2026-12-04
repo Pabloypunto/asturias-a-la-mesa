@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import jornadas from "@/data/jornadas.json";
-import { Jornada } from "@/lib/types";
+import { getJornadas } from "@/lib/sanity";
 
-const eventos = (jornadas as Jornada[]).sort((a,b) => a.fecha_inicio.localeCompare(b.fecha_inicio));
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Jornadas gastronómicas en Asturias: agenda y fechas",
@@ -16,7 +15,9 @@ function formatDate(date: string) {
   return new Date(date + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 }
 
-export default function JornadasPage() {
+export default async function JornadasPage() {
+  const eventos = await getJornadas();
+
   return (
     <section className="content-page listing-page">
       <span className="eyebrow">AGENDA · ASTURIAS</span>
@@ -24,7 +25,7 @@ export default function JornadasPage() {
       <p>Consulta las jornadas gastronómicas anunciadas en Asturias, sus fechas y las localidades participantes. Cada ficha incluye la información disponible y un enlace a la fuente original.</p>
       <div className="listing-summary"><strong>{eventos.length}</strong><span>jornadas en la agenda</span><Link href="/calendario/">Consultar por mes ↗</Link></div>
       <h2>Jornadas incluidas en la agenda</h2>
-      <div className="event-grid">
+      {eventos.length > 0 ? <div className="event-grid">
         {eventos.map((evento) => (
           <article className="event-card" key={evento.slug}>
             <div className="event-card-content">
@@ -37,7 +38,7 @@ export default function JornadasPage() {
             </div>
           </article>
         ))}
-      </div>
+      </div> : <div className="empty-state"><h3>Estamos preparando la próxima agenda.</h3><p>En cuanto se anuncien nuevas jornadas gastronómicas confirmadas, aparecerán aquí.</p></div>}
       <div className="listing-footnote">
         <h2>Fechas y actualizaciones</h2>
         <p>La agenda se actualiza a medida que las organizaciones y las instituciones publican sus programas. Las fechas pueden variar según el establecimiento; consulta siempre la fuente y confirma los detalles antes de acudir.</p>
