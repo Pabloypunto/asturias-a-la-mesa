@@ -366,3 +366,137 @@ h1 em,h2 em,h3 em,.brand em,.calendar-index p,.detail-back-card p,.detail-date-s
  .calendar-month-cell strong { font-size:21px; }
  .calendar-month-footer { flex-direction:column; }
 }
+
+
+/* =========================================================
+   Sistema editorial común · todas las páginas
+   Menos ornamento, jerarquía estable y lectura funcional
+========================================================= */
+:root {
+  --paper:#f7f5ef;
+  --ink:#242820;
+  --green:#526b4b;
+  --deep-green:#304735;
+  --accent:#a87949;
+  --muted:#70736a;
+  --line:#dedbd1;
+}
+html { scroll-behavior:auto; }
+body { color:var(--ink); }
+i, em { font-style:normal !important; }
+.eyebrow {
+  color:#68745f !important;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.15px;
+  line-height:1.4;
+}
+h1,h2,h3,h4 { color:var(--ink); text-wrap:pretty; }
+p { text-wrap:pretty; }
+a { transition:none !important; }
+a:hover { color:var(--green); }
+.event-card,.calendar-month-cell,.calendar-event-arrow,
+.site-header nav a,.text-link { transition:none !important; }
+.event-card:hover { transform:none !important; }
+.calendar-masthead:after,.detail-hero:after,.hero:after { display:none !important; }
+.hero {
+  min-height:470px;
+  padding-top:76px;
+  padding-bottom:76px;
+}
+.hero h1 {
+  max-width:790px;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,5vw,64px);
+  line-height:1.08;
+  letter-spacing:-1.35px;
+  font-weight:500;
+}
+.hero .eyebrow { color:#d5d9ce !important; }
+.hero-inner > p { max-width:590px; font-size:15px; line-height:1.75; }
+.hero-note span:first-child { color:#d5d9ce; }
+.section-heading h2,.intro-band h2,
+.content-page h1,.content-page h2,
+.detail-hero h1,.detail-story h2,.detail-food-note h2,
+.detail-participants h2,.detail-related h2,
+.calendar-masthead h1,.calendar-section-intro h2,
+.calendar-month-event-main h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+}
+.event-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.event-card {
+  border:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:#fbfaf6;
+}
+.event-card-image { display:none; }
+.event-card-content { padding:25px 24px 27px; }
+.event-card h3 { font-size:22px; line-height:1.24; margin:11px 0 12px; }
+.event-card p { color:#666a61; font-size:13px; line-height:1.72; }
+.event-location,.event-dates { color:#68745f; font-size:10px; letter-spacing:.45px; }
+.event-dates { margin-top:17px; }
+.content-page {
+  max-width:1280px;
+  padding:76px clamp(24px,9vw,132px) 90px;
+}
+.content-page h1 {
+  max-width:850px;
+  font-size:clamp(39px,5vw,60px);
+  line-height:1.08;
+  letter-spacing:-1.2px;
+  margin:16px 0 23px;
+}
+.content-page > p {
+  max-width:720px;
+  color:#62665d;
+  font-size:15px;
+  line-height:1.85;
+}
+.content-page h2 {
+  font-size:clamp(27px,3vw,36px);
+  line-height:1.18;
+  margin:52px 0 22px;
+}
+.content-page a:not(.event-card a) {
+  color:var(--green);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.intro-band h2 { font-size:clamp(27px,3vw,34px); line-height:1.2; }
+.intro-band > p { color:#62665d; font-size:13px; line-height:1.8; }
+.calendar-masthead { background:#eeece4; }
+.calendar-masthead h1 { font-size:clamp(42px,5.3vw,68px); line-height:1.07; letter-spacing:-1.35px; }
+.calendar-index p,.detail-back-card p,.detail-date-stamp em { font-style:normal !important; font-family:'DM Sans',sans-serif !important; }
+.calendar-index p { font-size:13px !important; line-height:1.65 !important; }
+.calendar-month-event-main h2 { font-size:22px; }
+.calendar-event-product,.calendar-month-status,.calendar-month-number,
+.calendar-month-toolbar .eyebrow { color:#68745f; }
+.detail-hero { background:#eeece4; }
+.detail-hero h1 { font-size:clamp(39px,4.7vw,62px); line-height:1.07; letter-spacing:-1.2px; }
+.detail-date-stamp em { color:#68745f; font-size:13px; }
+.detail-story h2,.detail-food-note h2,.detail-participants h2,.detail-related h2 { line-height:1.2; }
+.detail-food-note { background:#efede6; border-left:2px solid #b8b5a9; }
+.detail-facts { background:#efede6; }
+.detail-back-card > span,.detail-back-card p { color:#5f6659; }
+.detail-related-list a strong { font-family:'Playfair Display',serif; }
+.site-footer span { color:#d0d2c8; }
+:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+@media (max-width:900px) {
+  .event-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) {
+  .hero { min-height:430px; padding:62px 7%; }
+  .hero h1 { font-size:clamp(39px,10.5vw,54px); line-height:1.08; letter-spacing:-1px; }
+  .section { padding:58px 7%; }
+  .event-grid { grid-template-columns:1fr; gap:15px; }
+  .event-card-content { padding:21px; }
+  .content-page { padding:58px 7% 70px; }
+  .content-page h1 { font-size:clamp(37px,10vw,49px); }
+  .content-page h2 { margin-top:40px; }
+  .calendar-masthead h1 { font-size:clamp(40px,10.5vw,55px); }
+  .detail-hero h1 { font-size:clamp(37px,10vw,51px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+}
