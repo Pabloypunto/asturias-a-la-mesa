@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { getJornadas } from "@/lib/sanity";
+import site from "@/data/site.json";
 
 export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+  const base = site.url;
   const eventos = await getJornadas();
   const paginas = ["", "/jornadas-gastronomicas/", "/calendario/", "/sobre-nosotros/"];
 
