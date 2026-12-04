@@ -500,3 +500,19 @@ a:hover { color:var(--green); }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
 }
+
+/* Listado y atribuciones */
+.listing-summary { display:flex; align-items:baseline; gap:12px; margin:34px 0 42px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.listing-summary strong { font:500 34px/1 'Playfair Display',serif; color:var(--deep-green); }
+.listing-summary span { color:var(--muted); font-size:12px; }
+.listing-summary a { margin-left:auto; color:var(--green); font-size:11px; font-weight:700; }
+.listing-product { margin-top:12px; }
+.listing-footnote { margin-top:58px; padding-top:25px; border-top:1px solid var(--line); }
+.listing-footnote h2 { margin-top:0; }
+.detail-participants li a { color:var(--green); text-decoration:underline; text-underline-offset:3px; }
+.detail-image-credit { flex-basis:100%; margin:0; color:var(--muted); font-size:10px; line-height:1.6; }
+.detail-image-credit a { color:var(--green); text-decoration:underline; }
+@media(max-width:600px) {
+ .listing-summary { flex-wrap:wrap; gap:8px 11px; }
+ .listing-summary a { width:100%; margin:5px 0 0; }
+}
