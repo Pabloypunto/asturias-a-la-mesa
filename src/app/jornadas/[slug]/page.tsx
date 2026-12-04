@@ -5,6 +5,7 @@ import jornadas from "@/data/jornadas.json";
 import { Jornada } from "@/lib/types";
 
 const eventos = jornadas as Jornada[];
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
 export function generateStaticParams() {
   return eventos.map((evento) => ({ slug: evento.slug }));
 }
@@ -42,7 +43,7 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     location: { "@type": "Place", name: evento.localidad, address: { "@type": "PostalAddress", addressLocality: evento.localidad, addressRegion: "Asturias", addressCountry: "ES" } },
-    url: `/jornadas/${evento.slug}/`
+    url: `${siteUrl}/jornadas/${evento.slug}/`
   };
   return <article className="content-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
