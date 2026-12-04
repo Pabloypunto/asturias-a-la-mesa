@@ -41,11 +41,11 @@ export default function HomePage() {
       <section className="hero">
         <div className="hero-inner">
           <span className="eyebrow">AGENDA GASTRONÓMICA DE ASTURIAS</span>
-          <h1>Asturias,<br /><em>servida en la mesa.</em></h1>
-          <p>Las jornadas gastronómicas que merecen una escapada. Descubre qué se cocina en Asturias y dónde disfrutarlo.</p>
+          <h1>Jornadas gastronómicas en Asturias este fin de semana</h1>
+          <p>Fechas, localidades y propuestas gastronómicas para descubrir qué se celebra en Asturias y organizar tu próximo plan.</p>
           <Link className="text-link hero-link" href="/jornadas-gastronomicas/">Explorar jornadas <span aria-hidden="true">↗</span></Link>
         </div>
-        <div className="hero-note"><span>01</span><span>Descubre<br />el sabor de aquí</span></div>
+        <div className="hero-note"><span>01</span><span>Agenda actualizada<br />con fuentes verificadas</span></div>
       </section>
 
       <section className="section weekend-section">
@@ -54,7 +54,7 @@ export default function HomePage() {
             <span className="eyebrow">PLANES CON SABOR</span>
             <h2>Jornadas gastronómicas este fin de semana</h2>
           </div>
-          <span className="section-aside">Lo que se cuece en Asturias</span>
+          <span className="section-aside">Lo que se celebra en Asturias</span>
         </div>
         {finDeSemana.length > 0 ? (
           <div className="event-grid">
