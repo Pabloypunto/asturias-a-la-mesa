@@ -36,10 +36,24 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     location: { "@type": "Place", name: evento.localidad, address: { "@type": "PostalAddress", addressLocality: evento.localidad, addressRegion: "Asturias", addressCountry: "ES" } },
-    url: `${siteUrl}/jornadas/${evento.slug}/`
+    url: `${siteUrl}/jornadas/${evento.slug}/`,
+    ...(evento.imagen ? { image: evento.imagen } : {}),
+    ...(evento.organizador ? { organizer: { "@type": "Organization", name: evento.organizador } } : {}),
+    inLanguage: "es-ES"
   };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Jornadas gastronómicas", item: `${siteUrl}/jornadas-gastronomicas/` },
+      { "@type": "ListItem", position: 3, name: evento.nombre, item: `${siteUrl}/jornadas/${evento.slug}/` }
+    ]
+  };
+  const enlacesEstablecimientos = evento.enlaces_establecimientos || [];
   return <article className="event-detail-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
     <div className="detail-topline"><Link href="/jornadas-gastronomicas/">Jornadas gastronómicas</Link><span>/</span><Link href="/calendario/">Calendario</Link><span>/</span><span>{evento.localidad}</span></div>
     <header className="detail-hero">
       <div className="detail-hero-copy">
@@ -71,11 +85,12 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
         {evento.participantes && <section className="detail-participants">
           <span className="eyebrow">DÓNDE DISFRUTARLA</span>
           <h2>Establecimientos participantes</h2>
-          <ul>{evento.participantes.map(nombre => <li key={nombre}>{nombre}</li>)}</ul>
+          <ul>{evento.participantes.map(nombre => { const enlace = enlacesEstablecimientos.find(item => item.nombre === nombre); return <li key={nombre}>{enlace ? <a href={enlace.url} target="_blank" rel="noopener noreferrer">{nombre} ↗</a> : nombre}</li>; })}</ul>
         </section>}
         <section className="detail-source">
           <div><span className="eyebrow">INFORMACIÓN CONTRASTADA</span><p>Última comprobación: {formatDate(evento.ultima_verificacion, true)}.</p></div>
-          <a href={evento.fuente_url} target="_blank" rel="noreferrer">Consultar fuente original ↗</a>
+          <a href={evento.fuente_url} target="_blank" rel="noopener noreferrer">Consultar fuente original ↗</a>
+          {evento.imagen_credito && <p className="detail-image-credit">Imagen: {evento.imagen_credito}{evento.imagen_licencia ? ` · ${evento.imagen_licencia}` : ""}{evento.imagen_fuente_url ? <> · <a href={evento.imagen_fuente_url} target="_blank" rel="noopener noreferrer">Licencia y procedencia</a></> : null}</p>}
         </section>
       </div>
       <aside className="detail-sidebar">
