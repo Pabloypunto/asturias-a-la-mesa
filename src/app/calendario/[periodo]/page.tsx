@@ -9,11 +9,11 @@ const eventos = jornadas as Jornada[];
 const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
 function parsePeriodo(periodo: string) {
-  const match = periodo.match(/^([a-z]+)-(\\d{4})$/);
+  const match = periodo.match(/^([a-z]+)-(\d{4})$/);
   if (!match) return null;
   const month = meses.indexOf(match[1]);
   const year = Number(match[2]);
-  if (month < 0 || year < 2026 || year > 2100) return null;
+  if (month < 0 || year < 2000 || year > 2100) return null;
   return { month, year, nombre: meses[month] };
 }
 
