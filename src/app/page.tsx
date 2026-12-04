@@ -3,12 +3,25 @@ import { Jornada } from "@/lib/types";
 
 const eventos = jornadas as Jornada[];
 
+function getWeekendRange() {
+  const today = new Date();
+  const day = today.getDay();
+  const daysUntilSaturday = (6 - day + 7) % 7;
+  const saturday = new Date(today);
+  saturday.setDate(today.getDate() + daysUntilSaturday);
+  saturday.setHours(0, 0, 0, 0);
+  const sunday = new Date(saturday);
+  sunday.setDate(saturday.getDate() + 1);
+  sunday.setHours(23, 59, 59, 999);
+  return { start: saturday, end: sunday };
+}
+
 export default function HomePage() {
-  const hoy = new Date();
+  const { start, end } = getWeekendRange();
   const finDeSemana = eventos.filter((evento) => {
     const inicio = new Date(evento.fecha_inicio + "T00:00:00");
     const fin = new Date(evento.fecha_fin + "T23:59:59");
-    return fin >= hoy;
+    return inicio <= end && fin >= start;
   });
 
   return (
