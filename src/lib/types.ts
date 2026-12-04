@@ -23,4 +23,6 @@ export type Jornada = {
   reservas_url?: string;
   fuente_url: string;
   ultima_verificacion: string;
+  seo_title?: string;
+  seo_description?: string;
 };
