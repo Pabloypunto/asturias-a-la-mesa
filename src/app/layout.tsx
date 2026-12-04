@@ -1,22 +1,45 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import site from "@/data/site.json";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || site.url;
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
+  name: site.name,
+  url: siteUrl,
+  logo: { "@type": "ImageObject", url: `${siteUrl}/icon.svg` },
+  description: site.description,
+  areaServed: { "@type": "AdministrativeArea", name: "Asturias, España" }
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  name: site.name,
+  url: siteUrl,
+  inLanguage: "es-ES",
+  publisher: { "@id": `${siteUrl}/#organization` }
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Asturias a la Mesa | Jornadas gastronómicas en Asturias",
+    default: "Jornadas gastronómicas en Asturias | Asturias a la Mesa",
     template: "%s | Asturias a la Mesa"
   },
-  description: "Descubre las jornadas gastronómicas que se celebran en Asturias. Fechas, localidades y propuestas para saborear Asturias.",
+  description: site.description,
+  icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
   openGraph: {
     type: "website",
     locale: "es_ES",
-    siteName: "Asturias a la Mesa",
-    title: "Asturias a la Mesa",
-    description: "Una agenda gastronómica para descubrir Asturias."
+    siteName: site.name,
+    title: site.name,
+    description: site.description
   },
   robots: { index: true, follow: true }
 };
@@ -25,10 +48,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="es">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c") }} />
         <header className="site-header">
           <Link className="brand" href="/" aria-label="Asturias a la Mesa, inicio">
             <span className="brand-mark">AM</span>
-            <span>Asturias <i>a la</i> Mesa</span>
+            <span>Asturias a la Mesa</span>
           </Link>
           <nav aria-label="Navegación principal">
             <Link href="/">Este fin de semana</Link>
@@ -41,7 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <footer className="site-footer">
           <Link className="footer-brand" href="/">Asturias a la Mesa</Link>
           <p>Una agenda gastronómica para descubrir Asturias.</p>
-          <span>Descubre · Disfruta · Saborea Asturias</span>
+          <span>Agenda de jornadas gastronómicas · Asturias</span>
         </footer>
       </body>
     </html>
