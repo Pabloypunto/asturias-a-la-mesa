@@ -6,25 +6,21 @@ import { Jornada } from "@/lib/types";
 
 const eventos = jornadas as Jornada[];
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
-export function generateStaticParams() {
-  return eventos.map((evento) => ({ slug: evento.slug }));
-}
+export function generateStaticParams() { return eventos.map((evento) => ({ slug: evento.slug })); }
 export const dynamicParams = false;
-function getEvent(slug: string) {
-  return eventos.find((evento) => evento.slug === slug);
-}
-function formatDate(date: string) {
-  return new Date(date + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+function getEvent(slug: string) { return eventos.find((evento) => evento.slug === slug); }
+function formatDate(date: string, year = false) {
+  return new Date(date + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", ...(year ? { year: "numeric" } : {}) });
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const evento = getEvent(slug);
   if (!evento) return { title: "Jornada no encontrada", robots: { index: false, follow: false } };
   return {
-    title: `${evento.nombre} | Fechas y dónde disfrutarla`,
+    title: `${evento.nombre} en ${evento.localidad} | Fechas y detalles`,
     description: evento.descripcion_corta,
     alternates: { canonical: `/jornadas/${evento.slug}/` },
-    openGraph: { title: evento.nombre, description: evento.descripcion_corta, type: "article" },
+    openGraph: { title: evento.nombre, description: evento.descripcion_corta, type: "article", url: `/jornadas/${evento.slug}/` },
     robots: { index: true, follow: true }
   };
 }
@@ -32,42 +28,81 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const evento = getEvent(slug);
   if (!evento) notFound();
-  const relacionadas = eventos.filter(e => e.slug !== evento.slug && e.concejo === evento.concejo).slice(0, 3);
+  const relacionadas = eventos.filter(e => e.slug !== evento.slug && (e.concejo === evento.concejo || e.comarca === evento.comarca)).slice(0, 3);
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: evento.nombre,
-    description: evento.descripcion || evento.descripcion_corta,
-    startDate: evento.fecha_inicio,
-    endDate: evento.fecha_fin,
+    "@context": "https://schema.org", "@type": "Event",
+    name: evento.nombre, description: evento.descripcion || evento.descripcion_corta,
+    startDate: evento.fecha_inicio, endDate: evento.fecha_fin,
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     location: { "@type": "Place", name: evento.localidad, address: { "@type": "PostalAddress", addressLocality: evento.localidad, addressRegion: "Asturias", addressCountry: "ES" } },
+    organizer: { "@type": "Organization", name: "Organización de la jornada" },
     url: `${siteUrl}/jornadas/${evento.slug}/`
   };
-  return <article className="content-page">
+  return <article className="event-detail-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    <span className="eyebrow">JORNADA GASTRONÓMICA · {evento.localidad.toUpperCase()}</span>
-    <h1>{evento.nombre}</h1>
-    <p>{evento.descripcion || evento.descripcion_corta}</p>
-    <h2>Fechas y dónde se celebra</h2>
-    <div className="event-details">
-      <p><strong>Fechas</strong><br />{formatDate(evento.fecha_inicio)} — {formatDate(evento.fecha_fin)}</p>
-      <p><strong>Localidad</strong><br />{evento.localidad}{evento.concejo ? ` · ${evento.concejo}` : ""}</p>
-      {evento.comarca && <p><strong>Comarca</strong><br />{evento.comarca}</p>}
-      {evento.producto_protagonista && <p><strong>Producto protagonista</strong><br />{evento.producto_protagonista}</p>}
-      {evento.precio && <p><strong>Precio</strong><br />{evento.precio}</p>}
-      {evento.menu && <p><strong>Menú</strong><br />{evento.menu}</p>}
-      {evento.participantes && <p><strong>Establecimientos participantes</strong><br />{evento.participantes.join(" · ")}</p>}
-      {evento.direccion && <p><strong>Dirección</strong><br />{evento.direccion}</p>}
-      {evento.telefono && <p><strong>Teléfono</strong><br />{evento.telefono}</p>}
-      {evento.reservas_url && <p><a className="text-link" href={evento.reservas_url} target="_blank" rel="noreferrer">Información y reservas ↗</a></p>}
+    <div className="detail-topline"><Link href="/jornadas-gastronomicas/">Jornadas gastronómicas</Link><span>/</span><Link href="/calendario/">Calendario</Link><span>/</span><span>{evento.localidad}</span></div>
+    <header className="detail-hero">
+      <div className="detail-hero-copy">
+        <span className="eyebrow">CUADERNO DE SABORES · {evento.comarca?.toUpperCase() || "ASTURIAS"}</span>
+        <h1>{evento.nombre}</h1>
+        <p className="detail-lead">{evento.descripcion || evento.descripcion_corta}</p>
+        <div className="detail-hero-meta"><span>{evento.localidad}{evento.concejo && evento.concejo !== evento.localidad ? ` · ${evento.concejo}` : ""}</span><i /> <span>{formatDate(evento.fecha_inicio)} — {formatDate(evento.fecha_fin)}</span></div>
+      </div>
+      <aside className="detail-date-stamp">
+        <span>EN EL CALENDARIO</span>
+        <strong>{new Date(evento.fecha_inicio + "T00:00:00").getDate().toString().padStart(2,"0")}</strong>
+        <em>{new Date(evento.fecha_inicio + "T00:00:00").toLocaleDateString("es-ES", { month: "long" })}</em>
+        <small>{evento.localidad.toUpperCase()}</small>
+      </aside>
+    </header>
+
+    <div className="detail-layout">
+      <div className="detail-article">
+        <section className="detail-story">
+          <span className="eyebrow">LA JORNADA</span>
+          <h2>Una cita alrededor de {evento.producto_protagonista?.toLowerCase() || "la gastronomía asturiana"}.</h2>
+          <p>{evento.descripcion || evento.descripcion_corta}</p>
+        </section>
+        {(evento.menu || evento.producto_protagonista) && <section className="detail-food-note">
+          <span className="eyebrow">EL SABOR PROTAGONISTA</span>
+          <h2>{evento.producto_protagonista || "La propuesta gastronómica"}</h2>
+          {evento.menu && <p>{evento.menu}</p>}
+        </section>}
+        {evento.participantes && <section className="detail-participants">
+          <span className="eyebrow">DÓNDE DISFRUTARLA</span>
+          <h2>Establecimientos participantes</h2>
+          <ul>{evento.participantes.map(nombre => <li key={nombre}>{nombre}</li>)}</ul>
+        </section>}
+        <section className="detail-source">
+          <div><span className="eyebrow">INFORMACIÓN CONTRASTADA</span><p>Última comprobación: {formatDate(evento.ultima_verificacion, true)}.</p></div>
+          <a href={evento.fuente_url} target="_blank" rel="noreferrer">Consultar fuente original ↗</a>
+        </section>
+      </div>
+      <aside className="detail-sidebar">
+        <div className="detail-facts">
+          <span className="eyebrow">PREPARA LA VISITA</span>
+          <h2>En la agenda</h2>
+          <dl>
+            <div><dt>Fechas</dt><dd>{formatDate(evento.fecha_inicio, true)} — {formatDate(evento.fecha_fin, true)}</dd></div>
+            <div><dt>Localidad</dt><dd>{evento.localidad}</dd></div>
+            {evento.concejo && <div><dt>Concejo</dt><dd>{evento.concejo}</dd></div>}
+            {evento.comarca && <div><dt>Comarca</dt><dd>{evento.comarca}</dd></div>}
+            {evento.precio && <div><dt>Precio</dt><dd>{evento.precio}</dd></div>}
+            {evento.direccion && <div><dt>Dirección</dt><dd>{evento.direccion}</dd></div>}
+            {evento.telefono && <div><dt>Teléfono</dt><dd>{evento.telefono}</dd></div>}
+          </dl>
+          <p className="detail-advice">Antes de salir, confirma horarios, disponibilidad y reservas con los establecimientos.</p>
+          {evento.reservas_url && <a className="detail-reserve-link" href={evento.reservas_url} target="_blank" rel="noreferrer">Información y reservas ↗</a>}
+        </div>
+        <div className="detail-back-card"><span>¿BUSCAS MÁS PLANES?</span><p>Consulta las próximas citas gastronómicas de Asturias.</p><Link href="/calendario/">Abrir calendario ↗</Link></div>
+      </aside>
     </div>
-    <h2>Información y recomendaciones</h2>
-    <p>Las fechas y los detalles de esta ficha se han contrastado con la fuente indicada. Si vas a desplazarte, confirma previamente horarios, disponibilidad y condiciones directamente con los establecimientos u organizadores.</p>
-    <p className="source-note">Última comprobación: {formatDate(evento.ultima_verificacion)}. <a href={evento.fuente_url} target="_blank" rel="noreferrer">Consultar fuente original ↗</a></p>
-    {relacionadas.length > 0 && <><h2>Más jornadas en {evento.concejo}</h2><ul>{relacionadas.map(e => <li key={e.slug}><Link href={`/jornadas/${e.slug}/`}>{e.nombre}</Link></li>)}</ul></>}
-    <h2>Descubre más jornadas gastronómicas en Asturias</h2>
-    <p>Consulta el <Link href="/calendario/">calendario gastronómico</Link> para encontrar otras fechas o vuelve a la <Link href="/jornadas-gastronomicas/">agenda de jornadas gastronómicas en Asturias</Link>.</p>
+
+    {relacionadas.length > 0 && <section className="detail-related">
+      <div><span className="eyebrow">CERCA DE AQUÍ</span><h2>También puede interesarte</h2></div>
+      <div className="detail-related-list">{relacionadas.map(e => <Link key={e.slug} href={`/jornadas/${e.slug}/`}><span>{e.localidad} · {e.comarca}</span><strong>{e.nombre}</strong><i>↗</i></Link>)}</div>
+    </section>}
+    <footer className="detail-footer-links"><Link href="/jornadas-gastronomicas/">← Volver a todas las jornadas</Link><Link href="/calendario/">Ver calendario de Asturias ↗</Link></footer>
   </article>;
 }
