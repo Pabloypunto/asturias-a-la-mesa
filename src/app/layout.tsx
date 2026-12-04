@@ -67,8 +67,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </header>
         <main>{children}</main>
         <footer className="site-footer">
-          <Link className="footer-brand" href="/">Asturias a la Mesa</Link>
-          <p>Una agenda gastronómica para descubrir Asturias.</p>
+          <div className="footer-main">
+            <div>
+              <Link className="footer-brand" href="/">Asturias a la Mesa</Link>
+              <p>Una agenda gastronómica para descubrir Asturias.</p>
+            </div>
+            <nav className="footer-nav" aria-label="Enlaces del pie de página">
+              <Link href="/jornadas-gastronomicas/">Todas las jornadas</Link>
+              <Link href="/calendario/">Calendario gastronómico</Link>
+              <Link href="/sobre-nosotros/">Sobre el proyecto</Link>
+            </nav>
+          </div>
           <span>Agenda de jornadas gastronómicas · Asturias</span>
         </footer>
       </body>
