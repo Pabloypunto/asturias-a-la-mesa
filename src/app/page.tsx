@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import jornadas from "@/data/jornadas.json";
-import { Jornada } from "@/lib/types";
+import { getJornadas } from "@/lib/sanity";
 
-const eventos = jornadas as Jornada[];
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Jornadas gastronómicas en Asturias este fin de semana | Agenda",
   description: "Descubre qué jornadas gastronómicas hay este fin de semana en Asturias: fechas, concejos, platos protagonistas y toda la información para organizar tu escapada.",
@@ -28,7 +28,8 @@ function formatDate(date: string) {
   return new Date(date + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" });
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const eventos = await getJornadas();
   const { start, end } = getWeekendRange();
   const finDeSemana = eventos.filter((evento) => {
     const inicio = new Date(evento.fecha_inicio + "T00:00:00");
