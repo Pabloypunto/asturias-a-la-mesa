@@ -3,7 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import site from "@/data/site.json";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || site.url;
+const siteUrl = site.url;
 
 const organizationSchema = {
   "@context": "https://schema.org",
