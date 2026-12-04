@@ -28,6 +28,9 @@ const websiteSchema = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: {
+    google: "gtSf8MbvQNK0NBQ97ulKbRAVbwistnjhMKp-ine77q4",
+  },
   title: {
     default: "Jornadas gastronómicas en Asturias | Asturias a la Mesa",
     template: "%s | Asturias a la Mesa"
