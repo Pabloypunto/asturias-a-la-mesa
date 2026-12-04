@@ -30,4 +30,4 @@ jobs:
       - name: Deploy Sanity Studio
         env:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
-        run: npx sanity@latest deploy --url asturias-a-la-mesa --yes --schema-required
+        run: npx sanity deploy --url asturias-a-la-mesa --yes --schema-required
