@@ -19,7 +19,10 @@ function readChoice(): CookieChoice | null {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as CookieChoice;
-    if (parsed.version !== 1 || typeof parsed.analytics !== "boolean") return null;
+    if (parsed.version !== 1 || typeof parsed.analytics !== "boolean" || typeof parsed.savedAt !== "string") return null;
+    const savedAt = new Date(parsed.savedAt).getTime();
+    const maxAge = 24 * 30 * 24 * 60 * 60 * 1000;
+    if (!Number.isFinite(savedAt) || Date.now() - savedAt > maxAge) return null;
     return parsed;
   } catch { return null; }
 }
@@ -39,7 +42,10 @@ function applyAnalyticsConsent(allowed: boolean) {
     window.gtag("consent", "update", { analytics_storage: "granted" });
     if (!window.__asturiasGaLoaded) {
       window.gtag("js", new Date());
-      window.gtag("config", GA_ID);
+      window.gtag("config", GA_ID, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
       const script = document.createElement("script");
       script.async = true;
       script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
