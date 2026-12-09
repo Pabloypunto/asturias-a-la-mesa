@@ -12,7 +12,8 @@ export const jornada = defineType({
     {name: 'fuentes', title: 'Fuentes y verificación'},
   ],
   fields: [
-    defineField({name: 'nombre', title: 'Nombre de las jornadas', type: 'string', group: 'contenido', validation: (Rule) => Rule.required()}),
+    defineField({name: 'nombre', title: 'Nombre del evento', type: 'string', group: 'contenido', validation: (Rule) => Rule.required()}),
+    defineField({name: 'tipo_evento', title: 'Categoría', type: 'string', group: 'contenido', initialValue: 'jornada', options: {list: [{title: 'Jornada gastronómica', value: 'jornada'}, {title: 'Feria agroalimentaria o mercado', value: 'feria'}]} }),
     defineField({name: 'slug', title: 'URL (slug)', type: 'slug', group: 'contenido', options: {source: 'nombre', maxLength: 96}, validation: (Rule) => Rule.required()}),
     defineField({name: 'descripcion_corta', title: 'Descripción breve', type: 'text', rows: 3, group: 'contenido', validation: (Rule) => Rule.required()}),
     defineField({name: 'descripcion', title: 'Descripción completa', type: 'text', rows: 6, group: 'contenido'}),
@@ -29,6 +30,7 @@ export const jornada = defineType({
     defineField({name: 'direccion', title: 'Dirección', type: 'string', group: 'fechas'}),
     defineField({name: 'menu', title: 'Menú', type: 'text', rows: 4, group: 'contenido'}),
     defineField({name: 'precio', title: 'Precio', type: 'string', group: 'contenido'}),
+    defineField({name: 'horario', title: 'Horario', type: 'string', group: 'fechas'}),
     defineField({name: 'participantes', title: 'Establecimientos participantes', type: 'array', group: 'participantes', of: [{type: 'reference', to: [{type: 'establecimiento'}]}]}),
     defineField({name: 'organizador', title: 'Organizador', type: 'string', group: 'participantes'}),
     defineField({name: 'reservas_url', title: 'Enlace de reservas', type: 'url', group: 'participantes'}),
