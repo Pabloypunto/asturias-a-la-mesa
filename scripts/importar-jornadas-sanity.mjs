@@ -68,6 +68,7 @@ for (const jornada of jornadas) {
     _id: `jornada-${jornada.slug}`,
     _type: "jornada",
     nombre: jornada.nombre,
+    tipo_evento: jornada.tipo_evento || "jornada",
     slug: {current: jornada.slug},
     descripcion_corta: jornada.descripcion_corta,
     ...(jornada.descripcion ? {descripcion: jornada.descripcion} : {}),
@@ -80,6 +81,7 @@ for (const jornada of jornadas) {
     ...(jornada.direccion ? {direccion: jornada.direccion} : {}),
     ...(jornada.menu ? {menu: jornada.menu} : {}),
     ...(jornada.precio ? {precio: jornada.precio} : {}),
+    ...(jornada.horario ? {horario: jornada.horario} : {}),
     ...(jornada.participantes?.length ? {
       participantes: jornada.participantes.map((raw) => {
         const nombre = participanteInfo(raw).nombre;
