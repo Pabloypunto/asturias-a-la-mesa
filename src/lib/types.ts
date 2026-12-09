@@ -17,7 +17,7 @@ export type Jornada = {
   precio?: string;
   horario?: string;
   participantes?: string[];
-  enlaces_establecimientos?: { nombre: string; slug?: string; url?: string }[];
+  enlaces_establecimientos?: { nombre: string; slug?: string; url?: string; desde?: string; hasta?: string }[];
   organizador?: string;
   imagen_credito?: string;
   imagen_licencia?: string;
@@ -38,6 +38,8 @@ export type Establecimiento = {
   concejo?: string;
   direccion?: string;
   telefono?: string;
+  matanza_2026_desde?: string;
+  matanza_2026_hasta?: string;
   web?: string;
   notas?: string;
   jornadas?: Pick<Jornada, "slug" | "nombre" | "fecha_inicio" | "fecha_fin" | "descripcion_corta" | "tipo_evento">[];
