@@ -18,7 +18,11 @@ jobs:
           node-version: 22
       - name: Instalar dependencias
         run: npm install
-      - name: Importar jornadas y establecimientos
+      - name: Importar nuevas jornadas y establecimientos (sin modificar existentes)
         env:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
         run: node scripts/importar-jornadas-sanity.mjs
+      - name: Actualizar únicamente las fichas verificadas y la Matanza de Caso
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+        run: node scripts/actualizar-fichas-sanity.mjs
