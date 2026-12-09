@@ -37,7 +37,7 @@ function applyAnalyticsConsent(allowed: boolean) {
   if (typeof window === "undefined") return;
   if (allowed) {
     window.dataLayer = window.dataLayer || [];
-    (window as Window & { [key: string]: unknown })["ga-disable-" + GA_ID] = false;
+    (window as unknown as Record<string, unknown>)["ga-disable-" + GA_ID] = false;
     window.gtag = window.gtag || function (...args: unknown[]) { window.dataLayer?.push(args); };
     window.gtag("consent", "update", { analytics_storage: "granted" });
     if (!window.__asturiasGaLoaded) {
@@ -54,7 +54,7 @@ function applyAnalyticsConsent(allowed: boolean) {
       window.__asturiasGaLoaded = true;
     }
   } else {
-    (window as Window & { [key: string]: unknown })["ga-disable-" + GA_ID] = true;
+    (window as unknown as Record<string, unknown>)["ga-disable-" + GA_ID] = true;
     if (window.gtag) window.gtag("consent", "update", { analytics_storage: "denied" });
     document.cookie.split(";").forEach((item) => {
       const name = item.split("=")[0].trim();
