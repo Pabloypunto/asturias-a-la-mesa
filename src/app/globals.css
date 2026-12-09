@@ -345,3 +345,5 @@ img{display:block;max-width:100%}
 .establishment-events li>p{font-size:12px;color:var(--muted);line-height:1.7}
 .listing-summary a+a{margin-left:18px}
 @media(max-width:620px){.establishment-facts dl{grid-template-columns:1fr}.listing-summary a+a{margin-left:0}}
+
+.participant-dates{color:var(--muted);font-size:10px;font-style:normal;white-space:nowrap}
