@@ -21,7 +21,7 @@ for (const item of participantesCaso) {
     await client.createIfNotExists({_id:item.id,_type:"establecimiento",nombre:item.nombre,slug:{current:item.slug},concejo:"Caso",...(item.localidad?{localidad:item.localidad}:{})});
   }
   await client.patch(item.id)
-    .set({telefono:item.telefono})
+     .set({telefono:item.telefono,matanza_2026_desde:item.desde,matanza_2026_hasta:item.hasta})
     .setIfMissing({concejo:"Caso",...(item.localidad?{localidad:item.localidad}:{}),notas:`Participa en las Jornadas de la Matanza de Caso del ${item.desde} al ${item.hasta} (edición 2026). Fechas y teléfono contrastados con Turismo Asturias.`})
     .commit();
 }
