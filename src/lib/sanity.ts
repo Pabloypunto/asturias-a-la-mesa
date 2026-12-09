@@ -28,7 +28,9 @@ const jornadaProjection = `
   "participantes": participantes[]->{
     nombre,
     web,
-    "slug": slug.current
+    "slug": slug.current,
+    matanza_2026_desde,
+    matanza_2026_hasta
   },
   organizador,
   imagen_credito,
@@ -44,7 +46,7 @@ const jornadaProjection = `
 `;
 
 type SanityJornada = Omit<Jornada, "participantes" | "enlaces_establecimientos"> & {
-  participantes?: { nombre?: string; web?: string; slug?: string }[];
+  participantes?: { nombre?: string; web?: string; slug?: string; matanza_2026_desde?: string; matanza_2026_hasta?: string }[];
 };
 
 function normalizarJornada(documento: SanityJornada): Jornada {
@@ -55,7 +57,7 @@ function normalizarJornada(documento: SanityJornada): Jornada {
     ...documento,
     tipo_evento: documento.tipo_evento || "jornada",
     participantes: (documento.participantes ?? []).map((establecimiento) => establecimiento.nombre).filter((nombre): nombre is string => Boolean(nombre)),
-    enlaces_establecimientos: establecimientos.map(({ nombre, slug, web }) => ({ nombre: nombre!, ...(slug ? { slug } : {}), ...(web ? { url: web } : {}) })),
+    enlaces_establecimientos: establecimientos.map(({ nombre, slug, web, matanza_2026_desde, matanza_2026_hasta }) => ({ nombre: nombre!, ...(slug ? { slug } : {}), ...(web ? { url: web } : {}), ...(matanza_2026_desde ? { desde: matanza_2026_desde } : {}), ...(matanza_2026_hasta ? { hasta: matanza_2026_hasta } : {}) })),
   };
 }
 
@@ -90,6 +92,8 @@ const establecimientoProjection = `
   concejo,
   direccion,
   telefono,
+  matanza_2026_desde,
+  matanza_2026_hasta,
   web,
   notas,
   "jornadas": *[_type == "jornada" && publicada == true && references(^._id)] | order(fecha_inicio desc) {
