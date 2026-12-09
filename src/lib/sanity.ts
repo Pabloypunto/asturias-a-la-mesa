@@ -1,5 +1,5 @@
 import { createClient } from "@sanity/client";
-import type { Jornada } from "@/lib/types";
+import type { Establecimiento, Jornada } from "@/lib/types";
 
 export const sanityClient = createClient({
   projectId: "0klidosb",
@@ -12,6 +12,7 @@ const jornadaProjection = `
   _id,
   "slug": slug.current,
   nombre,
+  "tipo_evento": coalesce(tipo_evento, "jornada"),
   descripcion_corta,
   descripcion,
   fecha_inicio,
@@ -23,9 +24,11 @@ const jornadaProjection = `
   "imagen": imagen.asset->url,
   menu,
   precio,
+  horario,
   "participantes": participantes[]->{
     nombre,
-    web
+    web,
+    "slug": slug.current
   },
   organizador,
   imagen_credito,
@@ -41,54 +44,72 @@ const jornadaProjection = `
 `;
 
 type SanityJornada = Omit<Jornada, "participantes" | "enlaces_establecimientos"> & {
-  participantes?: { nombre?: string; web?: string }[];
+  participantes?: { nombre?: string; web?: string; slug?: string }[];
 };
 
 function normalizarJornada(documento: SanityJornada): Jornada {
   const establecimientos = (documento.participantes ?? []).filter(
-    (establecimiento): establecimiento is { nombre: string; web: string } =>
-      Boolean(establecimiento.nombre && establecimiento.web)
+    (establecimiento) => Boolean(establecimiento.nombre && (establecimiento.slug || establecimiento.web))
   );
-
   return {
     ...documento,
-    participantes: (documento.participantes ?? [])
-      .map((establecimiento) => establecimiento.nombre)
-      .filter((nombre): nombre is string => Boolean(nombre)),
-    enlaces_establecimientos: establecimientos.map(({ nombre, web }) => ({
-      nombre,
-      url: web,
-    })),
+    tipo_evento: documento.tipo_evento || "jornada",
+    participantes: (documento.participantes ?? []).map((establecimiento) => establecimiento.nombre).filter((nombre): nombre is string => Boolean(nombre)),
+    enlaces_establecimientos: establecimientos.map(({ nombre, slug, web }) => ({ nombre: nombre!, ...(slug ? { slug } : {}), ...(web ? { url: web } : {}) })),
   };
 }
 
-const cacheOptions = { next: { revalidate: 300, tags: ["jornadas"] } };
+const cacheOptions = { next: { revalidate: 300, tags: ["jornadas", "establecimientos"] } };
 
 export async function getJornadas(): Promise<Jornada[]> {
   const documentos = await sanityClient.fetch<SanityJornada[]>(
-    `*[_type == "jornada" && publicada == true] | order(fecha_inicio asc) { ${jornadaProjection} }`,
-    {},
-    cacheOptions
+    `*[_type == "jornada" && publicada == true] | order(fecha_inicio asc) { ${jornadaProjection} }`, {}, cacheOptions
   );
-
   return documentos.map(normalizarJornada);
+}
+
+export async function getJornadasGastronomicas(): Promise<Jornada[]> {
+  return (await getJornadas()).filter((evento) => evento.tipo_evento !== "feria");
+}
+
+export async function getFeriasAgroalimentarias(): Promise<Jornada[]> {
+  return (await getJornadas()).filter((evento) => evento.tipo_evento === "feria");
 }
 
 export async function getJornadaBySlug(slug: string): Promise<Jornada | undefined> {
   const documento = await sanityClient.fetch<SanityJornada | null>(
-    `*[_type == "jornada" && publicada == true && slug.current == $slug][0] { ${jornadaProjection} }`,
-    { slug },
-    cacheOptions
+    `*[_type == "jornada" && publicada == true && slug.current == $slug][0] { ${jornadaProjection} }`, { slug }, cacheOptions
   );
-
   return documento ? normalizarJornada(documento) : undefined;
 }
 
-// Consulta sencilla para comprobar que la web puede leer el dataset público.
-export async function comprobarConexionSanity() {
+const establecimientoProjection = `
+  nombre,
+  "slug": slug.current,
+  localidad,
+  concejo,
+  direccion,
+  telefono,
+  web,
+  notas,
+  "jornadas": *[_type == "jornada" && publicada == true && references(^._id)] | order(fecha_inicio desc) {
+    "slug": slug.current, nombre, fecha_inicio, fecha_fin, descripcion_corta,
+    "tipo_evento": coalesce(tipo_evento, "jornada")
+  }
+`;
+
+export async function getEstablecimientos(): Promise<Establecimiento[]> {
   return sanityClient.fetch(
-    '*[_type == "jornada" && publicada == true][0...1]{ _id, nombre }',
-    {},
-    cacheOptions
+    `*[_type == "establecimiento" && defined(slug.current)] | order(nombre asc) { nombre, "slug": slug.current }`, {}, cacheOptions
   );
+}
+
+export async function getEstablecimientoBySlug(slug: string): Promise<Establecimiento | undefined> {
+  return (await sanityClient.fetch<Establecimiento | null>(
+    `*[_type == "establecimiento" && slug.current == $slug][0] { ${establecimientoProjection} }`, { slug }, cacheOptions
+  )) || undefined;
+}
+
+export async function comprobarConexionSanity() {
+  return sanityClient.fetch('*[_type == "jornada" && publicada == true][0...1]{ _id, nombre }', {}, cacheOptions);
 }
