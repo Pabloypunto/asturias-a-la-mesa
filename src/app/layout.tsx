@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import "./globals.css";
 import site from "@/data/site.json";
+import CookieBanner from "@/components/CookieBanner";
 
 const siteUrl = site.url;
 
@@ -54,13 +54,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c") }} />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-5Z6DSZVW1K"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];\n            function gtag(){window.dataLayer.push(arguments);}\n            gtag('js', new Date());\n            gtag('config', 'G-5Z6DSZVW1K');`}
-        </Script>
         <header className="site-header">
           <Link className="brand" href="/" aria-label="Asturias a la Mesa, inicio">
             <span className="brand-mark">AM</span>
@@ -90,6 +83,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
           <span>Agenda de jornadas gastronómicas · Asturias</span>
         </footer>
+        <CookieBanner />
       </body>
     </html>
   );
