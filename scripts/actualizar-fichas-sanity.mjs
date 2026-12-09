@@ -43,9 +43,9 @@ const matanzaId = "jornada-matanza-caso-2026";
 const matanza = await client.fetch('*[_id == $id][0]{_id}',{id:matanzaId});
 if (!matanza) throw new Error(`No existe ${matanzaId}; se cancela para no crear una ficha duplicada.`);
 const participantesActuales = await client.fetch('*[_id == $id][0]{ "refs": participantes[]._ref }',{id:matanzaId});
-const refsConservadas = participantesActuales?.refs ?? [];
+const refsConservadas = (participantesActuales?.refs ?? []).filter(Boolean);
 const refsNuevas = participantesCaso.map((item)=>item.id);
-const participantesUnicos = [...new Set([...refsConservadas,...refsNuevas])].map((id)=>({_type:"reference",_ref:id,_key:id.replace(/[^a-z0-9]/gi,"").slice(-12)}));
+const participantesUnicos = [...new Set([...refsConservadas,...refsNuevas])].map((id)=>({_type:"reference",_ref:id,_key:(`est${id.replace(/[^a-z0-9]/gi,"").slice(-9)}`).slice(0,12)}));
 await client.patch(matanzaId).set({
   nombre:"Jornadas Gastronómicas de la Matanza de Caso",
   descripcion_corta:"Seis establecimientos de Caso ofrecen un menú tradicional de matanza, con fechas y teléfonos de participación diferenciados para cada restaurante.",
