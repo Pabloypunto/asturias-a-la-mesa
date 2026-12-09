@@ -19,14 +19,14 @@ const jornadas = JSON.parse(
 function slugify(value) {
   return value
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 }
 
 function participanteInfo(value) {
-  const match = value.match(/^(.*?)\\s*\\((.*?)\\)\\s*$/);
+  const match = value.match(/^(.*?)\s*\((.*?)\)\s*$/);
   return {
     nombre: match ? match[1].trim() : value.trim(),
     notas: match ? `Fechas indicadas en la fuente: ${match[2].trim()}` : undefined,
@@ -53,8 +53,11 @@ for (const jornada of jornadas) {
 
 let establecimientosNuevos = 0;
 for (const establecimiento of establecimientos.values()) {
-  const result = await client.createIfNotExists(establecimiento);
-  if (result?._id) establecimientosNuevos++;
+  const existing = await client.fetch('*[_id == $id][0]{_id}', {id: establecimiento._id});
+  if (!existing) {
+    await client.createIfNotExists(establecimiento);
+    establecimientosNuevos++;
+  }
 }
 
 let jornadasNuevas = 0;
@@ -92,11 +95,7 @@ for (const jornada of jornadas) {
     publicada: true,
   };
 
-  const existing = await client.fetch(
-    '*[_id == $id][0]{_id}',
-    {id: doc._id}
-  );
-
+  const existing = await client.fetch('*[_id == $id][0]{_id}', {id: doc._id});
   if (existing) {
     jornadasExistentes++;
     console.log(`Sin cambios (ya existe en Sanity): ${jornada.nombre}`);
@@ -108,4 +107,4 @@ for (const jornada of jornadas) {
   console.log(`Creada en Sanity: ${jornada.nombre}`);
 }
 
-console.log(`\\nImportación completada: ${jornadasNuevas} jornadas nuevas, ${jornadasExistentes} ya existentes sin modificar y ${establecimientosNuevos} establecimientos creados.`);
+console.log(`\nImportación completada: ${jornadasNuevas} jornadas nuevas, ${jornadasExistentes} ya existentes sin modificar y ${establecimientosNuevos} establecimientos creados.`);
