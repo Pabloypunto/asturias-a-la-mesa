@@ -34,6 +34,7 @@ function applyAnalyticsConsent(allowed: boolean) {
   if (typeof window === "undefined") return;
   if (allowed) {
     window.dataLayer = window.dataLayer || [];
+    (window as Window & { [key: string]: unknown })["ga-disable-" + GA_ID] = false;
     window.gtag = window.gtag || function (...args: unknown[]) { window.dataLayer?.push(args); };
     window.gtag("consent", "update", { analytics_storage: "granted" });
     if (!window.__asturiasGaLoaded) {
@@ -46,8 +47,15 @@ function applyAnalyticsConsent(allowed: boolean) {
       document.head.appendChild(script);
       window.__asturiasGaLoaded = true;
     }
-  } else if (window.gtag) {
-    window.gtag("consent", "update", { analytics_storage: "denied" });
+  } else {
+    (window as Window & { [key: string]: unknown })["ga-disable-" + GA_ID] = true;
+    if (window.gtag) window.gtag("consent", "update", { analytics_storage: "denied" });
+    document.cookie.split(";").forEach((item) => {
+      const name = item.split("=")[0].trim();
+      if (name === "_ga" || name.startsWith("_ga_")) {
+        document.cookie = name + "=; Max-Age=0; path=/; SameSite=Lax";
+      }
+    });
   }
 }
 
@@ -111,7 +119,7 @@ export default function CookieBanner() {
             </div>
             <p className="cookie-settings-intro">Puedes elegir qué cookies permites. Las necesarias están siempre activas porque permiten guardar tu elección y ofrecer las funciones básicas de la web.</p>
             <div className="cookie-category">
-              <div><strong>Cookies necesarias</strong><p>Imprescindibles para el funcionamiento básico y para recordar tus preferencias.</p></div>
+              <div><strong>Almacenamiento necesario</strong><p>Imprescindibles para el funcionamiento básico y para recordar tus preferencias.</p></div>
               <span className="cookie-always-on">Siempre activas</span>
             </div>
             <div className="cookie-category">
