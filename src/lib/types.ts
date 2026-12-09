@@ -1,6 +1,9 @@
+export type TipoEvento = "jornada" | "feria";
+
 export type Jornada = {
   slug: string;
   nombre: string;
+  tipo_evento?: TipoEvento;
   descripcion_corta: string;
   descripcion?: string;
   fecha_inicio: string;
@@ -12,8 +15,9 @@ export type Jornada = {
   imagen?: string;
   menu?: string;
   precio?: string;
+  horario?: string;
   participantes?: string[];
-  enlaces_establecimientos?: { nombre: string; url: string }[];
+  enlaces_establecimientos?: { nombre: string; slug?: string; url?: string }[];
   organizador?: string;
   imagen_credito?: string;
   imagen_licencia?: string;
@@ -25,4 +29,16 @@ export type Jornada = {
   ultima_verificacion: string;
   seo_title?: string;
   seo_description?: string;
+};
+
+export type Establecimiento = {
+  nombre: string;
+  slug: string;
+  localidad?: string;
+  concejo?: string;
+  direccion?: string;
+  telefono?: string;
+  web?: string;
+  notas?: string;
+  jornadas?: Pick<Jornada, "slug" | "nombre" | "fecha_inicio" | "fecha_fin" | "descripcion_corta" | "tipo_evento">[];
 };
