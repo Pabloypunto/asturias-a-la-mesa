@@ -65,11 +65,14 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
     ]
   };
   const enlacesEstablecimientos = evento.enlaces_establecimientos || [];
+  const esFeria = evento.tipo_evento === "feria";
+  const categoriaHref = esFeria ? "/ferias-agroalimentarias/" : "/jornadas-gastronomicas/";
+  const categoriaLabel = esFeria ? "Ferias agroalimentarias" : "Jornadas gastronómicas";
 
   return <article className="event-detail-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
-    <div className="detail-topline"><Link href="/jornadas-gastronomicas/">Jornadas gastronómicas</Link><span>/</span><Link href="/calendario/">Calendario</Link><span>/</span><span>{evento.localidad}</span></div>
+    <div className="detail-topline"><Link href={categoriaHref}>{categoriaLabel}</Link><span>/</span><Link href="/calendario/">Calendario</Link><span>/</span><span>{evento.localidad}</span></div>
     <header className="detail-hero">
       <div className="detail-hero-copy">
         <span className="eyebrow">CUADERNO DE SABORES · {evento.comarca?.toUpperCase() || "ASTURIAS"}</span>
@@ -99,7 +102,7 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
         {evento.participantes && evento.participantes.length > 0 && <section className="detail-participants">
           <span className="eyebrow">DÓNDE DISFRUTARLA</span>
           <h2>Establecimientos participantes</h2>
-          <ul>{evento.participantes.map(nombre => { const enlace = enlacesEstablecimientos.find(item => item.nombre === nombre); return <li key={nombre}>{enlace ? <a href={enlace.url} target="_blank" rel="noopener noreferrer">{nombre} ↗</a> : nombre}</li>; })}</ul>
+          <ul>{evento.participantes.map(nombre => { const enlace = enlacesEstablecimientos.find(item => item.nombre === nombre); return <li key={nombre}>{enlace?.slug ? <Link href={`/establecimientos/${enlace.slug}/`}>{nombre} ↗</Link> : enlace?.url ? <a href={enlace.url} target="_blank" rel="noopener noreferrer">{nombre} ↗</a> : nombre}</li>; })}</ul>
         </section>}
         <section className="detail-source">
           <div><span className="eyebrow">INFORMACIÓN CONTRASTADA</span><p>Última comprobación: {formatDate(evento.ultima_verificacion, true)}.</p></div>
@@ -118,6 +121,7 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
             {evento.comarca && <div><dt>Comarca</dt><dd>{evento.comarca}</dd></div>}
             {evento.precio && <div><dt>Precio</dt><dd>{evento.precio}</dd></div>}
             {evento.direccion && <div><dt>Dirección</dt><dd>{evento.direccion}</dd></div>}
+            {evento.horario && <div><dt>Horario</dt><dd>{evento.horario}</dd></div>}
             {evento.telefono && <div><dt>Teléfono</dt><dd>{evento.telefono}</dd></div>}
           </dl>
           <p className="detail-advice">Antes de salir, confirma horarios, disponibilidad y reservas con los establecimientos.</p>
@@ -129,8 +133,8 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
 
     {relacionadas.length > 0 && <section className="detail-related">
       <div className="detail-related-heading">
-        <div><span className="eyebrow">SIGUE DESCUBRIENDO</span><h2>Otras jornadas gastronómicas</h2><p>Más citas para seguir recorriendo Asturias a través de su gastronomía.</p></div>
-        <Link className="detail-related-all" href="/jornadas-gastronomicas/">Ver todas las jornadas ↗</Link>
+        <div><span className="eyebrow">SIGUE DESCUBRIENDO</span><h2>Otras citas gastronómicas</h2><p>Más eventos para seguir recorriendo Asturias a través de su gastronomía.</p></div>
+        <Link className="detail-related-all" href={categoriaHref}>Ver {esFeria ? "todas las ferias" : "todas las jornadas"} ↗</Link>
       </div>
       <div className="detail-related-track" aria-label="Otras jornadas gastronómicas">
         {relacionadas.map(e => <article className="detail-related-card" key={e.slug}>
