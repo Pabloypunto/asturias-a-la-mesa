@@ -19,14 +19,14 @@ const jornadas = JSON.parse(
 function slugify(value) {
   return value
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\\u0300-\\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 }
 
 function participanteInfo(value) {
-  const match = value.match(/^(.*?)\s*\((.*?)\)\s*$/);
+  const match = value.match(/^(.*?)\\s*\\((.*?)\\)\\s*$/);
   return {
     nombre: match ? match[1].trim() : value.trim(),
     notas: match ? `Fechas indicadas en la fuente: ${match[2].trim()}` : undefined,
@@ -40,14 +40,25 @@ for (const jornada of jornadas) {
     const info = participanteInfo(raw);
     const id = `establecimiento-${slugify(info.nombre)}`;
     if (!establecimientos.has(id)) {
-      establecimientos.set(id, {_id: id, _type: "establecimiento", nombre: info.nombre, slug: {current: slugify(info.nombre)}, ...(info.notas ? {notas: info.notas} : {})});
+      establecimientos.set(id, {
+        _id: id,
+        _type: "establecimiento",
+        nombre: info.nombre,
+        slug: {current: slugify(info.nombre)},
+        ...(info.notas ? {notas: info.notas} : {}),
+      });
     }
   }
 }
 
+let establecimientosNuevos = 0;
 for (const establecimiento of establecimientos.values()) {
-  await client.createOrReplace(establecimiento);
+  const result = await client.createIfNotExists(establecimiento);
+  if (result?._id) establecimientosNuevos++;
 }
+
+let jornadasNuevas = 0;
+let jornadasExistentes = 0;
 
 for (const jornada of jornadas) {
   const doc = {
@@ -74,12 +85,27 @@ for (const jornada of jornadas) {
     } : {}),
     ...(jornada.organizador ? {organizador: jornada.organizador} : {}),
     ...(jornada.reservas_url ? {reservas_url: jornada.reservas_url} : {}),
+    ...(jornada.seo_title ? {seo_title: jornada.seo_title} : {}),
+    ...(jornada.seo_description ? {seo_description: jornada.seo_description} : {}),
     fuente_url: jornada.fuente_url,
     ultima_verificacion: jornada.ultima_verificacion,
     publicada: true,
   };
-  await client.createOrReplace(doc);
-  console.log(`Importada: ${jornada.nombre}`);
+
+  const existing = await client.fetch(
+    '*[_id == $id][0]{_id}',
+    {id: doc._id}
+  );
+
+  if (existing) {
+    jornadasExistentes++;
+    console.log(`Sin cambios (ya existe en Sanity): ${jornada.nombre}`);
+    continue;
+  }
+
+  await client.createIfNotExists(doc);
+  jornadasNuevas++;
+  console.log(`Creada en Sanity: ${jornada.nombre}`);
 }
 
-console.log(`\nImportación completada: ${jornadas.length} jornadas y ${establecimientos.size} establecimientos.`);
+console.log(`\\nImportación completada: ${jornadasNuevas} jornadas nuevas, ${jornadasExistentes} ya existentes sin modificar y ${establecimientosNuevos} establecimientos creados.`);
