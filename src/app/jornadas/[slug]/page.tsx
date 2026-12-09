@@ -60,7 +60,7 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl },
-      { "@type": "ListItem", position: 2, name: "Jornadas gastronómicas", item: `${siteUrl}/jornadas-gastronomicas/` },
+      { "@type": "ListItem", position: 2, name: evento.tipo_evento === "feria" ? "Ferias agroalimentarias" : "Jornadas gastronómicas", item: `${siteUrl}${evento.tipo_evento === "feria" ? "/ferias-agroalimentarias/" : "/jornadas-gastronomicas/"}` },
       { "@type": "ListItem", position: 3, name: evento.nombre, item: `${siteUrl}/jornadas/${evento.slug}/` }
     ]
   };
