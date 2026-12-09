@@ -328,3 +328,20 @@ img{display:block;max-width:100%}
   .site-footer{padding:42px 20px}.footer-main{flex-direction:column;gap:22px}.footer-nav{flex-direction:column;gap:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+
+/* Fichas internas de establecimientos y navegación entre categorías */
+.establishment-facts{margin:42px 0;padding:26px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);max-width:760px}
+.establishment-facts h2,.establishment-events h2{font:500 32px/1.1 var(--serif);margin:10px 0 22px}
+.establishment-facts dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.establishment-facts dl div{padding:13px 0;border-top:1px solid var(--line)}
+.establishment-facts dt{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.establishment-facts dd{margin:0;font-size:13px;color:var(--ink)}
+.establishment-events{max-width:760px;margin:48px 0}
+.establishment-events ul{list-style:none;padding:0;margin:20px 0}
+.establishment-events li{padding:18px 0;border-top:1px solid var(--line)}
+.establishment-events li>span{display:block;color:var(--red);font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.establishment-events li>a{font:500 22px/1.2 var(--serif);color:var(--ink)}
+.establishment-events li>p{font-size:12px;color:var(--muted);line-height:1.7}
+.listing-summary a+a{margin-left:18px}
+@media(max-width:620px){.establishment-facts dl{grid-template-columns:1fr}.listing-summary a+a{margin-left:0}}
