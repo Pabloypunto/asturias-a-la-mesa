@@ -16,9 +16,9 @@ export default function CookiesPage() {
       <p className="cookie-policy-lead">En Asturias a la Mesa utilizamos un número limitado de tecnologías de almacenamiento. Las cookies no necesarias, destinadas a medir el uso de la web, solo se activan cuando prestas tu consentimiento.</p>
       <h2>¿Qué son las cookies?</h2>
       <p>Las cookies son pequeños archivos o identificadores que un sitio web puede almacenar en el navegador o dispositivo del visitante. Permiten, por ejemplo, recordar preferencias o medir cómo se utiliza una página.</p>
-      <h2>¿Qué categorías utilizamos?</h2>
-      <h3>Cookies necesarias</h3>
-      <p>Son las imprescindibles para el funcionamiento básico del sitio y para recordar la elección que haces en el aviso de cookies. No se utilizan para elaborar perfiles publicitarios.</p>
+      <h2>¿Qué tecnologías utilizamos?</h2>
+      <h3>Almacenamiento necesario</h3>
+      <p>Guardamos tu elección en el almacenamiento local del navegador para recordar si has aceptado o rechazado la analítica. Este almacenamiento es necesario para respetar tu decisión y no se utiliza para elaborar perfiles publicitarios.</p>
       <h3>Cookies analíticas (opcionales)</h3>
       <p>Si las aceptas, utilizamos Google Analytics 4, un servicio de analítica web de Google, para obtener estadísticas sobre la utilización del sitio y mejorar sus contenidos. Si las rechazas, Google Analytics no se carga.</p>
       <h2>Cookies de Google Analytics</h2>
