@@ -10,7 +10,17 @@
     "concejo": "Mieres",
     "comarca": "Montaña Central",
     "producto_protagonista": "Pote minero asturiano",
-    "participantes": ["Casa Ita", "Casa Migio", "Casa Nando", "Centro de Mayores de Turón", "Coimbra", "La Caleyuca", "Mesón de Carlos", "Rincón de Gabi", "Vatur"],
+    "participantes": [
+      "Casa Ita",
+      "Casa Migio",
+      "Casa Nando",
+      "Centro de Mayores de Turón",
+      "Coimbra",
+      "La Caleyuca",
+      "Mesón de Carlos",
+      "Rincón de Gabi",
+      "Vatur"
+    ],
     "fuente_url": "https://www.turismoasturias.es/agenda-new1/-/calendarsuite/event/xxxv-jornadas-gastronomicas-del-pote-de-turon-mieres/6353290/tbnDIQWvnv3s",
     "ultima_verificacion": "2026-12-04"
   },
@@ -39,7 +49,17 @@
     "concejo": "Bimenes",
     "comarca": "Comarca de la Sidra",
     "producto_protagonista": "Gochu (cerdo)",
-    "participantes": ["Bar La Campa San Juan", "Albergue de Peyacoves", "Café Bar La Vega", "Bar Vigil", "Palacio Marqués de Casa Gómez", "Bar Valle Astur", "Bar El Llugar", "Bar El Diablu Burlón", "Bar La Ginatical"],
+    "participantes": [
+      "Bar La Campa San Juan",
+      "Albergue de Peyacoves",
+      "Café Bar La Vega",
+      "Bar Vigil",
+      "Palacio Marqués de Casa Gómez",
+      "Bar Valle Astur",
+      "Bar El Llugar",
+      "Bar El Diablu Burlón",
+      "Bar La Ginatical"
+    ],
     "fuente_url": "https://www.turismoasturias.es/agenda-de-asturias/gastronomia/-/calendarsuite/event/xxix-xornaes-gastronomiques-del-gochu/21436991/jr0cMeS144cd",
     "ultima_verificacion": "2026-12-04"
   },
@@ -84,22 +104,48 @@
     "producto_protagonista": "Productos del cerdo y cocina de matanza",
     "menu": "Sopa de hígado, morcilla fresca, manos de cerdo, picadillo, chuletas y postres caseros. Incluye pan, vino y café.",
     "precio": "30 € por persona",
-    "participantes": ["Los Arrudos (3–18 dic)", "La Campa (4–8 dic)", "El Xierru (4–8 dic)", "La Encruceyada (4–13 dic)", "El Mirador de Tanes (5–8 dic)", "Casa Zulima (5–13 dic)"],
+    "participantes": [
+      "Los Arrudos (3–18 dic)",
+      "La Campa (4–8 dic)",
+      "El Xierru (4–8 dic)",
+      "La Encruceyada (4–13 dic)",
+      "El Mirador de Tanes (5–8 dic)",
+      "Casa Zulima (5–13 dic)"
+    ],
     "fuente_url": "https://www.turismoasturias.es/agenda-de-asturias/-/calendarsuite/event/jornadas-de-la-matanza-caso/21524303/JXvXAPSD7JC0",
     "ultima_verificacion": "2026-12-04"
   },
   {
     "slug": "su-excelencia-fabada-langreo-2026",
-    "nombre": "XLIX Fiesta Gastronómica Su Excelencia La Fabada",
-    "descripcion_corta": "La Felguera rinde homenaje a la fabada asturiana con una fiesta gastronómica de interés turístico y menús en los establecimientos locales.",
-    "descripcion": "La Felguera celebra la XLIX edición de Su Excelencia La Fabada, organizada por la Sociedad de Festejos y Cultura San Pedro. Bares, sidrerías y restaurantes de la localidad ofrecen menús con la fabada como protagonista. La fiesta está declarada de Interés Turístico del Principado de Asturias y se celebra durante el segundo fin de semana de diciembre.",
-    "fecha_inicio": "2026-12-12",
+    "nombre": "XLVI Fiesta Gastronómica Su Excelencia La Fabada",
+    "descripcion_corta": "La Felguera celebra la 46.ª edición de su fiesta gastronómica dedicada a la fabada, con menús en 19 establecimientos y un programa de actividades durante diez días.",
+    "descripcion": "La Felguera acoge la XLVI edición de Su Excelencia La Fabada, Fiesta de Interés Turístico del Principado de Asturias. Del 4 al 13 de diciembre, 19 establecimientos hosteleros ofrecen menús con la fabada como protagonista. La programación se completa con un mercado de productos asturianos, visitas teatralizadas, actuaciones musicales y el tradicional concurso de fabada. El sábado 12 tendrá lugar el primer capítulo de la Cofradía Gastronómica Su Excelencia La Fabada. Se recomienda reservar mesa con antelación.",
+    "fecha_inicio": "2026-12-04",
     "fecha_fin": "2026-12-13",
     "localidad": "La Felguera",
     "concejo": "Langreo",
     "comarca": "Valle del Nalón",
     "producto_protagonista": "Fabada asturiana",
-    "fuente_url": "https://www.turismoasturias.es/agenda-de-asturias/-/calendarsuite/event/xlix-fiesta-gastronomica-su-excelencia-la-fabada-langreo/6349493/JXvXAPSD7JC0",
-    "ultima_verificacion": "2026-12-04"
+    "fuente_url": "https://www.turismoasturias.es/agenda-de-asturias/fiestas/-/calendarsuite/event/xlvi-fiesta-gastronomica-su-excelencia-la-fabada-langreo/6349493/jr0cMeS144cd",
+    "ultima_verificacion": "2026-12-09",
+    "seo_title": "Su Excelencia La Fabada 2026 en La Felguera | Asturias",
+    "seo_description": "La XLVI Fiesta Su Excelencia La Fabada se celebra en La Felguera del 4 al 13 de diciembre, con menús en 19 establecimientos y actividades."
+  },
+  {
+    "slug": "la-cheesecake-fest-aviles-2026",
+    "nombre": "La Cheesecake Fest",
+    "descripcion_corta": "Avilés acoge un festival gastronómico dedicado a las tartas de queso, con más de quince variedades, propuestas saladas y votación popular.",
+    "descripcion": "La Cheesecake Fest llega por primera vez a Avilés con cuatro jornadas dedicadas a las tartas de queso en el Pabellón de Exposiciones de La Magdalena. El público podrá descubrir distintas elaboraciones, desde recetas clásicas hasta sabores originales, y votar por su tarta favorita. El festival contará también con propuestas gastronómicas saladas, música y una zona infantil. La entrada y el aparcamiento son gratuitos y el recinto admite mascotas. El jueves 10 y el viernes 11 abrirá de 17:00 a 00:00; el sábado 12 y el domingo 13, de 12:00 a 00:00.",
+    "fecha_inicio": "2026-12-10",
+    "fecha_fin": "2026-12-13",
+    "localidad": "Avilés",
+    "concejo": "Avilés",
+    "comarca": "Comarca de Avilés",
+    "producto_protagonista": "Tartas de queso",
+    "direccion": "Pabellón de Exposiciones de La Magdalena, Avilés",
+    "fuente_url": "https://www.turismoasturias.es/agenda-de-asturias/gastronomia/-/calendarsuite/event/la-cheesecake-fest/21524215/jr0cMeS144cd",
+    "ultima_verificacion": "2026-12-09",
+    "seo_title": "La Cheesecake Fest en Avilés 2026 | Fechas y horarios",
+    "seo_description": "La Cheesecake Fest llega a Avilés del 10 al 13 de diciembre. Tartas de queso, propuestas saladas y entrada gratuita en La Magdalena."
   }
 ]
