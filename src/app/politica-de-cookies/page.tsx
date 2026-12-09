@@ -29,7 +29,7 @@ export default function CookiesPage() {
 
       <h2>¿Cómo puedes cambiar tu elección?</h2>
       <p>Puedes aceptar, rechazar o configurar las cookies analíticas desde el aviso inicial. Después, puedes modificar o retirar tu consentimiento en cualquier momento mediante el acceso permanente «Preferencias de cookies», situado en la parte inferior de la web.</p>
-      <p>La elección se guarda en el almacenamiento local de tu navegador. Si borras los datos del navegador o utilizas otro dispositivo o navegador, es posible que volvamos a mostrarte el aviso.</p>
+      <p>La elección se guarda en el almacenamiento local de tu navegador durante un máximo de 24 meses. Después de ese plazo, o si borras los datos del navegador o utilizas otro dispositivo o navegador, volveremos a mostrarte el aviso para que puedas elegir de nuevo.</p>
 
       <h2>Responsable y más información</h2>
       <p>El responsable de Asturias a la Mesa es Pablo Naves Pérez. Para cualquier consulta sobre privacidad puedes escribir a <a href="mailto:pablonape@gmail.com">pablonape@gmail.com</a>. Consulta también la <Link href="/politica-de-privacidad/">política de privacidad</Link>.</p>
