@@ -42,6 +42,10 @@ await client.patch(fabadaId).set({
 const matanzaId = "jornada-matanza-caso-2026";
 const matanza = await client.fetch('*[_id == $id][0]{_id}',{id:matanzaId});
 if (!matanza) throw new Error(`No existe ${matanzaId}; se cancela para no crear una ficha duplicada.`);
+const participantesActuales = await client.fetch('*[_id == $id][0]{ "refs": participantes[]._ref }',{id:matanzaId});
+const refsConservadas = participantesActuales?.refs ?? [];
+const refsNuevas = participantesCaso.map((item)=>item.id);
+const participantesUnicos = [...new Set([...refsConservadas,...refsNuevas])].map((id)=>({_type:"reference",_ref:id,_key:id.replace(/[^a-z0-9]/gi,"").slice(-12)}));
 await client.patch(matanzaId).set({
   nombre:"Jornadas Gastronómicas de la Matanza de Caso",
   descripcion_corta:"Seis establecimientos de Caso ofrecen un menú tradicional de matanza, con fechas y teléfonos de participación diferenciados para cada restaurante.",
@@ -50,7 +54,7 @@ await client.patch(matanzaId).set({
   producto_protagonista:"Productos del cerdo y cocina de matanza",
   menu:"Sopa de hígado, morcilla fresca, manos de cerdo, picadillo, chuletas y postres caseros. Precio: 30 € por persona; incluye postre, pan, vino y café.",
   precio:"30 € por persona",
-  participantes:participantesCaso.map((item)=>({_type:"reference",_ref:item.id,_key:item.slug})),
+  participantes:participantesUnicos,
   fuente_url:"https://www.turismoasturias.es/agenda-de-asturias/gastronomia/-/calendarsuite/event/jornadas-de-la-matanza-caso/21524303/jr0cMeS144cd",
   ultima_verificacion:"2026-12-09", seo_title:"Jornadas de la Matanza de Caso 2026 | Restaurantes y menú",
   seo_description:"Consulta el menú, precio, fechas y teléfonos de los seis restaurantes participantes en las Jornadas de la Matanza de Caso 2026."
