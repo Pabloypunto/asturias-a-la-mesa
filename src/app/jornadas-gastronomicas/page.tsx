@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getJornadas } from "@/lib/sanity";
+import { getJornadasGastronomicas } from "@/lib/sanity";
 
 export const revalidate = 300;
 
@@ -16,14 +16,14 @@ function formatDate(date: string) {
 }
 
 export default async function JornadasPage() {
-  const eventos = await getJornadas();
+  const eventos = await getJornadasGastronomicas();
 
   return (
     <section className="content-page listing-page">
       <span className="eyebrow">AGENDA · ASTURIAS</span>
       <h1>Jornadas gastronómicas en Asturias</h1>
       <p>Consulta las jornadas gastronómicas anunciadas en Asturias, sus fechas y las localidades participantes. Cada ficha incluye la información disponible y un enlace a la fuente original.</p>
-      <div className="listing-summary"><strong>{eventos.length}</strong><span>jornadas en la agenda</span><Link href="/calendario/">Consultar por mes ↗</Link></div>
+      <div className="listing-summary"><strong>{eventos.length}</strong><span>jornadas en la agenda</span><Link href="/calendario/">Consultar por mes ↗</Link><Link href="/ferias-agroalimentarias/">Ferias y mercados ↗</Link></div>
       <h2>Jornadas incluidas en la agenda</h2>
       {eventos.length > 0 ? <div className="event-grid">
         {eventos.map((evento) => (
@@ -43,7 +43,7 @@ export default async function JornadasPage() {
       <div className="listing-footnote">
         <h2>Fechas y actualizaciones</h2>
         <p>La agenda se actualiza a medida que las organizaciones y las instituciones publican sus programas. Las fechas pueden variar según el establecimiento; consulta siempre la fuente y confirma los detalles antes de acudir.</p>
-        <p>Para localizar jornadas en un periodo concreto, utiliza el <Link href="/calendario/">calendario gastronómico por meses</Link>.</p>
+        <p>Para localizar jornadas en un periodo concreto, utiliza el <Link href="/calendario/">calendario gastronómico por meses</Link>. También puedes consultar las <Link href="/ferias-agroalimentarias/">ferias agroalimentarias y mercados</Link>.</p>
       </div>
     </section>
   );
