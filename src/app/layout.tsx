@@ -79,6 +79,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link href="/calendario/">Calendario gastronómico</Link>
               <Link href="/ferias-agroalimentarias/">Ferias y mercados</Link>
               <Link href="/sobre-nosotros/">Sobre el proyecto</Link>
+              <Link href="/aviso-legal/">Aviso legal</Link>
+              <Link href="/politica-de-privacidad/">Política de privacidad</Link>
               <Link href="/politica-de-cookies/">Política de cookies</Link>
             </nav>
           </div>
