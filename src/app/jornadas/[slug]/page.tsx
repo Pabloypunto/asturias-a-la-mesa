@@ -102,7 +102,7 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
         {evento.participantes && evento.participantes.length > 0 && <section className="detail-participants">
           <span className="eyebrow">DÓNDE DISFRUTARLA</span>
           <h2>Establecimientos participantes</h2>
-          <ul>{evento.participantes.map(nombre => { const enlace = enlacesEstablecimientos.find(item => item.nombre === nombre); return <li key={nombre}>{enlace?.slug ? <Link href={`/establecimientos/${enlace.slug}/`}>{nombre} ↗</Link> : enlace?.url ? <a href={enlace.url} target="_blank" rel="noopener noreferrer">{nombre} ↗</a> : nombre}</li>; })}</ul>
+          <ul>{evento.participantes.map(nombre => { const enlace = enlacesEstablecimientos.find(item => item.nombre === nombre); return <li key={nombre}>{enlace?.slug ? <Link href={`/establecimientos/${enlace.slug}/`}>{nombre} ↗</Link> : enlace?.url ? <a href={enlace.url} target="_blank" rel="noopener noreferrer">{nombre} ↗</a> : nombre}{enlace?.desde && enlace?.hasta ? <small className="participant-dates"> · {formatDate(enlace.desde)}–{formatDate(enlace.hasta)}</small> : null}</li>; })}</ul>
         </section>}
         <section className="detail-source">
           <div><span className="eyebrow">INFORMACIÓN CONTRASTADA</span><p>Última comprobación: {formatDate(evento.ultima_verificacion, true)}.</p></div>
