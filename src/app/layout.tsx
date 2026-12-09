@@ -61,6 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <nav aria-label="Navegación principal">
             <Link href="/">Este fin de semana</Link>
             <Link href="/jornadas-gastronomicas/">Jornadas</Link>
+            <Link href="/ferias-agroalimentarias/">Ferias y mercados</Link>
             <Link href="/calendario/">Calendario</Link>
             <Link href="/sobre-nosotros/">El proyecto</Link>
           </nav>
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <nav className="footer-nav" aria-label="Enlaces del pie de página">
               <Link href="/jornadas-gastronomicas/">Todas las jornadas</Link>
               <Link href="/calendario/">Calendario gastronómico</Link>
+              <Link href="/ferias-agroalimentarias/">Ferias y mercados</Link>
               <Link href="/sobre-nosotros/">Sobre el proyecto</Link>
             </nav>
           </div>
