@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getEstablecimientoBySlug, getEstablecimientos } from "@/lib/sanity";
+
+export const revalidate = 300;
+type Props = {params: Promise<{slug:string}>};
+export async function generateStaticParams() { return (await getEstablecimientos()).map((item)=>({slug:item.slug})); }
+export async function generateMetadata({params}:Props):Promise<Metadata> {
+  const {slug}=await params; const item=await getEstablecimientoBySlug(slug);
+  if(!item) return {title:"Establecimiento no encontrado",robots:{index:false,follow:false}};
+  return {title:`${item.nombre}${item.localidad ? ` en ${item.localidad}` : ""} | Asturias a la Mesa`,description:`Información de ${item.nombre}${item.localidad ? `, en ${item.localidad}` : ""}: ubicación, contacto y jornadas gastronómicas en las que participa.`,alternates:{canonical:`/establecimientos/${item.slug}/`},robots:{index:true,follow:true}};
+}
+export default async function EstablecimientoPage({params}:Props) {
+  const {slug}=await params; const item=await getEstablecimientoBySlug(slug); if(!item) notFound();
+  return <article className="content-page establishment-page">
+    <div className="detail-topline"><Link href="/">Inicio</Link><span>/</span><Link href="/jornadas-gastronomicas/">Jornadas gastronómicas</Link><span>/</span><span>{item.nombre}</span></div>
+    <span className="eyebrow">ESTABLECIMIENTO · ASTURIAS</span><h1>{item.nombre}</h1>
+    <p>{item.localidad ? `${item.nombre} se encuentra en ${item.localidad}` : item.nombre}{item.concejo ? `, en el concejo de ${item.concejo}` : ""}. Consulta aquí sus datos de contacto y las citas gastronómicas vinculadas a este establecimiento.</p>
+    <section className="establishment-facts"><h2>Información del establecimiento</h2><dl>
+      {item.localidad && <div><dt>Localidad</dt><dd>{item.localidad}</dd></div>}{item.concejo && <div><dt>Concejo</dt><dd>{item.concejo}</dd></div>}{item.direccion && <div><dt>Dirección</dt><dd>{item.direccion}</dd></div>}{item.telefono && <div><dt>Teléfono</dt><dd><a href={`tel:${item.telefono.replace(/\s/g,"")}`}>{item.telefono}</a></dd></div>}{item.web && <div><dt>Web</dt><dd><a href={item.web} target="_blank" rel="noopener noreferrer">Web oficial ↗</a></dd></div>}
+    </dl></section>
+    <section className="establishment-events"><span className="eyebrow">AGENDA VINCULADA</span><h2>Jornadas y eventos en los que participa</h2>
+      {item.jornadas?.length ? <ul>{item.jornadas.map((evento)=><li key={evento.slug}><span>{new Date(evento.fecha_inicio+"T00:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}</span><Link href={`/jornadas/${evento.slug}/`}>{evento.nombre} ↗</Link><p>{evento.descripcion_corta}</p></li>)}</ul> : <p>Por el momento no hay jornadas publicadas vinculadas a este establecimiento.</p>}
+    </section>
+    <div className="detail-footer-links"><Link href="/jornadas-gastronomicas/">← Ver todas las jornadas</Link><Link href="/calendario/">Consultar calendario ↗</Link></div>
+  </article>;
+}
