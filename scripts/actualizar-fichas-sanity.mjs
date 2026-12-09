@@ -74,4 +74,18 @@ await client.createIfNotExists({
   seo_description:"La XXI Feria Agroalimentaria y d’Artesanía de Bimenes se celebra el 6 de diciembre de 2026 en Santuyano, de 10:00 a 15:00."
 });
 
+// El documento ya existía: asignamos la categoría sin sustituir sus demás campos.
+await client.patch("jornada-xxi-feria-agroalimentaria-artesania-bimenes-2026")
+  .set({tipo_evento:"feria", publicada:true})
+  .setIfMissing({
+    nombre:"XXI Feria Agroalimentaria y d’Artesanía de Bimenes",
+    slug:{current:"xxi-feria-agroalimentaria-artesania-bimenes-2026"},
+    fecha_inicio:"2026-12-06", fecha_fin:"2026-12-06",
+    localidad:"Santuyano / San Julián", concejo:"Bimenes",
+    descripcion_corta:"Productores agroalimentarios y artesanos se reúnen en Santuyano en una feria vinculada a las Xornaes del Gochu.",
+    horario:"10:00–15:00", producto_protagonista:"Productos agroalimentarios locales y artesanía",
+    ultima_verificacion:"2026-12-09"
+  })
+  .commit();
+
 console.log("Actualización selectiva completada: 1 ficha de fabada actualizada, 6 establecimientos completados, ficha de la Matanza enlazada a sus 6 participantes y feria de Bimenes creada si no existía.");
