@@ -7,7 +7,16 @@ export const revalidate = 300;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = site.url;
   const [eventos, establecimientos] = await Promise.all([getJornadas(), getEstablecimientos()]);
-  const paginas = ["", "/jornadas-gastronomicas/", "/ferias-agroalimentarias/", "/calendario/", "/sobre-nosotros/"];
+  const paginas = [
+    "",
+    "/jornadas-gastronomicas/",
+    "/ferias-agroalimentarias/",
+    "/calendario/",
+    "/sobre-nosotros/",
+    "/aviso-legal/",
+    "/politica-de-privacidad/",
+    "/politica-de-cookies/"
+  ];
 
   return [
     ...paginas.map((path) => ({
