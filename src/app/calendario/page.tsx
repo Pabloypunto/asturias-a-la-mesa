@@ -39,7 +39,7 @@ export default async function CalendarioPage() {
       <div className="calendar-masthead-copy">
         <span className="eyebrow">ASTURIAS A LA MESA · AGENDA ANUAL</span>
         <h1>Calendario gastronómico de Asturias</h1>
-        <p>Consulta las eventos gastronómicos previstos a lo largo del año. Selecciona un mes para ver las citas confirmadas, sus fechas y dónde se celebran.</p>
+        <p>Consulta los eventos gastronómicos previstos a lo largo del año. Selecciona un mes para ver las citas confirmadas, sus fechas y dónde se celebran.</p>
         <div className="calendar-masthead-meta"><span>{year}</span><i /><span>12 MESES</span><i /><span>{eventosAnio.length} EVENTOS EN AGENDA</span></div>
       </div>
       <aside className="calendar-index" aria-label="Resumen del calendario">
@@ -48,7 +48,7 @@ export default async function CalendarioPage() {
         <span>enero — diciembre</span>
         <div className="calendar-index-rule" />
         <p>Una vista clara de la agenda, mes a mes.</p>
-        <Link href="/eventos-gastronomicas/">Ver todas las eventos</Link>
+        <Link href="/jornadas-gastronomicas/">Ver todas las eventos</Link>
       </aside>
     </header>
 
@@ -56,7 +56,7 @@ export default async function CalendarioPage() {
       <div className="calendar-section-intro">
         <span className="eyebrow">SELECCIONA UN MES</span>
         <h2>La agenda del año</h2>
-        <p>Entra en cada mes para consultar las eventos que coinciden con esas fechas. Los meses sin citas confirmadas se mantienen visibles y se actualizarán cuando haya nueva información.</p>
+        <p>Entra en cada mes para consultar los eventos que coinciden con esas fechas. Los meses sin citas confirmadas se mantienen visibles y se actualizarán cuando haya nueva información.</p>
       </div>
 
       <div className="calendar-month-grid">
@@ -65,7 +65,7 @@ export default async function CalendarioPage() {
           return <Link className={`calendar-month-cell${index === monthActual ? " is-current" : ""}`} href={monthHref(index, year)} key={mes}>
             <span className="calendar-month-number">{String(index + 1).padStart(2, "0")}</span>
             <strong>{mes}</strong>
-            <span className="calendar-month-status">{conteos[index] ? `${conteos[index]} ${conteos[index] === 1 ? "jornada" : "eventos"}` : "Consultar mes"}</span>
+            <span className="calendar-month-status">{conteos[index] ? `${conteos[index]} ${conteos[index] === 1 ? "evento" : "eventos"}` : "Consultar mes"}</span>
             {index === monthActual && <span className="calendar-current-label">MES ACTUAL</span>}
             <span className="calendar-month-arrow" aria-hidden="true">↗</span>
           </Link>;
@@ -77,7 +77,7 @@ export default async function CalendarioPage() {
         <p>La agenda se completa a medida que ayuntamientos, asociaciones y organizadores anuncian sus eventos. Cuando una fecha todavía no está confirmada, no la damos por hecha.</p>
       </div>
       <nav className="calendar-bottom-nav" aria-label="Más información">
-        <Link href="/eventos-gastronomicas/"><span>01 / EXPLORAR</span><strong>Todas las eventos</strong><i>↗</i></Link>
+        <Link href="/jornadas-gastronomicas/"><span>01 / EXPLORAR</span><strong>Todos los eventos</strong><i>↗</i></Link>
         <Link href="/"><span>02 / ESTE FIN DE SEMANA</span><strong>Volver a la portada</strong><i>↗</i></Link>
       </nav>
     </main>
