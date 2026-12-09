@@ -27,10 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { periodo } = await params;
   const parsed = parsePeriodo(periodo);
   if (!parsed) return { title: "Mes no encontrado" };
-  const title = `Jornadas gastronómicas en ${parsed.nombre} de ${parsed.year} | Asturias`;
+  const title = `Agenda gastronómica en ${parsed.nombre} de ${parsed.year} | Asturias`;
   return {
     title,
-    description: `Consulta las jornadas gastronómicas previstas en Asturias durante ${parsed.nombre} de ${parsed.year}: fechas, localidades y detalles.`,
+    description: `Consulta las eventos gastronómicos previstos en Asturias durante ${parsed.nombre} de ${parsed.year}: fechas, localidades y detalles.`,
     alternates: { canonical: `/calendario/${periodo}/` },
     robots: { index: true, follow: true }
   };
@@ -56,8 +56,8 @@ export default async function MesCalendarioPage({ params }: Props) {
         <Link className="calendar-back-link" href="/calendario/">← Calendario anual</Link>
         <span className="eyebrow">AGENDA MENSUAL · ASTURIAS</span>
         <h1>{parsed.nombre.charAt(0).toUpperCase() + parsed.nombre.slice(1)} de {parsed.year}</h1>
-        <p>Jornadas gastronómicas que se celebran en Asturias durante este mes. Las citas se ordenan por fecha de inicio.</p>
-        <div className="calendar-masthead-meta"><span>{delMes.length} {delMes.length === 1 ? "JORNADA" : "JORNADAS"}</span><i /><span>ASTURIAS</span></div>
+        <p>Eventos gastronómicos que se celebran en Asturias durante este mes. Las citas se ordenan por fecha de inicio.</p>
+        <div className="calendar-masthead-meta"><span>{delMes.length} {delMes.length === 1 ? "EVENTO" : "EVENTOS"}</span><i /><span>ASTURIAS</span></div>
       </div>
       <aside className="calendar-index" aria-label="Resumen del mes">
         <span className="calendar-index-label">MES {String(parsed.month + 1).padStart(2, "0")}</span>
@@ -70,7 +70,7 @@ export default async function MesCalendarioPage({ params }: Props) {
     </header>
     <main className="calendar-content calendar-month-content">
       <div className="calendar-month-toolbar">
-        <span className="eyebrow">JORNADAS DEL MES</span>
+        <span className="eyebrow">EVENTOS DEL MES</span>
         <div><Link href={`/calendario/${meses[(parsed.month + 11) % 12]}-${parsed.month === 0 ? parsed.year - 1 : parsed.year}/`}>← Mes anterior</Link><Link href={`/calendario/${meses[(parsed.month + 1) % 12]}-${parsed.month === 11 ? parsed.year + 1 : parsed.year}/`}>Mes siguiente →</Link></div>
       </div>
       {delMes.length ? <div className="calendar-month-events">
@@ -84,7 +84,7 @@ export default async function MesCalendarioPage({ params }: Props) {
           </div>
           <Link className="calendar-event-arrow" href={`/jornadas/${e.slug}/`} aria-label={`Ver detalles de ${e.nombre}`}>↗</Link>
         </article>)}
-      </div> : <div className="calendar-empty calendar-month-empty"><span>SIN JORNADAS CONFIRMADAS</span><p>Por el momento no tenemos jornadas gastronómicas confirmadas para {parsed.nombre} de {parsed.year}. Actualizaremos esta página cuando los organizadores publiquen nuevas fechas.</p><Link href="/jornadas-gastronomicas/">Consultar todas las jornadas →</Link></div>}
+      </div> : <div className="calendar-empty calendar-month-empty"><span>SIN JORNADAS CONFIRMADAS</span><p>Por el momento no tenemos eventos gastronómicos confirmados para {parsed.nombre} de {parsed.year}. Actualizaremos esta página cuando los organizadores publiquen nuevas fechas.</p><Link href="/jornadas-gastronomicas/">Consultar todas las jornadas →</Link></div>}
       <div className="calendar-month-footer"><Link href="/calendario/">← Volver al calendario anual</Link><Link href="/jornadas-gastronomicas/">Ver todas las jornadas →</Link></div>
     </main>
   </div>;
