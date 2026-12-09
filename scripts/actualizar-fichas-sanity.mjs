@@ -1,0 +1,73 @@
+import {createClient} from "@sanity/client";
+
+const token = process.env.SANITY_AUTH_TOKEN;
+if (!token) throw new Error("Falta el secreto SANITY_AUTH_TOKEN.");
+const client = createClient({projectId:"0klidosb",dataset:"production",apiVersion:"2026-12-04",token,useCdn:false});
+
+const participantesCaso = [
+  {id:"establecimiento-los-arrudos", nombre:"Los Arrudos", slug:"los-arrudos", telefono:"985 906 645", desde:"2026-12-03", hasta:"2026-12-18", localidad:"Caleao"},
+  {id:"establecimiento-la-campa", nombre:"La Campa", slug:"la-campa", telefono:"623 265 832", desde:"2026-12-04", hasta:"2026-12-08", localidad:"Campo de Caso"},
+  {id:"establecimiento-el-xierru", nombre:"El Xierru", slug:"el-xierru", telefono:"985 612 915", desde:"2026-12-04", hasta:"2026-12-08", localidad:"Caleao"},
+  {id:"establecimiento-la-encruceyada", nombre:"La Encruceyada", slug:"la-encruceyada", telefono:"985 612 803", desde:"2026-12-04", hasta:"2026-12-13"},
+  {id:"establecimiento-el-mirador-de-tanes", nombre:"El Mirador de Tanes", slug:"el-mirador-de-tanes", telefono:"984 514 939", desde:"2026-12-05", hasta:"2026-12-08", localidad:"Tanes"},
+  {id:"establecimiento-casa-zulima", nombre:"Casa Zulima", slug:"casa-zulima", telefono:"985 612 834", desde:"2026-12-05", hasta:"2026-12-13", localidad:"Campo de Caso"}
+];
+
+// Asegura los seis registros sin reemplazar sus datos existentes. Solo actualiza el teléfono
+// contrastado y completa campos vacíos de ubicación y notas de participación.
+for (const item of participantesCaso) {
+  const existing = await client.fetch('*[_id == $id][0]{_id}', {id:item.id});
+  if (!existing) {
+    await client.createIfNotExists({_id:item.id,_type:"establecimiento",nombre:item.nombre,slug:{current:item.slug},concejo:"Caso",...(item.localidad?{localidad:item.localidad}:{})});
+  }
+  await client.patch(item.id)
+    .set({telefono:item.telefono})
+    .setIfMissing({concejo:"Caso",...(item.localidad?{localidad:item.localidad}:{}),notas:`Participa en las Jornadas de la Matanza de Caso del ${item.desde} al ${item.hasta} (edición 2026). Fechas y teléfono contrastados con Turismo Asturias.`})
+    .commit();
+}
+
+const fabadaId = "jornada-su-excelencia-fabada-langreo-2026";
+const fabada = await client.fetch('*[_id == $id][0]{_id}',{id:fabadaId});
+if (!fabada) throw new Error(`No existe ${fabadaId}; se cancela para no crear una ficha duplicada.`);
+await client.patch(fabadaId).set({
+  nombre:"XLVI Fiesta Gastronómica Su Excelencia La Fabada",
+  descripcion_corta:"La Felguera celebra la 46.ª edición de su fiesta gastronómica dedicada a la fabada, con menús en 19 establecimientos y un programa de actividades durante diez días.",
+  descripcion:"La Felguera acoge la XLVI edición de Su Excelencia La Fabada, Fiesta de Interés Turístico del Principado de Asturias. Del 4 al 13 de diciembre, 19 establecimientos hosteleros ofrecen menús con la fabada como protagonista. La programación se completa con un mercado de productos asturianos, visitas teatralizadas, actuaciones musicales y el tradicional concurso de fabada. El sábado 12 tendrá lugar el primer capítulo de la Cofradía Gastronómica Su Excelencia La Fabada. Se recomienda reservar mesa con antelación.",
+  fecha_inicio:"2026-12-04", fecha_fin:"2026-12-13", localidad:"La Felguera", concejo:"Langreo", comarca:"Valle del Nalón", producto_protagonista:"Fabada asturiana",
+  fuente_url:"https://www.turismoasturias.es/agenda-de-asturias/gastronomia/-/calendarsuite/event/xlvi-fiesta-gastronomica-su-excelencia-la-fabada-langreo/6349493/jr0cMeS144cd",
+  ultima_verificacion:"2026-12-09", seo_title:"Su Excelencia La Fabada 2026 en La Felguera | Asturias",
+  seo_description:"La XLVI Fiesta Su Excelencia La Fabada se celebra en La Felguera del 4 al 13 de diciembre, con menús en 19 establecimientos y actividades."
+}).commit();
+
+const matanzaId = "jornada-matanza-caso-2026";
+const matanza = await client.fetch('*[_id == $id][0]{_id}',{id:matanzaId});
+if (!matanza) throw new Error(`No existe ${matanzaId}; se cancela para no crear una ficha duplicada.`);
+await client.patch(matanzaId).set({
+  nombre:"Jornadas Gastronómicas de la Matanza de Caso",
+  descripcion_corta:"Seis establecimientos de Caso ofrecen un menú tradicional de matanza, con fechas y teléfonos de participación diferenciados para cada restaurante.",
+  descripcion:"Las Jornadas de la Matanza recuperan los sabores de la cocina tradicional de Caso con un menú de sopa de hígado, morcilla fresca, manos de cerdo, picadillo, chuletas y postres caseros. El menú cuesta 30 € por persona e incluye postre, pan, vino y café. Los seis establecimientos participantes tienen calendarios distintos: Los Arrudos del 3 al 18 de diciembre; La Campa y El Xierru del 4 al 8; La Encruceyada del 4 al 13; y El Mirador de Tanes y Casa Zulima del 5 al 8 y del 5 al 13, respectivamente. Se recomienda reservar directamente con cada establecimiento.",
+  fecha_inicio:"2026-12-03", fecha_fin:"2026-12-18", localidad:"Caso", concejo:"Caso", comarca:"Parque Natural de Redes",
+  producto_protagonista:"Productos del cerdo y cocina de matanza",
+  menu:"Sopa de hígado, morcilla fresca, manos de cerdo, picadillo, chuletas y postres caseros. Precio: 30 € por persona; incluye postre, pan, vino y café.",
+  precio:"30 € por persona",
+  participantes:participantesCaso.map((item)=>({_type:"reference",_ref:item.id,_key:item.slug})),
+  fuente_url:"https://www.turismoasturias.es/agenda-de-asturias/gastronomia/-/calendarsuite/event/jornadas-de-la-matanza-caso/21524303/jr0cMeS144cd",
+  ultima_verificacion:"2026-12-09", seo_title:"Jornadas de la Matanza de Caso 2026 | Restaurantes y menú",
+  seo_description:"Consulta el menú, precio, fechas y teléfonos de los seis restaurantes participantes en las Jornadas de la Matanza de Caso 2026."
+}).commit();
+
+// Nueva ficha separada: createIfNotExists evita duplicados y no toca documentos existentes.
+await client.createIfNotExists({
+  _id:"jornada-xxi-feria-agroalimentaria-artesania-bimenes-2026", _type:"jornada",
+  nombre:"XXI Feria Agroalimentaria y d’Artesanía de Bimenes", slug:{current:"xxi-feria-agroalimentaria-artesania-bimenes-2026"}, tipo_evento:"feria",
+  descripcion_corta:"Productores agroalimentarios y artesanos se reúnen en Santuyano en una feria vinculada a las Xornaes del Gochu.",
+  descripcion:"La XXI Feria Agroalimentaria y d’Artesanía de Bimenes complementa las Xornaes Gastronómiques del Gochu con puestos de productos agroalimentarios locales y piezas de artesanía. La feria se celebra al aire libre en la calle principal de Santuyano/San Julián. En caso de mal tiempo, los puestos se trasladan a un espacio cubierto.",
+  fecha_inicio:"2026-12-06", fecha_fin:"2026-12-06", localidad:"Santuyano / San Julián", concejo:"Bimenes", comarca:"Comarca de la Sidra",
+  producto_protagonista:"Productos agroalimentarios locales y artesanía", horario:"10:00–15:00", direccion:"Calle principal de Santuyano / San Julián, Bimenes", organizador:"Ayuntamiento de Bimenes",
+  fuente_url:"https://www.turismoasturias.es/agenda-de-asturias/gastronomia/-/calendarsuite/event/xxix-xornaes-gastronomiques-del-gochu/21436991/jr0cMeS144cd",
+  ultima_verificacion:"2026-12-09", publicada:true,
+  seo_title:"XXI Feria Agroalimentaria y d’Artesanía de Bimenes 2026",
+  seo_description:"La XXI Feria Agroalimentaria y d’Artesanía de Bimenes se celebra el 6 de diciembre de 2026 en Santuyano, de 10:00 a 15:00."
+});
+
+console.log("Actualización selectiva completada: 1 ficha de fabada actualizada, 6 establecimientos completados, ficha de la Matanza enlazada a sus 6 participantes y feria de Bimenes creada si no existía.");
