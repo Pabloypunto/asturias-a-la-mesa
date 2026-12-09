@@ -14,14 +14,21 @@ export const metadata: Metadata = {
 function getWeekendRange() {
   const today = new Date();
   const day = today.getDay();
-  const daysUntilSaturday = (6 - day + 7) % 7;
-  const saturday = new Date(today);
-  saturday.setDate(today.getDate() + daysUntilSaturday);
-  saturday.setHours(0, 0, 0, 0);
-  const sunday = new Date(saturday);
-  sunday.setDate(saturday.getDate() + 1);
+  const friday = new Date(today);
+
+  // La agenda de fin de semana incluye viernes, sábado y domingo.
+  // De lunes a jueves apunta al viernes próximo; de viernes a domingo,
+  // mantiene el rango del fin de semana en curso.
+  if (day === 6) friday.setDate(today.getDate() - 1);
+  else if (day === 0) friday.setDate(today.getDate() - 2);
+  else friday.setDate(today.getDate() + ((5 - day + 7) % 7));
+
+  friday.setHours(0, 0, 0, 0);
+  const sunday = new Date(friday);
+  sunday.setDate(friday.getDate() + 2);
   sunday.setHours(23, 59, 59, 999);
-  return { start: saturday, end: sunday };
+
+  return { start: friday, end: sunday };
 }
 
 function formatDate(date: string) {
