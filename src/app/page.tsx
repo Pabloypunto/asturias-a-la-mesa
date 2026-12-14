@@ -106,38 +106,29 @@ export default async function HomePage() {
         <p className="section-aside" style={{ marginTop: 24 }}>Consulta también el <Link href="/calendario/">calendario gastronómico de Asturias</Link>, las <Link href="/jornadas-gastronomicas/">jornadas gastronómicas</Link> y las <Link href="/ferias-agroalimentarias/">ferias y mercados</Link>.</p>
       </section>
 
-      <section className="home-explore section" aria-labelledby="home-explore-title">
-        <div>
+      <section className="home-discover section" aria-labelledby="home-discover-title">
+        <div className="home-discover-heading">
           <span className="eyebrow">ASTURIAS A LA MESA</span>
-          <h2 id="home-explore-title">Descubre más gastronomía asturiana</h2>
-          <p>Además de jornadas gastronómicas, reúne ferias agroalimentarias, mercados y citas ligadas a los productos y tradiciones del Principado.</p>
+          <h2 id="home-discover-title">La gastronomía asturiana, de muchas maneras</h2>
+          <p>Una agenda para descubrir las celebraciones, los productos y los lugares que mantienen viva la cocina del Principado.</p>
         </div>
-        <nav className="home-explore-links" aria-label="Explorar la agenda">
-          <Link href="/jornadas-gastronomicas/">Jornadas gastronómicas <span aria-hidden="true">↗</span></Link>
-          <Link href="/ferias-agroalimentarias/">Ferias y mercados <span aria-hidden="true">↗</span></Link>
-          <Link href="/calendario/">Calendario gastronómico <span aria-hidden="true">↗</span></Link>
+        <nav className="home-discover-links" aria-label="Explorar contenidos">
+          <Link href="/jornadas-gastronomicas/">
+            <span className="home-discover-number">01</span>
+            <span className="home-discover-copy"><strong>Jornadas gastronómicas</strong><small>Menús especiales y celebraciones en torno a la cocina asturiana.</small></span>
+            <span className="home-discover-arrow" aria-hidden="true">↗</span>
+          </Link>
+          <Link href="/ferias-agroalimentarias/">
+            <span className="home-discover-number">02</span>
+            <span className="home-discover-copy"><strong>Ferias y mercados</strong><small>Productos locales, productores y encuentros agroalimentarios.</small></span>
+            <span className="home-discover-arrow" aria-hidden="true">↗</span>
+          </Link>
+          <Link href="/calendario/">
+            <span className="home-discover-number">03</span>
+            <span className="home-discover-copy"><strong>Calendario gastronómico</strong><small>Consulta las citas gastronómicas a lo largo de todo el año.</small></span>
+            <span className="home-discover-arrow" aria-hidden="true">↗</span>
+          </Link>
         </nav>
-      </section>
-
-      <section className="home-faq section" aria-labelledby="home-faq-title">
-        <div className="home-faq-heading">
-          <span className="eyebrow">PREGUNTAS FRECUENTES</span>
-          <h2 id="home-faq-title">Sobre la agenda gastronómica</h2>
-        </div>
-        <div className="home-faq-list">
-          <article>
-            <h3>¿Qué puedes encontrar en Asturias a la Mesa?</h3>
-            <p>Jornadas gastronómicas, ferias agroalimentarias y mercados relacionados con los productos, la cocina y las tradiciones de Asturias.</p>
-          </article>
-          <article>
-            <h3>¿Cómo se consulta la información de cada evento?</h3>
-            <p>En cada ficha reunimos los datos disponibles sobre fechas, localidad, establecimientos, menús y horarios, junto con enlaces a las fuentes de información.</p>
-          </article>
-          <article>
-            <h3>¿Cómo se seleccionan los eventos?</h3>
-            <p>Priorizamos convocatorias con una relación clara con la gastronomía asturiana y contrastamos la información con organizadores, establecimientos y fuentes oficiales.</p>
-          </article>
-        </div>
       </section>
     </>
   );
