@@ -128,6 +128,11 @@ export default async function HomePage() {
             <span className="home-discover-copy"><strong>Calendario gastronómico</strong><small>Consulta las citas gastronómicas a lo largo de todo el año.</small></span>
             <span className="home-discover-arrow" aria-hidden="true">↗</span>
           </Link>
+          <Link href="/turismo-gastronomico-asturias/">
+            <span className="home-discover-number">04</span>
+            <span className="home-discover-copy"><strong>Turismo gastronómico</strong><small>Una guía para descubrir Asturias a través de su cocina y sus productos.</small></span>
+            <span className="home-discover-arrow" aria-hidden="true">↗</span>
+          </Link>
         </nav>
       </section>
     </>
