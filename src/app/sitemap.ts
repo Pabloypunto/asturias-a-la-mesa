@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/jornadas-gastronomicas/",
     "/ferias-agroalimentarias/",
     "/calendario/",
+    "/turismo-gastronomico-asturias/",
     "/sobre-nosotros/",
     "/aviso-legal/",
     "/politica-de-privacidad/",
