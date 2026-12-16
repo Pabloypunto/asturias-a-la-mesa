@@ -402,3 +402,32 @@ img{display:block;max-width:100%}
   .home-discover-links>a{grid-template-columns:30px minmax(0,1fr) 20px;gap:12px;padding:16px 0}
   .home-discover-copy strong{font-size:19px}
 }
+
+
+/* Guía evergreen de turismo gastronómico */
+.tourism-page{max-width:1120px}
+.tourism-page h1{max-width:1000px}
+.tourism-page .tourism-lead{font:500 clamp(19px,2.2vw,25px)/1.65 var(--serif);color:#454940;max-width:850px;margin:30px 0 52px}
+.tourism-contents{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:0 0 62px}
+.tourism-contents>span{font-size:9px;font-weight:800;letter-spacing:1.2px;color:var(--red)}
+.tourism-contents a{font-size:11px;color:var(--ink)!important;text-decoration:none!important}
+.tourism-contents a:hover{color:var(--red)!important}
+.tourism-section{max-width:790px;margin:0 0 58px;scroll-margin-top:30px}
+.tourism-section>.eyebrow{display:block;margin-bottom:12px}
+.tourism-section h2{font:500 clamp(30px,4vw,43px)/1.08 var(--serif);letter-spacing:-.8px;margin:0 0 19px;max-width:740px}
+.tourism-section p{font-size:14px;line-height:1.95;color:#5e6259;margin:0 0 15px}
+.tourism-section a{font-weight:700}
+.tourism-steps{list-style:none;padding:0;margin:24px 0 20px;counter-reset:tourism-step}
+.tourism-steps li{counter-increment:tourism-step;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;padding:17px 0;border-top:1px solid var(--line)}
+.tourism-steps li:before{content:counter(tourism-step,decimal-leading-zero);font:500 16px var(--serif);color:var(--red);grid-row:span 2}
+.tourism-steps li strong{font:500 20px/1.3 var(--serif);color:var(--ink)}
+.tourism-steps li span{font-size:12px;line-height:1.8;color:var(--muted);margin-top:5px}
+.tourism-more{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:7%;align-items:start;border-top:1px solid var(--ink);padding-top:35px;margin-top:78px}
+.tourism-more h2{font:500 clamp(30px,3.8vw,43px)/1.08 var(--serif);letter-spacing:-.8px;margin:12px 0}
+.tourism-more p{font-size:13px;line-height:1.85;color:var(--muted);max-width:400px}
+.tourism-more-links{border-top:1px solid var(--line)}
+.tourism-more-links a{display:grid;grid-template-columns:34px minmax(0,1fr) 20px;align-items:center;gap:13px;padding:17px 0;border-bottom:1px solid var(--line);text-decoration:none!important}
+.tourism-more-links a span{font:500 16px var(--serif);color:var(--red)}
+.tourism-more-links a strong{font:500 20px var(--serif);color:var(--ink)}
+.tourism-more-links a i{font-style:normal;color:var(--red)}
+@media(max-width:760px){.tourism-page .tourism-lead{margin:24px 0 38px}.tourism-contents{gap:12px 17px;margin-bottom:44px}.tourism-section{margin-bottom:44px}.tourism-section h2{font-size:32px}.tourism-section p{font-size:13px}.tourism-more{grid-template-columns:1fr;gap:24px;margin-top:55px}}
