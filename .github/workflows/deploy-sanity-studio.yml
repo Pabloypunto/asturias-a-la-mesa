@@ -29,5 +29,5 @@ jobs:
         run: npm install
       - name: Deploy Sanity Studio
         env:
-          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_DEPLOY_TOKEN }}
         run: npx sanity deploy --url asturias-a-la-mesa --yes --schema-required
