@@ -31,9 +31,13 @@ export type Jornada = {
   seo_description?: string;
 };
 
+export type EstadoEstablecimiento = "activo" | "cerrado_temporalmente" | "cerrado";
+
 export type Establecimiento = {
   nombre: string;
   slug: string;
+  descripcion?: string;
+  estado?: EstadoEstablecimiento;
   localidad?: string;
   concejo?: string;
   direccion?: string;
@@ -41,6 +45,8 @@ export type Establecimiento = {
   matanza_2026_desde?: string;
   matanza_2026_hasta?: string;
   web?: string;
+  fuente_url?: string;
+  ultima_verificacion?: string;
   notas?: string;
   jornadas?: Pick<Jornada, "slug" | "nombre" | "fecha_inicio" | "fecha_fin" | "descripcion_corta" | "tipo_evento">[];
 };
