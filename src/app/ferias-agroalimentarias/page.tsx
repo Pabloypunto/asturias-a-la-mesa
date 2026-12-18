@@ -5,7 +5,7 @@ import { getFeriasAgroalimentarias } from "@/lib/sanity";
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: { absolute: "Ferias agroalimentarias en Asturias | Mercados y fechas" },
-  description: "Consulta ferias agroalimentarias y mercados de Asturias: fechas, localidades, productores y productos locales. Encuentra próximos encuentros y organiza tu visita.",
+  description: "Ferias agroalimentarias y mercados en Asturias: fechas, localidades, productores y productos locales. Consulta próximos encuentros y organiza tu visita.",
   openGraph: {
     type: "website",
     url: "/ferias-agroalimentarias/",
