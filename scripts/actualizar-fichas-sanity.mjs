@@ -71,20 +71,32 @@ const perfilesConDescripcion = [
 
 for (const perfil of perfilesConDescripcion) {
   const documento = await client.fetch(
-    '*[_type == "establecimiento" && slug.current == $slug][0]{_id}',
+    '*[_type == "establecimiento" && slug.current == $slug][0]{_id, descripcion, fuente_url, ultima_verificacion}',
     {slug: perfil.slug}
   );
   if (!documento?._id) {
     console.warn(`No existe la ficha ${perfil.slug}; se omite sin crear documentos.`);
     continue;
   }
-  await client.patch(documento._id)
-    .setIfMissing({
-      descripcion: perfil.descripcion,
-      fuente_url: perfil.fuente_url,
-      ultima_verificacion: "2026-12-18"
-    })
-    .commit();
+
+  // Completa únicamente los campos vacíos: conserva cualquier dato ya editado en Sanity.
+  const campos = {};
+  if (typeof documento.descripcion !== "string" || !documento.descripcion.trim()) {
+    campos.descripcion = perfil.descripcion;
+  }
+  if (typeof documento.fuente_url !== "string" || !documento.fuente_url.trim()) {
+    campos.fuente_url = perfil.fuente_url;
+  }
+  if (typeof documento.ultima_verificacion !== "string" || !documento.ultima_verificacion.trim()) {
+    campos.ultima_verificacion = "2026-12-18";
+  }
+
+  if (Object.keys(campos).length) {
+    await client.patch(documento._id).set(campos).commit();
+    console.log(`Ficha ${perfil.slug}: completados ${Object.keys(campos).join(", ")}.`);
+  } else {
+    console.log(`Ficha ${perfil.slug}: ya tenía los campos completos; no se modifica.`);
+  }
 }
 
 const fabadaId = "jornada-su-excelencia-fabada-langreo-2026";
