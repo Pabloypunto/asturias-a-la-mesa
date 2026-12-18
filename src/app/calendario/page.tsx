@@ -79,6 +79,7 @@ export default async function CalendarioPage() {
       <nav className="calendar-bottom-nav" aria-label="Más información">
         <Link href="/jornadas-gastronomicas/"><span>01 / EXPLORAR</span><strong>Todos los eventos</strong><i>↗</i></Link>
         <Link href="/"><span>02 / ESTE FIN DE SEMANA</span><strong>Volver a la portada</strong><i>↗</i></Link>
+        <Link href="/turismo-gastronomico-asturias/"><span>03 / DESCUBRIR</span><strong>Turismo gastronómico en Asturias</strong><i>↗</i></Link>
       </nav>
     </main>
   </div>;
