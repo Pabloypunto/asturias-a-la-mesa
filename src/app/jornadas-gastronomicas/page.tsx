@@ -54,7 +54,7 @@ export default async function JornadasPage() {
       <div className="listing-footnote">
         <h2>Fechas y actualizaciones</h2>
         <p>La agenda se actualiza a medida que las organizaciones y las instituciones publican sus programas. Las fechas pueden variar según el establecimiento; consulta siempre la fuente y confirma los detalles antes de acudir.</p>
-        <p>Para localizar jornadas en un periodo concreto, utiliza el <Link href="/calendario/">calendario gastronómico por meses</Link>. También puedes consultar las <Link href="/ferias-agroalimentarias/">ferias agroalimentarias y mercados</Link>.</p>
+        <p>Para localizar jornadas en un periodo concreto, utiliza el <Link href="/calendario/">calendario gastronómico por meses</Link>. También puedes consultar las <Link href="/ferias-agroalimentarias/">ferias agroalimentarias y mercados</Link> o nuestra <Link href="/turismo-gastronomico-asturias/">guía de turismo gastronómico en Asturias</Link>.</p>
       </div>
     </section>
   );
