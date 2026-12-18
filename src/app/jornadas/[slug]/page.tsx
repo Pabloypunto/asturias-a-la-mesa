@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     : rawTitle;
   const rawDescription = evento.seo_description || evento.descripcion_corta;
   const seoDescription = rawDescription.length > 160
-    ? `${rawDescription.slice(0, 157).replace(/\\s+\\S*$/, "")}…`
+    ? `${rawDescription.slice(0, 157).replace(/\s+\S*$/, "")}…`
     : rawDescription;
   return {
     title: { absolute: seoTitle },
