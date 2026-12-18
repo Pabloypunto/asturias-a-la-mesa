@@ -26,6 +26,19 @@ for (const item of participantesCaso) {
     .commit();
 }
 
+// La Encruceyada cerró en mayo de 2026. Conservamos su ficha y sus enlaces históricos,
+ // pero dejamos claro en la web que ya no es un establecimiento activo.
+await client.patch("establecimiento-la-encruceyada")
+  .set({
+    estado: "cerrado",
+    fuente_url: "https://www.lavozdeasturias.es/noticia/asturias/2026/03/28/restaurante-encruceyada-cierra-puertas-tras-dos-decadas-sirviendo-comida/00031774693771152750544.htm",
+    ultima_verificacion: "2026-12-18"
+  })
+  .setIfMissing({
+    descripcion: "La Encruceyada fue una casa de comidas situada en Caleao, concejo de Caso. Tras más de dos décadas de actividad, el establecimiento cerró sus puertas en mayo de 2026 por la jubilación de su responsable. Esta ficha se conserva como referencia histórica de su participación en las Jornadas Gastronómicas de la Matanza de Caso de 2026."
+  })
+  .commit();
+
 const fabadaId = "jornada-su-excelencia-fabada-langreo-2026";
 const fabada = await client.fetch('*[_id == $id][0]{_id}',{id:fabadaId});
 if (!fabada) throw new Error(`No existe ${fabadaId}; se cancela para no crear una ficha duplicada.`);
