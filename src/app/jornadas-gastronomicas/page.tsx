@@ -6,7 +6,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: { absolute: "Jornadas gastronómicas en Asturias | Agenda y fechas" },
-  description: "Encuentra jornadas gastronómicas en Asturias: fechas, concejos, platos protagonistas y establecimientos participantes. Consulta cada evento y su información práctica.",
+  description: "Consulta jornadas gastronómicas en Asturias: fechas, concejos, platos protagonistas y establecimientos participantes. Descubre cada celebración y sus detalles.",
   openGraph: {
     type: "website",
     url: "/jornadas-gastronomicas/",
