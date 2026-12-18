@@ -5,8 +5,19 @@ import { getJornadasGastronomicas } from "@/lib/sanity";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Jornadas gastronómicas en Asturias: agenda y fechas",
-  description: "Consulta las jornadas gastronómicas de Asturias. Fechas, localidades, productos protagonistas y detalles de cada celebración.",
+  title: { absolute: "Jornadas gastronómicas en Asturias | Agenda y fechas" },
+  description: "Encuentra jornadas gastronómicas en Asturias: fechas, concejos, platos protagonistas y establecimientos participantes. Consulta cada evento y su información práctica.",
+  openGraph: {
+    type: "website",
+    url: "/jornadas-gastronomicas/",
+    title: "Jornadas gastronómicas en Asturias | Agenda y fechas",
+    description: "Encuentra jornadas gastronómicas en Asturias: fechas, concejos, platos protagonistas y establecimientos participantes."
+  },
+  twitter: {
+    card: "summary",
+    title: "Jornadas gastronómicas en Asturias | Agenda y fechas",
+    description: "Fechas, concejos, platos protagonistas y establecimientos participantes en las jornadas gastronómicas de Asturias."
+  },
   alternates: { canonical: "/jornadas-gastronomicas/" },
   robots: { index: true, follow: true }
 };
