@@ -21,11 +21,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const evento = await getJornadaBySlug(slug);
   if (!evento) return { title: "Jornada no encontrada", robots: { index: false, follow: false } };
+  const rawTitle = evento.seo_title || `${evento.nombre} | Asturias`;
+  const seoTitle = rawTitle.length > 60 && rawTitle.endsWith(" | Asturias a la Mesa")
+    ? rawTitle.replace(" | Asturias a la Mesa", " | Asturias")
+    : rawTitle;
+  const rawDescription = evento.seo_description || evento.descripcion_corta;
+  const seoDescription = rawDescription.length > 160
+    ? `${rawDescription.slice(0, 157).replace(/\\s+\\S*$/, "")}…`
+    : rawDescription;
   return {
-    title: evento.seo_title || `${evento.nombre} en ${evento.localidad} | Fechas y detalles`,
-    description: evento.seo_description || evento.descripcion_corta,
+    title: { absolute: seoTitle },
+    description: seoDescription,
     alternates: { canonical: `/jornadas/${evento.slug}/` },
-    openGraph: { title: evento.seo_title || evento.nombre, description: evento.seo_description || evento.descripcion_corta, type: "article", url: `/jornadas/${evento.slug}/` },
+    openGraph: { title: seoTitle, description: seoDescription, type: "article", url: `/jornadas/${evento.slug}/` },
+    twitter: { card: "summary", title: seoTitle, description: seoDescription },
     robots: { index: true, follow: true }
   };
 }
