@@ -45,13 +45,14 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
   if (!evento) notFound();
 
   const relacionadas = eventos
-    .filter(e => e.slug !== evento.slug)
+    .filter(e => e.slug !== evento.slug && (e.tipo_evento || "jornada") === (evento.tipo_evento || "jornada"))
     .sort((a, b) => {
       const relevancia = (e: typeof evento) =>
         e.concejo && e.concejo === evento.concejo ? 0 :
         e.comarca && e.comarca === evento.comarca ? 1 : 2;
       return relevancia(a) - relevancia(b) || a.fecha_inicio.localeCompare(b.fecha_inicio);
-    });
+    })
+    .slice(0, 4);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Event",
     name: evento.nombre, description: evento.descripcion || evento.descripcion_corta,
@@ -159,6 +160,6 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
         </article>)}
       </div>
     </section>}
-    <footer className="detail-footer-links"><Link href="/jornadas-gastronomicas/">← Volver a todas las jornadas</Link><Link href="/calendario/">Ver calendario de Asturias ↗</Link></footer>
+    <footer className="detail-footer-links"><Link href={categoriaHref}>← Volver a {esFeria ? "todas las ferias" : "todas las jornadas"}</Link><Link href="/calendario/">Ver calendario de Asturias ↗</Link><Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico ↗</Link></footer>
   </article>;
 }
