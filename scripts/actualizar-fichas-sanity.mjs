@@ -59,8 +59,8 @@ const perfilesConDescripcion = [
   },
   {
     slug: "los-arrudos",
-    descripcion: "Bar-restaurante situado en Caleao, junto al entorno del desfiladero de Los Arrudos y del Parque Natural de Redes. El establecimiento está vinculado al camping Los Arrudos y forma parte de la oferta hostelera del concejo de Caso.",
-    fuente_url: "https://www.ayto-caso.es/donde-comer"
+    descripcion: "Bar-restaurante situado en Caleao, junto al entorno del desfiladero de Los Arrudos y del Parque Natural de Redes. El establecimiento forma parte de la oferta hostelera de Caleao, en el concejo de Caso, junto al entorno del desfiladero de Los Arrudos.",
+    fuente_url: "https://www.tripadvisor.es/Hotel_Review-g2470019-d23877696-Reviews-Camping_Restaurante_Los_Arrudos-Caleao_Caso_Municipality_Redes_Natural_Park_Asturias.html"
   },
   {
     slug: "casa-nando",
