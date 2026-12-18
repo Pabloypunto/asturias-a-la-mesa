@@ -5,10 +5,10 @@ import { getJornadas } from "@/lib/sanity";
 export const revalidate = 300;
 
 const homeTitle = "Jornadas gastronómicas en Asturias este fin de semana";
-const homeDescription = "Descubre jornadas gastronómicas, ferias agroalimentarias y mercados de productos locales en Asturias. Consulta fechas, localidades y propuestas para disfrutar de la gastronomía asturiana.";
+const homeDescription = "Consulta las jornadas gastronómicas, ferias y mercados de Asturias para este fin de semana. Fechas, localidades y propuestas para descubrir la gastronomía asturiana.";
 
 export const metadata: Metadata = {
-  title: homeTitle,
+  title: { absolute: homeTitle },
   description: homeDescription,
   alternates: { canonical: "/" },
   openGraph: {
