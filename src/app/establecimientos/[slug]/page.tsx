@@ -7,9 +7,10 @@ export const revalidate = 300;
 type Props = { params: Promise<{ slug: string }> };
 
 function recortarDescripcion(texto: string): string {
-  return texto.length > 160
-    ? `${texto.slice(0, 157).replace(/\\s+\\S*$/, "")}…`
-    : texto;
+  if (texto.length <= 160) return texto;
+  const fragmento = texto.slice(0, 157);
+  const ultimoEspacio = fragmento.lastIndexOf(" ");
+  return `${fragmento.slice(0, ultimoEspacio > 0 ? ultimoEspacio : 157)}…`;
 }
 
 export async function generateStaticParams() {
