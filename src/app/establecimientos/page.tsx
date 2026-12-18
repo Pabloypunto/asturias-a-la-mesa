@@ -48,7 +48,7 @@ export default async function EstablecimientosPage() {
           {ordenados.map((item) => (
             <article className="event-card establishment-directory-card" key={item.slug}>
               <div className="event-card-content">
-                <span className="event-location">{[item.localidad, item.concejo].filter(Boolean).join(" · ") || "Asturias"}</span>
+                <span className="event-location">Concejo de {item.concejo || "pendiente de verificar"}</span>
                 <h2><Link href={`/establecimientos/${item.slug}/`}>{item.nombre}</Link></h2>
                 {item.estado === "cerrado" && <span className="establishment-status">Establecimiento cerrado · ficha histórica</span>}
                 {item.estado === "cerrado_temporalmente" && <span className="establishment-status">Cierre temporal</span>}
