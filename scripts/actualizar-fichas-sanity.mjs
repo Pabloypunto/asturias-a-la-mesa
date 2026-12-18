@@ -39,6 +39,54 @@ await client.patch("establecimiento-la-encruceyada")
   })
   .commit();
 
+// Completa descripciones públicas solo cuando el campo está vacío.
+ // Las fuentes quedan guardadas en Sanity para facilitar futuras revisiones.
+const perfilesConDescripcion = [
+  {
+    slug: "el-xierru",
+    descripcion: "El Xierru es el proyecto gastronómico de Fran Montes y Patricia Mera en Caleao, en el entorno de Tierra del Agua y del Parque Natural de Redes. Su cocina combina producto de temporada, platos de cuchara y elaboraciones a la brasa y al kamado, junto con una selección de sidras y vinos.",
+    fuente_url: "https://www.origenonline.es/actualidad/el-xierru-fran-montes-y-patricia-mera-consolidan-su-proyecto-en-caleao-asturias/"
+  },
+  {
+    slug: "el-mirador-de-tanes",
+    descripcion: "Restaurante y alojamiento en Tanes, concejo de Caso, con una propuesta de cocina asturiano-mediterránea. En su carta conviven platos tradicionales como fabada, pote, callos y cachopo, y el establecimiento organiza jornadas gastronómicas a lo largo del año.",
+    fuente_url: "https://www.elmiradordetanes.com/"
+  },
+  {
+    slug: "casa-zulima",
+    descripcion: "Restaurante de cocina tradicional asturiana situado en una casa centenaria de Caleao, en el concejo de Caso. Entre sus referencias gastronómicas destaca el queso Casín acompañado de dulce de manzana.",
+    fuente_url: "https://www.turismoasturias.es/organiza-tu-viaje/donde-comer/restaurantes/casa-zulima"
+  },
+  {
+    slug: "los-arrudos",
+    descripcion: "Bar-restaurante situado en Caleao, junto al entorno del desfiladero de Los Arrudos y del Parque Natural de Redes. El establecimiento está vinculado al camping Los Arrudos y forma parte de la oferta hostelera del concejo de Caso.",
+    fuente_url: "https://www.ayto-caso.es/donde-comer"
+  },
+  {
+    slug: "casa-nando",
+    descripcion: "Bar restaurante situado en Urbiés, en el valle de Turón, concejo de Mieres. Su propuesta se basa en la cocina tradicional asturiana y el establecimiento también anuncia comidas, bodas y banquetes.",
+    fuente_url: "https://www.bars10.com/ES/Mieres/120270208124373/Restaurante-Casa-Nando"
+  }
+];
+
+for (const perfil of perfilesConDescripcion) {
+  const documento = await client.fetch(
+    '*[_type == "establecimiento" && slug.current == $slug][0]{_id}',
+    {slug: perfil.slug}
+  );
+  if (!documento?._id) {
+    console.warn(`No existe la ficha ${perfil.slug}; se omite sin crear documentos.`);
+    continue;
+  }
+  await client.patch(documento._id)
+    .setIfMissing({
+      descripcion: perfil.descripcion,
+      fuente_url: perfil.fuente_url,
+      ultima_verificacion: "2026-12-18"
+    })
+    .commit();
+}
+
 const fabadaId = "jornada-su-excelencia-fabada-langreo-2026";
 const fabada = await client.fetch('*[_id == $id][0]{_id}',{id:fabadaId});
 if (!fabada) throw new Error(`No existe ${fabadaId}; se cancela para no crear una ficha duplicada.`);
