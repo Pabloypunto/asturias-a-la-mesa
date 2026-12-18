@@ -99,6 +99,28 @@ for (const perfil of perfilesConDescripcion) {
   }
 }
 
+// Concejos contrastados con fuentes municipales y Turismo Asturias.
+const concejosVerificados = [
+  ...["los-arrudos", "la-campa", "el-xierru", "la-encruceyada", "el-mirador-de-tanes", "casa-zulima"].map((slug) => ({slug, concejo:"Caso"})),
+  ...["casa-ita", "casa-migio", "casa-nando", "centro-de-mayores-de-turon", "coimbra", "la-caleyuca", "meson-de-carlos", "rincon-de-gabi", "vatur"].map((slug) => ({slug, concejo:"Mieres"})),
+  ...["bar-la-campa-san-juan", "albergue-de-peyacoves", "cafe-bar-la-vega", "bar-vigil", "palacio-marques-de-casa-gomez", "bar-valle-astur", "bar-el-llugar", "bar-el-diablu-burlon", "bar-la-ginatical"].map((slug) => ({slug, concejo:"Bimenes"}))
+];
+
+for (const item of concejosVerificados) {
+  const documento = await client.fetch(
+    '*[_type == "establecimiento" && slug.current == $slug][0]{_id, concejo}',
+    {slug:item.slug}
+  );
+  if (!documento?._id) {
+    console.warn(`No existe la ficha ${item.slug}; no se crea ni se modifica.`);
+    continue;
+  }
+  if (documento.concejo !== item.concejo) {
+    await client.patch(documento._id).set({concejo:item.concejo}).commit();
+    console.log(`Ficha ${item.slug}: concejo verificado y establecido como ${item.concejo}.`);
+  }
+}
+
 const fabadaId = "jornada-su-excelencia-fabada-langreo-2026";
 const fabada = await client.fetch('*[_id == $id][0]{_id}',{id:fabadaId});
 if (!fabada) throw new Error(`No existe ${fabadaId}; se cancela para no crear una ficha duplicada.`);
