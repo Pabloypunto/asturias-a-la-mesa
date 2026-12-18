@@ -88,6 +88,8 @@ export async function getJornadaBySlug(slug: string): Promise<Jornada | undefine
 const establecimientoProjection = `
   nombre,
   "slug": slug.current,
+  descripcion,
+  estado,
   localidad,
   concejo,
   direccion,
@@ -95,6 +97,8 @@ const establecimientoProjection = `
   matanza_2026_desde,
   matanza_2026_hasta,
   web,
+  fuente_url,
+  ultima_verificacion,
   notas,
   "jornadas": *[_type == "jornada" && publicada == true && references(^._id)] | order(fecha_inicio desc) {
     "slug": slug.current, nombre, fecha_inicio, fecha_fin, descripcion_corta,
