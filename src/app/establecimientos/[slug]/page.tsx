@@ -36,6 +36,6 @@ export default async function EstablecimientoPage({params}:Props) {
     <section className="establishment-events"><span className="eyebrow">AGENDA VINCULADA</span><h2>Jornadas y eventos en los que participa</h2>
       {item.jornadas?.length ? <ul>{item.jornadas.map((evento)=><li key={evento.slug}><span>{new Date(evento.fecha_inicio+"T00:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}</span><Link href={`/jornadas/${evento.slug}/`}>{evento.nombre} ↗</Link><p>{evento.descripcion_corta}</p></li>)}</ul> : <p>Por el momento no hay jornadas publicadas vinculadas a este establecimiento.</p>}
     </section>
-    <div className="detail-footer-links"><Link href="/jornadas-gastronomicas/">← Ver todas las jornadas</Link><Link href="/calendario/">Consultar calendario ↗</Link></div>
+    <div className="detail-footer-links"><Link href="/jornadas-gastronomicas/">← Ver todas las jornadas</Link><Link href="/calendario/">Consultar calendario ↗</Link><Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico ↗</Link></div>
   </article>;
 }
