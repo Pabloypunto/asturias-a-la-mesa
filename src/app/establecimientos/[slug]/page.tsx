@@ -13,7 +13,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   const ubicacion = [item.localidad, item.concejo].filter(Boolean).join(", ");
   const rawDescription = `Información de ${item.nombre}${ubicacion ? ` en ${ubicacion}` : " en Asturias"}: ubicación, contacto y jornadas gastronómicas vinculadas. Consulta sus próximas citas.`;
   const seoDescription = rawDescription.length > 160
-    ? `${rawDescription.slice(0, 157).replace(/\\s+\\S*$/, "")}…`
+    ? `${rawDescription.slice(0, 157).replace(/\s+\S*$/, "")}…`
     : rawDescription;
   return {
     title: { absolute: seoTitle },
