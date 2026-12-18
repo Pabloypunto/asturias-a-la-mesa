@@ -431,3 +431,8 @@ img{display:block;max-width:100%}
 .tourism-more-links a strong{font:500 20px var(--serif);color:var(--ink)}
 .tourism-more-links a i{font-style:normal;color:var(--red)}
 @media(max-width:760px){.tourism-page .tourism-lead{margin:24px 0 38px}.tourism-contents{gap:12px 17px;margin-bottom:44px}.tourism-section{margin-bottom:44px}.tourism-section h2{font-size:32px}.tourism-section p{font-size:13px}.tourism-more{grid-template-columns:1fr;gap:24px;margin-top:55px}}
+
+
+/* Estado e información histórica de establecimientos */
+.establishment-status{display:inline-block;margin:0 0 18px;padding:7px 11px;border:1px solid var(--line);font:800 9px var(--sans);letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.establishment-historical-note{padding:15px 18px;border-left:2px solid var(--red);background:var(--paper-deep);font-size:12px;line-height:1.8;color:var(--muted)}
