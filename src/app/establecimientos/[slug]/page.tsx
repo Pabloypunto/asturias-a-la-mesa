@@ -9,7 +9,20 @@ export async function generateStaticParams() { return (await getEstablecimientos
 export async function generateMetadata({params}:Props):Promise<Metadata> {
   const {slug}=await params; const item=await getEstablecimientoBySlug(slug);
   if(!item) return {title:"Establecimiento no encontrado",robots:{index:false,follow:false}};
-  return {title:`${item.nombre}${item.localidad ? ` en ${item.localidad}` : ""} | Asturias a la Mesa`,description:`Información de ${item.nombre}${item.localidad ? `, en ${item.localidad}` : ""}: ubicación, contacto y jornadas gastronómicas en las que participa.`,alternates:{canonical:`/establecimientos/${item.slug}/`},robots:{index:true,follow:true}};
+  const seoTitle = `${item.nombre} | Asturias`;
+  const ubicacion = [item.localidad, item.concejo].filter(Boolean).join(", ");
+  const rawDescription = `Información de ${item.nombre}${ubicacion ? ` en ${ubicacion}` : " en Asturias"}: ubicación, contacto y jornadas gastronómicas vinculadas. Consulta sus próximas citas.`;
+  const seoDescription = rawDescription.length > 160
+    ? `${rawDescription.slice(0, 157).replace(/\\s+\\S*$/, "")}…`
+    : rawDescription;
+  return {
+    title: { absolute: seoTitle },
+    description: seoDescription,
+    alternates: { canonical: `/establecimientos/${item.slug}/` },
+    openGraph: { title: seoTitle, description: seoDescription, type: "website", url: `/establecimientos/${item.slug}/` },
+    twitter: { card: "summary", title: seoTitle, description: seoDescription },
+    robots: { index: true, follow: true }
+  };
 }
 export default async function EstablecimientoPage({params}:Props) {
   const {slug}=await params; const item=await getEstablecimientoBySlug(slug); if(!item) notFound();
