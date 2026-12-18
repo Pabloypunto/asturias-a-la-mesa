@@ -74,7 +74,7 @@ export default async function EstablecimientoPage({ params }: Props) {
           {item.localidad && <div><dt>Localidad</dt><dd>{item.localidad}</dd></div>}
           {item.concejo && <div><dt>Concejo</dt><dd>{item.concejo}</dd></div>}
           {item.direccion && <div><dt>Dirección</dt><dd>{item.direccion}</dd></div>}
-          {item.telefono && <div><dt>Teléfono</dt><dd>{item.estado !== "cerrado" && <a href={`tel:${item.telefono.replace(/\\s/g, "")}`}>{item.telefono}</a>}{item.estado === "cerrado" && item.telefono}</dd></div>}
+          {item.telefono && <div><dt>Teléfono</dt><dd>{item.estado !== "cerrado" && <a href={`tel:${item.telefono.replaceAll(" ", "").replaceAll("-", "")}`}>{item.telefono}</a>}{item.estado === "cerrado" && item.telefono}</dd></div>}
           {item.matanza_2026_desde && item.matanza_2026_hasta && <div><dt>Participación en la Matanza 2026</dt><dd>{new Date(item.matanza_2026_desde + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" })} – {new Date(item.matanza_2026_hasta + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" })}</dd></div>}
           {item.web && <div><dt>Web</dt><dd><a href={item.web} target="_blank" rel="noopener noreferrer">Web oficial ↗</a></dd></div>}
           {item.ultima_verificacion && <div><dt>Información revisada</dt><dd>{new Date(item.ultima_verificacion + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}</dd></div>}
