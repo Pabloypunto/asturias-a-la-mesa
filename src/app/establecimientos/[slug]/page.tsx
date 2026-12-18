@@ -54,7 +54,7 @@ export default async function EstablecimientoPage({ params }: Props) {
   return (
     <article className="content-page establishment-page">
       <div className="detail-topline">
-        <Link href="/">Inicio</Link><span>/</span><Link href="/jornadas-gastronomicas/">Jornadas gastronómicas</Link><span>/</span><span>{item.nombre}</span>
+        <Link href="/">Inicio</Link><span>/</span><Link href="/establecimientos/">Establecimientos</Link><span>/</span><span>{item.nombre}</span>
       </div>
       <span className="eyebrow">ESTABLECIMIENTO · ASTURIAS</span>
       <h1>{item.nombre}</h1>
@@ -96,7 +96,8 @@ export default async function EstablecimientoPage({ params }: Props) {
       </section>
 
       <div className="detail-footer-links">
-        <Link href="/jornadas-gastronomicas/">← Ver todas las jornadas</Link>
+        <Link href="/establecimientos/">← Ver todos los establecimientos</Link>
+        <Link href="/jornadas-gastronomicas/">Ver todas las jornadas</Link>
         <Link href="/calendario/">Consultar calendario ↗</Link>
         <Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico ↗</Link>
       </div>
