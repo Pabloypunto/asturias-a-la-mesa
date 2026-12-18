@@ -106,9 +106,13 @@ const establecimientoProjection = `
   }
 `;
 
-export async function getEstablecimientos(): Promise<Establecimiento[]> {
+export type EstablecimientoListado = Pick<Establecimiento, "nombre" | "slug" | "localidad" | "concejo" | "estado" | "descripcion">;
+
+export async function getEstablecimientos(): Promise<EstablecimientoListado[]> {
   return sanityClient.fetch(
-    `*[_type == "establecimiento" && defined(slug.current)] | order(nombre asc) { nombre, "slug": slug.current }`, {}, cacheOptions
+    `*[_type == "establecimiento" && defined(slug.current)] | order(nombre asc) {
+      nombre, "slug": slug.current, localidad, concejo, estado, descripcion
+    }`, {}, cacheOptions
   );
 }
 
