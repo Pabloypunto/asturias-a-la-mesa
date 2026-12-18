@@ -63,6 +63,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/">Este fin de semana</Link>
             <Link href="/jornadas-gastronomicas/">Jornadas</Link>
             <Link href="/ferias-agroalimentarias/">Ferias y mercados</Link>
+            <Link href="/establecimientos/">Establecimientos</Link>
             <Link href="/calendario/">Calendario</Link>
             <Link href="/sobre-nosotros/">El proyecto</Link>
           </nav>
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link href="/calendario/">Calendario gastronómico</Link>
               <Link href="/turismo-gastronomico-asturias/">Turismo gastronómico en Asturias</Link>
               <Link href="/ferias-agroalimentarias/">Ferias y mercados</Link>
+              <Link href="/establecimientos/">Establecimientos</Link>
               <Link href="/sobre-nosotros/">Sobre el proyecto</Link>
               <Link href="/aviso-legal/">Aviso legal</Link>
               <Link href="/politica-de-privacidad/">Política de privacidad</Link>
