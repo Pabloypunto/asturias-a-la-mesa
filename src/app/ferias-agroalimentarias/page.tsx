@@ -4,8 +4,19 @@ import { getFeriasAgroalimentarias } from "@/lib/sanity";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
-  title: "Ferias agroalimentarias y mercados en Asturias",
-  description: "Descubre ferias agroalimentarias, mercados de productores y citas de artesanía vinculadas a la gastronomía de Asturias.",
+  title: { absolute: "Ferias agroalimentarias en Asturias | Mercados y fechas" },
+  description: "Consulta ferias agroalimentarias y mercados de Asturias: fechas, localidades, productores y productos locales. Encuentra los próximos encuentros y organiza tu visita.",
+  openGraph: {
+    type: "website",
+    url: "/ferias-agroalimentarias/",
+    title: "Ferias agroalimentarias en Asturias | Mercados y fechas",
+    description: "Fechas, localidades, productores y productos locales en las ferias agroalimentarias y mercados de Asturias."
+  },
+  twitter: {
+    card: "summary",
+    title: "Ferias agroalimentarias en Asturias | Mercados y fechas",
+    description: "Descubre mercados y encuentros agroalimentarios en Asturias, con fechas y localidades."
+  },
   alternates: { canonical: "/ferias-agroalimentarias/" },
   robots: { index: true, follow: true },
 };
