@@ -64,6 +64,8 @@ function loadGoogleAnalytics(pathname?: string) {
   // gtag.js termina de cargarse y empieza a procesarla.
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () {
+    // Google recomienda conservar el objeto arguments original en la cola de dataLayer.
+    // eslint-disable-next-line prefer-rest-params
     window.dataLayer!.push(arguments);
   };
 
