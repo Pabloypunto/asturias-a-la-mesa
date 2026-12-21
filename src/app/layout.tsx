@@ -77,6 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
             <nav className="footer-nav" aria-label="Enlaces del pie de página">
               <Link href="/jornadas-gastronomicas/">Todas las jornadas</Link>
+              <Link href="/jornadas-gastronomicas/oviedo/">Jornadas gastronómicas en Oviedo</Link>
               <Link href="/calendario/">Calendario gastronómico</Link>
               <Link href="/turismo-gastronomico-asturias/">Turismo gastronómico en Asturias</Link>
               <Link href="/ferias-agroalimentarias/">Ferias y mercados</Link>
