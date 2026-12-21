@@ -36,6 +36,7 @@ export default async function JornadasPage() {
       <h1>Jornadas gastronómicas en Asturias</h1>
       <p>Consulta las jornadas gastronómicas anunciadas en Asturias, sus fechas y las localidades participantes. Cada ficha incluye la información disponible y un enlace a la fuente original.</p>
       <div className="listing-summary"><strong>{eventos.length}</strong><span>jornadas en la agenda</span><Link href="/calendario/">Consultar por mes ↗</Link><Link href="/ferias-agroalimentarias/">Ferias y mercados ↗</Link></div>
+      <div className="listing-city-link"><span>AGENDA POR CONCEJOS</span><p>¿Buscas jornadas en una localidad concreta?</p><Link href="/jornadas-gastronomicas/oviedo/">Consulta las jornadas gastronómicas en Oviedo ↗</Link></div>
       <h2>Jornadas incluidas en la agenda</h2>
       {eventos.length > 0 ? <div className="event-grid">
         {eventos.map((evento) => (
