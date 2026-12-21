@@ -14,6 +14,7 @@ export const jornada = defineType({
   fields: [
     defineField({name: 'nombre', title: 'Nombre del evento', type: 'string', group: 'contenido', validation: (Rule) => Rule.required()}),
     defineField({name: 'tipo_evento', title: 'Categoría', type: 'string', group: 'contenido', initialValue: 'jornada', options: {list: [{title: 'Jornada gastronómica', value: 'jornada'}, {title: 'Feria agroalimentaria o mercado', value: 'feria'}]} }),
+    defineField({name: 'estado_evento', title: 'Estado del evento', type: 'string', group: 'fechas', initialValue: 'automatico', description: 'En automático, el estado se calcula con las fechas. Selecciona cancelado o aplazado solo cuando esté confirmado por la organización.', options: {list: [{title: 'Automático según las fechas', value: 'automatico'}, {title: 'Cancelado', value: 'cancelado'}, {title: 'Aplazado', value: 'aplazado'}]}}),
     defineField({name: 'slug', title: 'URL (slug)', type: 'slug', group: 'contenido', options: {source: 'nombre', maxLength: 96}, validation: (Rule) => Rule.required()}),
     defineField({name: 'descripcion_corta', title: 'Descripción breve', type: 'text', rows: 3, group: 'contenido', validation: (Rule) => Rule.required()}),
     defineField({name: 'descripcion', title: 'Descripción completa', type: 'text', rows: 6, group: 'contenido'}),
