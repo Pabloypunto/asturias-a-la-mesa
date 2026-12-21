@@ -9,7 +9,7 @@ const GA_ID = "G-5Z6DSZVW1K";
 
 declare global {
   interface Window {
-    dataLayer?: unknown[][];
+    dataLayer?: IArguments[];
     __asturiasGaLoaded?: boolean;
     __asturiasGaLoading?: boolean;
     __asturiasGaConfigured?: boolean;
@@ -64,7 +64,7 @@ function loadGoogleAnalytics(pathname?: string) {
   // gtag.js termina de cargarse y empieza a procesarla.
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () {
-    window.dataLayer!.push(Array.from(arguments) as unknown[]);
+    window.dataLayer!.push(arguments);
   };
 
   (window as unknown as Record<string, unknown>)["ga-disable-" + GA_ID] = false;
