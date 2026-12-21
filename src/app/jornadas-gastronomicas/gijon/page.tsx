@@ -67,6 +67,14 @@ export default async function JornadasGijonPage() {
   const proximas = eventosGijon
     .filter((evento) => evento.fecha_fin >= hoy)
     .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio));
+  const concejosCercanos = ["aviles", "carreno", "gozon", "villaviciosa", "siero", "llanera", "corvera", "norena", "mieres"];
+  const eventosCercanos = todosLosEventos
+    .filter((evento) =>
+      concejosCercanos.includes(normalizePlace(evento.concejo)) &&
+      evento.fecha_fin >= hoy
+    )
+    .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio))
+    .slice(0, 4);
   const seriesGijon = [
     {
       match: "oricios",
@@ -188,6 +196,31 @@ export default async function JornadasGijonPage() {
           </div>
         )}
       </section>
+
+      {eventosCercanos.length > 0 && (
+        <section className="oviedo-agenda-section">
+          <span className="eyebrow">TAMBIÉN CERCA DE GIJÓN</span>
+          <h2>Jornadas y ferias gastronómicas en concejos próximos</h2>
+          <p>Además de las celebraciones de Gijón, esta selección recoge citas gastronómicas anunciadas en municipios próximos. Cada evento se identifica con su localidad y concejo para distinguirlo de las jornadas que se celebran en la ciudad.</p>
+          <div className="event-grid">
+            {eventosCercanos.map((evento) => (
+              <article className="event-card" key={evento.slug}>
+                <div className="event-card-index" aria-hidden="true">
+                  <strong>{String(new Date(evento.fecha_inicio + "T00:00:00").getDate()).padStart(2, "0")}</strong>
+                  <span>{new Date(evento.fecha_inicio + "T00:00:00").toLocaleDateString("es-ES", { month: "long" })}</span>
+                </div>
+                <div className="event-card-content">
+                  <span className="event-location">{evento.localidad} · {evento.concejo}</span>
+                  <h3><Link href={`/jornadas/${evento.slug}/`}>{evento.nombre}</Link></h3>
+                  <p>{evento.descripcion_corta}</p>
+                  <span className="event-dates">{formatDate(evento.fecha_inicio, true)} — {formatDate(evento.fecha_fin, true)}</span>
+                  <Link className="text-link" href={`/jornadas/${evento.slug}/`}>Consultar evento <span aria-hidden="true">↗</span></Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="oviedo-agenda-section oviedo-tradition-section">
         <span className="eyebrow">CELEBRACIONES RECURRENTES</span>
