@@ -10,9 +10,11 @@ export const sanityClient = createClient({
 
 const jornadaProjection = `
   _id,
+  "actualizado_en": _updatedAt,
   "slug": slug.current,
   nombre,
   "tipo_evento": coalesce(tipo_evento, "jornada"),
+  estado_evento,
   descripcion_corta,
   descripcion,
   fecha_inicio,
@@ -87,6 +89,7 @@ export async function getJornadaBySlug(slug: string): Promise<Jornada | undefine
 
 const establecimientoProjection = `
   nombre,
+  "actualizado_en": _updatedAt,
   "slug": slug.current,
   descripcion,
   estado,
@@ -106,12 +109,12 @@ const establecimientoProjection = `
   }
 `;
 
-export type EstablecimientoListado = Pick<Establecimiento, "nombre" | "slug" | "localidad" | "concejo" | "estado" | "descripcion">;
+export type EstablecimientoListado = Pick<Establecimiento, "nombre" | "slug" | "localidad" | "concejo" | "estado" | "descripcion" | "actualizado_en">;
 
 export async function getEstablecimientos(): Promise<EstablecimientoListado[]> {
   return sanityClient.fetch(
     `*[_type == "establecimiento" && defined(slug.current)] | order(nombre asc) {
-      nombre, "slug": slug.current, localidad, concejo, estado, descripcion
+      nombre, "actualizado_en": _updatedAt, "slug": slug.current, localidad, concejo, estado, descripcion
     }`, {}, cacheOptions
   );
 }
