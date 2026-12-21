@@ -82,7 +82,7 @@ export default async function JornadasOviedoPage() {
       titulo: "Jornadas de los Callos al Estilo Oviedo",
       producto: "Callos al estilo Oviedo",
       descripcion: "Una celebración dedicada a una de las elaboraciones más reconocibles de la cocina ovetense. Los establecimientos participantes ofrecen distintas formas de disfrutar los callos, desde raciones y cazuelitas hasta menús.",
-      proxima: `Próxima edición prevista en marzo de ${Number(hoy.slice(0, 4)) + (Number(hoy.slice(5, 7)) > 3 ? 1 : 0)}. Fechas pendientes de publicación.`,
+      proxima: `Próxima edición prevista en marzo de ${Number(hoy.slice(0, 4)) + (hoy.slice(5) > "03-16" ? 1 : 0)}. Fechas pendientes de publicación.`,
       ultimaEdicion: "Última edición documentada: del 5 al 16 de marzo de 2026."
     },
     {
@@ -90,7 +90,7 @@ export default async function JornadasOviedoPage() {
       titulo: "Jornadas Gastronómicas de las Fabes de la Manxoya",
       producto: "Fabes de la Manxoya",
       descripcion: "Estas jornadas ponen el foco en las Fabes de la Manxoya y en el producto agrícola del entorno rural de Oviedo. Su cuarta edición formó parte del calendario gastronómico del concejo en noviembre de 2026.",
-      proxima: `Próxima edición prevista en noviembre de ${Number(hoy.slice(0, 4)) + (Number(hoy.slice(5, 7)) > 11 ? 1 : 0)}. Fechas pendientes de publicación.`,
+      proxima: `Próxima edición prevista en noviembre de ${Number(hoy.slice(0, 4)) + (hoy.slice(5) > "11-15" ? 1 : 0)}. Fechas pendientes de publicación.`,
       ultimaEdicion: "Última edición documentada: del 13 al 15 de noviembre de 2026."
     }
   ];
