@@ -155,7 +155,7 @@ export default async function JornadasOviedoPage() {
           <article>
             <span>13–15 DE NOVIEMBRE DE 2026</span>
             <h3>IV Jornadas Gastronómicas de las Fabes de la Manxoya</h3>
-            <p>Una celebración local en torno a esta variedad de faba vinculada al entorno de Oviedo y a su tradición agrícola.</p>
+            <p>Una cita dedicada a las Fabes de la Manxoya, incorporada al calendario gastronómico ovetense en su cuarta edición.</p>
             <a href="https://www.fiestastur.es/iv-jornadas-gastronomicas-fabes-de-la-manxoya-oviedo-2026/fiestas" target="_blank" rel="noopener noreferrer">Consultar información de la edición de 2026 ↗</a>
           </article>
         </div>
