@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { getJornadas } from "@/lib/sanity";
 
 export const revalidate = 300;
@@ -68,7 +69,7 @@ export default async function HomePage() {
           <Link className="text-link hero-link" href="/jornadas-gastronomicas/">Explorar la agenda <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="hero-art">
-          {finDeSemana[0]?.imagen ? <img src={finDeSemana[0].imagen} alt={finDeSemana[0].producto_protagonista || finDeSemana[0].nombre} /> : <div className="hero-art-placeholder"><span>ASTURIAS · CUADERNO GASTRONÓMICO</span><strong>A / M</strong><em>Una mesa, muchos lugares.</em></div>}
+          {finDeSemana[0]?.imagen ? <Image src={finDeSemana[0].imagen} alt={finDeSemana[0].producto_protagonista || finDeSemana[0].nombre} fill priority sizes="(max-width: 900px) 100vw, 50vw" /> : <div className="hero-art-placeholder"><span>ASTURIAS · CUADERNO GASTRONÓMICO</span><strong>A / M</strong><em>Una mesa, muchos lugares.</em></div>}
         </div>
         <div className="hero-note"><span>01</span><span>Agenda actualizada<br />con fuentes verificadas</span></div>
       </section>
@@ -85,7 +86,7 @@ export default async function HomePage() {
           <div className="event-grid">
             {finDeSemana.map((evento) => (
               <article className="event-card" key={evento.slug}>
-                {evento.imagen ? <div className="event-card-image"><img src={evento.imagen} alt={evento.producto_protagonista || evento.nombre} loading="lazy" /></div> : <div className="event-card-index" aria-hidden="true"><strong>{String(new Date(evento.fecha_inicio + "T00:00:00").getDate()).padStart(2, "0")}</strong><span>{new Date(evento.fecha_inicio + "T00:00:00").toLocaleDateString("es-ES", { month: "long" })}</span></div>}
+                {evento.imagen ? <div className="event-card-image"><Image src={evento.imagen} alt={evento.producto_protagonista || evento.nombre} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div> : <div className="event-card-index" aria-hidden="true"><strong>{String(new Date(evento.fecha_inicio + "T00:00:00").getDate()).padStart(2, "0")}</strong><span>{new Date(evento.fecha_inicio + "T00:00:00").toLocaleDateString("es-ES", { month: "long" })}</span></div>}
                 <div className="event-card-content">
                   <span className="event-location">{evento.localidad}{evento.concejo ? ` · ${evento.concejo}` : ""}</span>
                   <h3><Link href={`/jornadas/${evento.slug}/`}>{evento.nombre}</Link></h3>
