@@ -83,7 +83,7 @@ export default async function JornadasOviedoPage() {
       producto: "Callos al estilo Oviedo",
       descripcion: "Una celebración dedicada a una de las elaboraciones más reconocibles de la cocina ovetense. Los establecimientos participantes ofrecen distintas formas de disfrutar los callos, desde raciones y cazuelitas hasta menús.",
       proxima: `Próxima edición prevista en marzo de ${Number(hoy.slice(0, 4)) + (hoy.slice(5) > "03-16" ? 1 : 0)}. Fechas pendientes de publicación.`,
-      ultimaEdicion: "Última edición documentada: del 5 al 16 de marzo de 2026."
+      ultimaEdicion: "Última edición documentada: del 5 al 15 de marzo de 2026."
     },
     {
       slug: "jornadas-fabes-manxoya-oviedo-2026",
