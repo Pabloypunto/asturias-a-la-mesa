@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 type CookieChoice = { necessary: true; analytics: boolean; savedAt: string; version: 1 };
 const STORAGE_KEY = "asturias-a-la-mesa-cookie-consent-v1";
@@ -10,6 +11,10 @@ declare global {
   interface Window {
     dataLayer?: unknown[][];
     __asturiasGaLoaded?: boolean;
+    __asturiasGaLoading?: boolean;
+    __asturiasGaConfigured?: boolean;
+    __asturiasGaRetries?: number;
+    __asturiasLastPagePath?: string;
     gtag?: (...args: unknown[]) => void;
   }
 }
@@ -24,48 +29,99 @@ function readChoice(): CookieChoice | null {
     const maxAge = 24 * 30 * 24 * 60 * 60 * 1000;
     if (!Number.isFinite(savedAt) || Date.now() - savedAt > maxAge) return null;
     return parsed;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 
 function saveChoice(analytics: boolean): CookieChoice {
   const choice: CookieChoice = { necessary: true, analytics, savedAt: new Date().toISOString(), version: 1 };
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(choice)); } catch {}
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(choice));
+  } catch {}
   return choice;
+}
+
+function loadGoogleAnalytics() {
+  if (typeof window === "undefined" || !readChoice()?.analytics) return;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function (...args: unknown[]) {
+    window.dataLayer?.push(args);
+  };
+
+  (window as unknown as Record<string, unknown>)["ga-disable-" + GA_ID] = false;
+  window.gtag("consent", "update", { analytics_storage: "granted" });
+
+  if (!window.__asturiasGaConfigured) {
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    window.__asturiasGaConfigured = true;
+  }
+
+  if (window.__asturiasGaLoaded || window.__asturiasGaLoading) return;
+
+  const existingScript = document.getElementById("asturias-ga4-script") as HTMLScriptElement | null;
+  if (existingScript) existingScript.remove();
+
+  const script = document.createElement("script");
+  script.id = "asturias-ga4-script";
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  script.dataset.cookieCategory = "analytics";
+  window.__asturiasGaLoading = true;
+
+  script.onload = () => {
+    window.__asturiasGaLoaded = true;
+    window.__asturiasGaLoading = false;
+    window.__asturiasGaRetries = 0;
+  };
+
+  script.onerror = () => {
+    window.__asturiasGaLoading = false;
+    window.__asturiasGaLoaded = false;
+    script.remove();
+
+    // Un único reintento automático si el primer intento falla.
+    const retries = window.__asturiasGaRetries ?? 0;
+    if (retries < 1) {
+      window.__asturiasGaRetries = retries + 1;
+      window.setTimeout(() => {
+        if (readChoice()?.analytics) loadGoogleAnalytics();
+      }, 3000);
+    }
+  };
+
+  document.head.appendChild(script);
 }
 
 function applyAnalyticsConsent(allowed: boolean) {
   if (typeof window === "undefined") return;
+
   if (allowed) {
-    window.dataLayer = window.dataLayer || [];
-    (window as unknown as Record<string, unknown>)["ga-disable-" + GA_ID] = false;
-    window.gtag = window.gtag || function (...args: unknown[]) { window.dataLayer?.push(args); };
-    window.gtag("consent", "update", { analytics_storage: "granted" });
-    if (!window.__asturiasGaLoaded) {
-      window.gtag("js", new Date());
-      window.gtag("config", GA_ID, {
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false
-      });
-      const script = document.createElement("script");
-      script.async = true;
-      script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-      script.dataset.cookieCategory = "analytics";
-      document.head.appendChild(script);
-      window.__asturiasGaLoaded = true;
-    }
-  } else {
-    (window as unknown as Record<string, unknown>)["ga-disable-" + GA_ID] = true;
-    if (window.gtag) window.gtag("consent", "update", { analytics_storage: "denied" });
-    document.cookie.split(";").forEach((item) => {
-      const name = item.split("=")[0].trim();
-      if (name === "_ga" || name.startsWith("_ga_")) {
-        document.cookie = name + "=; Max-Age=0; path=/; SameSite=Lax";
-      }
-    });
+    loadGoogleAnalytics();
+    return;
   }
+
+  (window as unknown as Record<string, unknown>)["ga-disable-" + GA_ID] = true;
+  if (window.gtag) {
+    window.gtag("consent", "update", { analytics_storage: "denied" });
+  }
+
+  document.cookie.split(";").forEach((item) => {
+    const name = item.split("=")[0].trim();
+    if (name === "_ga" || name.startsWith("_ga_")) {
+      document.cookie = name + "=; Max-Age=0; path=/; SameSite=Lax";
+    }
+  });
 }
 
 export default function CookieBanner() {
+  const pathname = usePathname();
   const [choice, setChoice] = useState<CookieChoice | null>(null);
   const [ready, setReady] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -78,6 +134,20 @@ export default function CookieBanner() {
     if (saved?.analytics) applyAnalyticsConsent(true);
     setReady(true);
   }, []);
+
+  useEffect(() => {
+    if (!ready || !choice?.analytics || !pathname) return;
+
+    loadGoogleAnalytics();
+    if (window.__asturiasLastPagePath === pathname) return;
+
+    window.__asturiasLastPagePath = pathname;
+    window.gtag?.("event", "page_view", {
+      page_path: pathname,
+      page_location: window.location.href,
+      page_title: document.title
+    });
+  }, [choice?.analytics, pathname, ready]);
 
   function choose(allowAnalytics: boolean) {
     const saved = saveChoice(allowAnalytics);
