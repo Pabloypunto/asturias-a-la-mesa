@@ -13,6 +13,25 @@ export async function generateStaticParams() {
   return eventos.map((evento) => ({ slug: evento.slug }));
 }
 
+function getAsturiasToday() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Madrid",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
+function getSchemaEventStatus(evento: { estado_evento?: string; fecha_fin: string }) {
+  if (evento.estado_evento === "cancelado") return "https://schema.org/EventCancelled";
+  if (evento.estado_evento === "aplazado") return "https://schema.org/EventPostponed";
+  return evento.fecha_fin < getAsturiasToday()
+    ? "https://schema.org/EventCompleted"
+    : "https://schema.org/EventScheduled";
+}
+
 function formatDate(date: string, year = false) {
   return new Date(date + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", ...(year ? { year: "numeric" } : {}) });
 }
@@ -58,8 +77,8 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
     name: evento.nombre, description: evento.descripcion || evento.descripcion_corta,
     startDate: evento.fecha_inicio, endDate: evento.fecha_fin,
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    eventStatus: "https://schema.org/EventScheduled",
-    location: { "@type": "Place", name: evento.localidad, address: { "@type": "PostalAddress", addressLocality: evento.localidad, addressRegion: "Asturias", addressCountry: "ES" } },
+    eventStatus: getSchemaEventStatus(evento),
+    location: { "@type": "Place", name: evento.localidad, address: { "@type": "PostalAddress", ...(evento.direccion ? { streetAddress: evento.direccion } : {}), addressLocality: evento.localidad, addressRegion: "Asturias", addressCountry: "ES" } },
     url: `${siteUrl}/jornadas/${evento.slug}/`,
     ...(evento.imagen ? { image: evento.imagen } : {}),
     ...(evento.organizador ? { organizer: { "@type": "Organization", name: evento.organizador } } : {}),
