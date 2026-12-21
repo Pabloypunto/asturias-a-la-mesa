@@ -1,19 +1,3 @@
-      <section className="territory-directory-section">
-        <div className="territory-directory-heading">
-          <span className="eyebrow">AGENDA POR CONCEJOS</span>
-          <h2>Encuentra jornadas gastronómicas por localidad</h2>
-          <p>Además de consultar todas las citas de Asturias, puedes explorar las celebraciones gastronómicas habituales de cada concejo y acceder a sus jornadas concretas.</p>
-        </div>
-        <div className="territory-directory-grid">
-          <Link className="territory-directory-card" href="/jornadas-gastronomicas/oviedo/">
-            <span className="territory-directory-kicker">OVIEDO / UVIÉU</span>
-            <strong>Jornadas gastronómicas en Oviedo</strong>
-            <span className="territory-directory-description">El Desarme, los callos al estilo Oviedo, las Fabes de la Manxoya y otras citas del calendario gastronómico ovetense.</span>
-            <span className="territory-directory-cta">Explorar jornadas de Oviedo <span aria-hidden="true">↗</span></span>
-          </Link>
-        </div>
-      </section>
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -74,6 +58,22 @@ export default async function JornadasPage() {
         <p>La agenda se actualiza a medida que las organizaciones y las instituciones publican sus programas. Las fechas pueden variar según el establecimiento; consulta siempre la fuente y confirma los detalles antes de acudir.</p>
         <p>Para localizar jornadas en un periodo concreto, utiliza el <Link href="/calendario/">calendario gastronómico por meses</Link>. También puedes consultar las <Link href="/ferias-agroalimentarias/">ferias agroalimentarias y mercados</Link> o nuestra <Link href="/turismo-gastronomico-asturias/">guía de turismo gastronómico en Asturias</Link>.</p>
       </div>
+
+      <section className="territory-directory-section">
+        <div className="territory-directory-heading">
+          <span className="eyebrow">AGENDA POR CONCEJOS</span>
+          <h2>Encuentra jornadas gastronómicas por localidad</h2>
+          <p>Además de consultar todas las citas de Asturias, puedes explorar las celebraciones gastronómicas habituales de cada concejo y acceder a sus jornadas concretas.</p>
+        </div>
+        <div className="territory-directory-grid">
+          <Link className="territory-directory-card" href="/jornadas-gastronomicas/oviedo/">
+            <span className="territory-directory-kicker">OVIEDO / UVIÉU</span>
+            <strong>Jornadas gastronómicas en Oviedo</strong>
+            <span className="territory-directory-description">El Desarme, los callos al estilo Oviedo, las Fabes de la Manxoya y otras citas del calendario gastronómico ovetense.</span>
+            <span className="territory-directory-cta">Explorar jornadas de Oviedo <span aria-hidden="true">↗</span></span>
+          </Link>
+        </div>
+      </section>
     </section>
   );
 }
