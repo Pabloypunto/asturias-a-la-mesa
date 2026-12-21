@@ -1,0 +1,52 @@
+# Asturias a la Mesa
+
+> Agenda digital independiente para descubrir jornadas gastronómicas, ferias agroalimentarias y mercados de producto local en Asturias (España).
+
+Asturias a la Mesa reúne información práctica sobre celebraciones gastronómicas y eventos vinculados a los productos, la cocina y la cultura alimentaria asturiana. El sitio está dirigido a personas que quieren consultar qué jornadas se celebran, cuándo tienen lugar, en qué localidad y qué establecimientos o productos participan cuando esos datos están confirmados.
+
+- Sitio web: https://asturias-a-la-mesa.netlify.app/
+- Idioma principal: español (España).
+- Ámbito geográfico: Principado de Asturias, España.
+- Tipo de proyecto: agenda y directorio editorial independiente; no es una administración pública ni la organización oficial de los eventos.
+
+## Contenidos principales
+
+- [Jornadas gastronómicas en Asturias](https://asturias-a-la-mesa.netlify.app/jornadas-gastronomicas/): agenda de jornadas gastronómicas, menús y celebraciones culinarias organizadas por concejo y fecha.
+- [Jornadas gastronómicas en Oviedo](https://asturias-a-la-mesa.netlify.app/jornadas-gastronomicas/oviedo/): página geográfica con celebraciones recurrentes de Oviedo, como el Desarme, las jornadas de callos y las Fabes de la Manxoya.
+- [Jornadas gastronómicas en Gijón](https://asturias-a-la-mesa.netlify.app/jornadas-gastronomicas/gijon/): página geográfica con citas como La Mar de Oricios, el Antroxu, Gijón de Pinchos, Gijón/Xixón Sabe a Mar, Gijón de Sidra y las jornadas de cocina tradicional.
+- [Ferias agroalimentarias y mercados](https://asturias-a-la-mesa.netlify.app/ferias-agroalimentarias/): ferias, mercados de productores y encuentros agroalimentarios.
+- [Calendario gastronómico de Asturias](https://asturias-a-la-mesa.netlify.app/calendario/): consulta cronológica de eventos gastronómicos.
+- [Establecimientos gastronómicos](https://asturias-a-la-mesa.netlify.app/establecimientos/): directorio de establecimientos vinculados a las jornadas y a la gastronomía local.
+- [Turismo gastronómico en Asturias](https://asturias-a-la-mesa.netlify.app/turismo-gastronomico-asturias/): guía introductoria sobre gastronomía, territorio, productos y experiencias culinarias.
+- [Sobre el proyecto](https://asturias-a-la-mesa.netlify.app/sobre-nosotros/): información sobre el propósito y el enfoque editorial del sitio.
+
+## Fichas de eventos
+
+Cada ficha de evento utiliza una URL con esta estructura:
+
+- https://asturias-a-la-mesa.netlify.app/jornadas/{slug}/
+
+Las fichas pueden incluir nombre del evento, descripción, fechas de inicio y fin, localidad, concejo, comarca, producto protagonista, establecimientos participantes y enlace a la fuente original. Solo se muestran los campos disponibles y verificados para cada convocatoria.
+
+La agenda diferencia las jornadas gastronómicas de las ferias y mercados agroalimentarios. Las páginas geográficas agrupan celebraciones vinculadas a un concejo y pueden enlazar tanto a próximas convocatorias como a fichas de ediciones anteriores.
+
+## Criterios editoriales y uso de la información
+
+- Las fechas futuras se consideran confirmadas únicamente cuando existe información publicada por una fuente identificable. Si una nueva edición es habitual pero todavía no tiene fechas oficiales, se indica que están pendientes de confirmación.
+- Las ediciones pasadas se conservan como archivo informativo y no deben interpretarse como eventos actualmente activos.
+- Las fuentes originales se enlazan desde las fichas cuando están disponibles. Para horarios, precios, reservas, menús y posibles cambios de última hora, conviene consultar también a la organización o al establecimiento correspondiente.
+- La ausencia de un evento en la agenda no significa que no exista; el calendario editorial se actualiza conforme se localiza y verifica nueva información.
+- No se deben inferir participantes, precios, horarios, menús, direcciones ni fechas que no estén publicados o contrastados.
+- La información de Asturias a la Mesa es orientativa y puede cambiar. La organización del evento y los establecimientos participantes son las fuentes finales para confirmar detalles prácticos.
+
+## Navegación y actualización
+
+Las páginas de agenda, calendario, ferias, establecimientos y las páginas geográficas están interconectadas mediante enlaces internos. Las fichas individuales enlazan de vuelta a su categoría y, cuando corresponde, a la página geográfica del concejo.
+
+Para descubrir las páginas disponibles y sus URL canónicas, consulta el [mapa del sitio XML](https://asturias-a-la-mesa.netlify.app/sitemap.xml). Las páginas públicas están disponibles para lectura y consulta automatizada, respetando sus condiciones legales y las fuentes originales enlazadas.
+
+## Contacto y aspectos legales
+
+- [Aviso legal](https://asturias-a-la-mesa.netlify.app/aviso-legal/)
+- [Política de privacidad](https://asturias-a-la-mesa.netlify.app/politica-de-privacidad/)
+- [Política de cookies](https://asturias-a-la-mesa.netlify.app/politica-de-cookies/)
