@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paginas = [
     "",
     "/jornadas-gastronomicas/",
+    "/jornadas-gastronomicas/oviedo/",
     "/ferias-agroalimentarias/",
     "/establecimientos/",
     "/calendario/",
