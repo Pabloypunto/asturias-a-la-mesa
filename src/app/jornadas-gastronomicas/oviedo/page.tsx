@@ -6,7 +6,7 @@ import { getEstablecimientos, getJornadas } from "@/lib/sanity";
 export const revalidate = 300;
 
 const pageTitle = "Jornadas gastronómicas en Oviedo | Agenda y fechas";
-const pageDescription = "Consulta las jornadas gastronómicas de Oviedo: próximas citas, celebraciones tradicionales como el Desarme, fechas y establecimientos participantes.";
+const pageDescription = "Consulta las jornadas gastronómicas de Oviedo: Desarme, callos al estilo local, Fabes de la Manxoya, próximas ediciones y fechas.";
 const siteUrl = site.url;
 
 export const metadata: Metadata = {
@@ -70,33 +70,35 @@ export default async function JornadasOviedoPage() {
     .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio));
   const seriesOviedo = [
     {
-      slug: "jornadas-desarme-oviedo-2026",
+      match: "desarme",
       titulo: "Jornadas Gastronómicas del Desarme",
       producto: "El menú tradicional del Desarme",
       descripcion: "La gran cita gastronómica de Oviedo gira en torno a los garbanzos con bacalao y espinacas, los callos al estilo local y el arroz con leche. El 19 de octubre es el día tradicional de esta celebración, declarada Fiesta de Interés Turístico Nacional.",
       proxima: `Día tradicional: 19 de octubre de ${Number(hoy.slice(0, 4)) + (hoy.slice(5) > "10-19" ? 1 : 0)}. Fechas de las jornadas pendientes de confirmación.`,
-      ultimaEdicion: "Edición 2026: del 15 al 25 de octubre."
+      mes: 10,
+      diaFinHabitual: "10-19"
     },
     {
-      slug: "jornadas-callos-estilo-oviedo-2026",
+      match: "callos",
       titulo: "Jornadas de los Callos al Estilo Oviedo",
       producto: "Callos al estilo Oviedo",
       descripcion: "Una celebración dedicada a una de las elaboraciones más reconocibles de la cocina ovetense. Los establecimientos participantes ofrecen distintas formas de disfrutar los callos, desde raciones y cazuelitas hasta menús.",
       proxima: `Próxima edición prevista en marzo de ${Number(hoy.slice(0, 4)) + (hoy.slice(5) > "03-16" ? 1 : 0)}. Fechas pendientes de publicación.`,
-      ultimaEdicion: "Última edición documentada: del 5 al 15 de marzo de 2026."
+      mes: 3,
+      diaFinHabitual: "03-16"
     },
     {
-      slug: "jornadas-fabes-manxoya-oviedo-2026",
+      match: "manxoya",
       titulo: "Jornadas Gastronómicas de las Fabes de la Manxoya",
       producto: "Fabes de la Manxoya",
       descripcion: "Estas jornadas ponen el foco en las Fabes de la Manxoya y en el producto agrícola del entorno rural de Oviedo. Su cuarta edición formó parte del calendario gastronómico del concejo en noviembre de 2026.",
       proxima: `Próxima edición prevista en noviembre de ${Number(hoy.slice(0, 4)) + (hoy.slice(5) > "11-15" ? 1 : 0)}. Fechas pendientes de publicación.`,
-      ultimaEdicion: "Última edición documentada: del 13 al 15 de noviembre de 2026."
+      mes: 11,
+      diaFinHabitual: "11-15"
     }
   ];
-  const slugsSeries = new Set(seriesOviedo.map((serie) => serie.slug));
   const anteriores = eventosOviedo
-    .filter((evento) => evento.fecha_fin < hoy && !slugsSeries.has(evento.slug))
+    .filter((evento) => evento.fecha_fin < hoy && !seriesOviedo.some((serie) => evento.nombre.toLowerCase().includes(serie.match)))
     .sort((a, b) => b.fecha_inicio.localeCompare(a.fecha_inicio));
   const establecimientosOviedo = establecimientos
     .filter((item) => (normalizePlace(item.concejo) === "oviedo" || (!item.concejo && normalizePlace(item.localidad) === "oviedo")) && item.estado !== "cerrado")
@@ -165,18 +167,32 @@ export default async function JornadasOviedoPage() {
         <p>Oviedo cuenta con un calendario propio de celebraciones en torno a platos y productos muy ligados a la ciudad y a su entorno. Aquí reunimos las citas recurrentes, explicamos qué las hace especiales e indicamos cuándo se espera la próxima edición. Las fechas concretas solo se darán por confirmadas cuando las publiquen sus organizadores.</p>
         <div className="oviedo-series-grid">
           {seriesOviedo.map((serie) => {
-            const edicionAnterior = eventosOviedo.find((evento) => evento.slug === serie.slug);
+            const ediciones = eventosOviedo
+              .filter((evento) => evento.nombre.toLowerCase().includes(serie.match))
+              .sort((a, b) => b.fecha_inicio.localeCompare(a.fecha_inicio));
+            const edicionAnterior = ediciones.find((evento) => evento.fecha_fin < hoy);
+            const proximaEdicion = ediciones
+              .filter((evento) => evento.fecha_fin >= hoy)
+              .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio))[0];
+            const siguienteAnio = Number(hoy.slice(0, 4)) + (hoy.slice(5) > serie.diaFinHabitual ? 1 : 0);
+            const textoProxima = proximaEdicion
+              ? `Próximas jornadas confirmadas: del ${formatDate(proximaEdicion.fecha_inicio, true)} al ${formatDate(proximaEdicion.fecha_fin, true)}.`
+              : serie.match === "desarme"
+                ? `Día tradicional: 19 de octubre de ${siguienteAnio}. Las fechas de las jornadas están pendientes de confirmación.`
+                : `Próxima edición prevista en ${serie.match === "callos" ? "marzo" : "noviembre"} de ${siguienteAnio}. Fechas pendientes de publicación.`;
             return (
-              <article className="oviedo-series-card" key={serie.slug}>
+              <article className="oviedo-series-card" key={serie.match}>
                 <span className="eyebrow">{serie.producto}</span>
                 <h3>{serie.titulo}</h3>
                 <p>{serie.descripcion}</p>
-                <div className="oviedo-series-next">{serie.proxima}</div>
-                <span className="oviedo-series-last">{serie.ultimaEdicion}</span>
+                <div className="oviedo-series-next">{textoProxima}</div>
                 {edicionAnterior ? (
-                  <Link className="text-link" href={`/jornadas/${edicionAnterior.slug}/`}>Consultar ficha de la edición 2026 <span aria-hidden="true">↗</span></Link>
+                  <>
+                    <span className="oviedo-series-last">Última edición: del {formatDate(edicionAnterior.fecha_inicio, true)} al {formatDate(edicionAnterior.fecha_fin, true)}.</span>
+                    <Link className="text-link" href={`/jornadas/${edicionAnterior.slug}/`}>Consultar ficha de la última edición <span aria-hidden="true">↗</span></Link>
+                  </>
                 ) : (
-                  <span className="oviedo-series-pending">La ficha de la edición anterior se incorporará a la agenda.</span>
+                  <span className="oviedo-series-pending">La ficha de la última edición se incorporará a la agenda.</span>
                 )}
               </article>
             );
