@@ -72,6 +72,12 @@ export default async function JornadasPage() {
             <span className="territory-directory-description">El Desarme, los callos al estilo Oviedo, las Fabes de la Manxoya y otras citas del calendario gastronómico ovetense.</span>
             <span className="territory-directory-cta">Explorar jornadas de Oviedo <span aria-hidden="true">↗</span></span>
           </Link>
+          <Link className="territory-directory-card" href="/jornadas-gastronomicas/gijon/">
+            <span className="territory-directory-kicker">GIJÓN / XIXÓN</span>
+            <strong>Jornadas gastronómicas en Gijón</strong>
+            <span className="territory-directory-description">La Mar de Oricios, Gijón a Calladas, el Antroxu, Gijón de Pinchos, Sabe a Mar, Gijón de Sidra y cocina tradicional.</span>
+            <span className="territory-directory-cta">Explorar jornadas de Gijón <span aria-hidden="true">↗</span></span>
+          </Link>
         </div>
       </section>
     </section>
