@@ -4,6 +4,8 @@ export type Jornada = {
   slug: string;
   nombre: string;
   tipo_evento?: TipoEvento;
+  estado_evento?: "automatico" | "cancelado" | "aplazado";
+  actualizado_en?: string;
   descripcion_corta: string;
   descripcion?: string;
   fecha_inicio: string;
@@ -48,5 +50,6 @@ export type Establecimiento = {
   fuente_url?: string;
   ultima_verificacion?: string;
   notas?: string;
+  actualizado_en?: string;
   jornadas?: Pick<Jornada, "slug" | "nombre" | "fecha_inicio" | "fecha_fin" | "descripcion_corta" | "tipo_evento">[];
 };
