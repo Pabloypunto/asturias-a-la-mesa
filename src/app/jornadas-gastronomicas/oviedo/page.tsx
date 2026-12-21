@@ -68,8 +68,35 @@ export default async function JornadasOviedoPage() {
   const proximas = eventosOviedo
     .filter((evento) => evento.fecha_fin >= hoy)
     .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio));
+  const seriesOviedo = [
+    {
+      slug: "jornadas-desarme-oviedo-2026",
+      titulo: "Jornadas Gastronómicas del Desarme",
+      producto: "El menú tradicional del Desarme",
+      descripcion: "La gran cita gastronómica de Oviedo gira en torno a los garbanzos con bacalao y espinacas, los callos al estilo local y el arroz con leche. El 19 de octubre es el día tradicional de esta celebración, declarada Fiesta de Interés Turístico Nacional.",
+      proxima: `Día tradicional: 19 de octubre de ${Number(hoy.slice(0, 4)) + (hoy.slice(5) > "10-19" ? 1 : 0)}. Fechas de las jornadas pendientes de confirmación.`,
+      ultimaEdicion: "Edición 2026: del 15 al 25 de octubre."
+    },
+    {
+      slug: "jornadas-callos-estilo-oviedo-2026",
+      titulo: "Jornadas de los Callos al Estilo Oviedo",
+      producto: "Callos al estilo Oviedo",
+      descripcion: "Una celebración dedicada a una de las elaboraciones más reconocibles de la cocina ovetense. Los establecimientos participantes ofrecen distintas formas de disfrutar los callos, desde raciones y cazuelitas hasta menús.",
+      proxima: `Próxima edición prevista en marzo de ${Number(hoy.slice(0, 4)) + (Number(hoy.slice(5, 7)) > 3 ? 1 : 0)}. Fechas pendientes de publicación.`,
+      ultimaEdicion: "Última edición documentada: del 5 al 16 de marzo de 2026."
+    },
+    {
+      slug: "jornadas-fabes-manxoya-oviedo-2026",
+      titulo: "Jornadas Gastronómicas de las Fabes de la Manxoya",
+      producto: "Fabes de la Manxoya",
+      descripcion: "Estas jornadas ponen el foco en las Fabes de la Manxoya y en el producto agrícola del entorno rural de Oviedo. Su cuarta edición formó parte del calendario gastronómico del concejo en noviembre de 2026.",
+      proxima: `Próxima edición prevista en noviembre de ${Number(hoy.slice(0, 4)) + (Number(hoy.slice(5, 7)) > 11 ? 1 : 0)}. Fechas pendientes de publicación.`,
+      ultimaEdicion: "Última edición documentada: del 13 al 15 de noviembre de 2026."
+    }
+  ];
+  const slugsSeries = new Set(seriesOviedo.map((serie) => serie.slug));
   const anteriores = eventosOviedo
-    .filter((evento) => evento.fecha_fin < hoy)
+    .filter((evento) => evento.fecha_fin < hoy && !slugsSeries.has(evento.slug))
     .sort((a, b) => b.fecha_inicio.localeCompare(a.fecha_inicio));
   const establecimientosOviedo = establecimientos
     .filter((item) => (normalizePlace(item.concejo) === "oviedo" || (!item.concejo && normalizePlace(item.localidad) === "oviedo")) && item.estado !== "cerrado")
@@ -133,31 +160,27 @@ export default async function JornadasOviedoPage() {
       </section>
 
       <section className="oviedo-agenda-section oviedo-tradition-section">
-        <span className="eyebrow">GASTRONOMÍA Y TRADICIÓN</span>
-        <h2>El Desarme, una de las grandes citas gastronómicas de Oviedo</h2>
-        <p>Hablar de gastronomía ovetense es hablar del Desarme. Cada 19 de octubre, la ciudad recuerda esta celebración con un menú tradicional compuesto por garbanzos con bacalao y espinacas, callos al estilo de Oviedo y arroz con leche. La fiesta cuenta con una larga trayectoria y está reconocida como Fiesta de Interés Turístico Nacional.</p>
-        <p>La programación y las actividades pueden variar en cada edición. Cuando se anuncien nuevas jornadas, menús o propuestas vinculadas al Desarme, añadiremos sus fechas y establecimientos a esta agenda.</p>
-        <a className="text-link" href="https://www.spain.info/es/agenda/fiesta-desarme-oviedo/" target="_blank" rel="noopener noreferrer">Información turística sobre el Desarme ↗</a>
-      </section>
-
-
-      <section className="oviedo-agenda-section oviedo-recent-events">
-        <span className="eyebrow">OTRAS CITAS DOCUMENTADAS</span>
-        <h2>Callos y fabes: jornadas gastronómicas recientes</h2>
-        <p>El calendario gastronómico de Oviedo también se construye alrededor de productos y platos concretos. En 2026 se anunciaron, entre otras, estas celebraciones. Sus fechas corresponden a ediciones ya celebradas y no son convocatorias vigentes.</p>
-        <div className="oviedo-recent-event-grid">
-          <article>
-            <span>5–16 DE MARZO DE 2026</span>
-            <h3>Jornadas de los Callos al estilo Oviedo</h3>
-            <p>Una cita dedicada a una de las elaboraciones más reconocibles de la cocina ovetense, con propuestas en distintos establecimientos de la ciudad.</p>
-            <a href="https://www.turismoasturias.es/agenda-de-asturias/gastronomia?_as_asac_calendar_suite_CalendarSuitePortlet_INSTANCE_jr0cMeS144cd_calendarBookingId=15978633&_as_asac_calendar_suite_CalendarSuitePortlet_INSTANCE_jr0cMeS144cd_calendarPath=%2Fhtml%2Fsuite%2Fdisplays%2Fdetail.jsp&_as_asac_calendar_suite_CalendarSuitePortlet_INSTANCE_jr0cMeS144cd_orientation=portrait&_as_asac_calendar_suite_CalendarSuitePortlet_INSTANCE_jr0cMeS144cd_template=ddmTemplate_4052002&_as_asac_calendar_suite_CalendarSuitePortlet_INSTANCE_jr0cMeS144cd_time=&_as_asac_calendar_suite_CalendarSuitePortlet_INSTANCE_jr0cMeS144cd_urlTitle=jornadas-de-los-callos-al-estilo-oviedo" target="_blank" rel="noopener noreferrer">Consultar referencia en Turismo Asturias ↗</a>
-          </article>
-          <article>
-            <span>13–15 DE NOVIEMBRE DE 2026</span>
-            <h3>IV Jornadas Gastronómicas de las Fabes de la Manxoya</h3>
-            <p>Una cita dedicada a las Fabes de la Manxoya, incorporada al calendario gastronómico ovetense en su cuarta edición.</p>
-            <a href="https://www.fiestastur.es/iv-jornadas-gastronomicas-fabes-de-la-manxoya-oviedo-2026/fiestas" target="_blank" rel="noopener noreferrer">Consultar información de la edición de 2026 ↗</a>
-          </article>
+        <span className="eyebrow">CELEBRACIONES RECURRENTES</span>
+        <h2>Jornadas gastronómicas que vuelven cada año a Oviedo</h2>
+        <p>Oviedo cuenta con un calendario propio de celebraciones en torno a platos y productos muy ligados a la ciudad y a su entorno. Aquí reunimos las citas recurrentes, explicamos qué las hace especiales e indicamos cuándo se espera la próxima edición. Las fechas concretas solo se darán por confirmadas cuando las publiquen sus organizadores.</p>
+        <div className="oviedo-series-grid">
+          {seriesOviedo.map((serie) => {
+            const edicionAnterior = eventosOviedo.find((evento) => evento.slug === serie.slug);
+            return (
+              <article className="oviedo-series-card" key={serie.slug}>
+                <span className="eyebrow">{serie.producto}</span>
+                <h3>{serie.titulo}</h3>
+                <p>{serie.descripcion}</p>
+                <div className="oviedo-series-next">{serie.proxima}</div>
+                <span className="oviedo-series-last">{serie.ultimaEdicion}</span>
+                {edicionAnterior ? (
+                  <Link className="text-link" href={`/jornadas/${edicionAnterior.slug}/`}>Consultar ficha de la edición 2026 <span aria-hidden="true">↗</span></Link>
+                ) : (
+                  <span className="oviedo-series-pending">La ficha de la edición anterior se incorporará a la agenda.</span>
+                )}
+              </article>
+            );
+          })}
         </div>
       </section>
 
