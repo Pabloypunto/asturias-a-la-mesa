@@ -179,6 +179,6 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
         </article>)}
       </div>
     </section>}
-    <footer className="detail-footer-links"><Link href={categoriaHref}>← Volver a {esFeria ? "todas las ferias" : "todas las jornadas"}</Link>{!esFeria && (evento.concejo || evento.localidad).trim().toLowerCase() === "oviedo" && <Link href="/jornadas-gastronomicas/oviedo/">Todas las jornadas gastronómicas de Oviedo ↗</Link>}{!esFeria && (evento.concejo || evento.localidad).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLowerCase() === "gijon" && <Link href="/jornadas-gastronomicas/gijon/">Todas las jornadas gastronómicas de Gijón ↗</Link>}<Link href="/calendario/">Ver calendario de Asturias ↗</Link><Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico ↗</Link></footer>
+    <footer className="detail-footer-links"><Link href={categoriaHref}>← Volver a {esFeria ? "todas las ferias" : "todas las jornadas"}</Link>{!esFeria && (evento.concejo || evento.localidad).trim().toLowerCase() === "oviedo" && <Link href="/jornadas-gastronomicas/oviedo/">Todas las jornadas gastronómicas de Oviedo ↗</Link>}{!esFeria && (evento.concejo || evento.localidad).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase() === "gijon" && <Link href="/jornadas-gastronomicas/gijon/">Todas las jornadas gastronómicas de Gijón ↗</Link>}<Link href="/calendario/">Ver calendario de Asturias ↗</Link><Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico ↗</Link></footer>
   </article>;
 }
