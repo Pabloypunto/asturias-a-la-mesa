@@ -36,7 +36,6 @@ export default async function JornadasPage() {
       <h1>Jornadas gastronómicas en Asturias</h1>
       <p>Consulta las jornadas gastronómicas anunciadas en Asturias, sus fechas y las localidades participantes. Cada ficha incluye la información disponible y un enlace a la fuente original.</p>
       <div className="listing-summary"><strong>{eventos.length}</strong><span>jornadas en la agenda</span><Link href="/calendario/">Consultar por mes ↗</Link><Link href="/ferias-agroalimentarias/">Ferias y mercados ↗</Link></div>
-      <div className="listing-city-link"><span>AGENDA POR CONCEJOS</span><p>¿Buscas jornadas en una localidad concreta?</p><Link href="/jornadas-gastronomicas/oviedo/">Consulta las jornadas gastronómicas en Oviedo ↗</Link></div>
       <h2>Jornadas incluidas en la agenda</h2>
       {eventos.length > 0 ? <div className="event-grid">
         {eventos.map((evento) => (
@@ -53,6 +52,23 @@ export default async function JornadasPage() {
           </article>
         ))}
       </div> : <div className="empty-state"><h3>Estamos preparando la próxima agenda.</h3><p>En cuanto se anuncien nuevas jornadas gastronómicas confirmadas, aparecerán aquí.</p></div>}
+
+      <section className="territory-directory-section">
+        <div className="territory-directory-heading">
+          <span className="eyebrow">AGENDA POR CONCEJOS</span>
+          <h2>Encuentra jornadas gastronómicas por localidad</h2>
+          <p>Además de consultar todas las citas de Asturias, puedes explorar las celebraciones gastronómicas habituales de cada concejo y acceder a sus jornadas concretas.</p>
+        </div>
+        <div className="territory-directory-grid">
+          <Link className="territory-directory-card" href="/jornadas-gastronomicas/oviedo/">
+            <span className="territory-directory-kicker">OVIEDO / UVIÉU</span>
+            <strong>Jornadas gastronómicas en Oviedo</strong>
+            <span className="territory-directory-description">El Desarme, los callos al estilo Oviedo, las Fabes de la Manxoya y otras citas del calendario gastronómico ovetense.</span>
+            <span className="territory-directory-cta">Explorar jornadas de Oviedo <span aria-hidden="true">↗</span></span>
+          </Link>
+        </div>
+      </section>
+
       <div className="listing-footnote">
         <h2>Fechas y actualizaciones</h2>
         <p>La agenda se actualiza a medida que las organizaciones y las instituciones publican sus programas. Las fechas pueden variar según el establecimiento; consulta siempre la fuente y confirma los detalles antes de acudir.</p>
