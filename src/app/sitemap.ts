@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/jornadas-gastronomicas/",
     "/jornadas-gastronomicas/oviedo/",
     "/jornadas-gastronomicas/gijon/",
+    "/jornadas-gastronomicas/mieres/",
     "/ferias-agroalimentarias/",
     "/establecimientos/",
     "/calendario/",
