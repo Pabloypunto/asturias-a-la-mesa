@@ -78,6 +78,12 @@ export default async function JornadasPage() {
             <span className="territory-directory-description">La Mar de Oricios, Gijón a Calladas, el Antroxu, Gijón de Pinchos, Sabe a Mar, Gijón de Sidra y cocina tradicional.</span>
             <span className="territory-directory-cta">Explorar jornadas de Gijón <span aria-hidden="true">↗</span></span>
           </Link>
+          <Link className="territory-directory-card" href="/jornadas-gastronomicas/llanes/">
+            <span className="territory-directory-kicker">LLANES · ORIENTE DE ASTURIAS</span>
+            <strong>Jornadas gastronómicas en Llanes</strong>
+            <span className="territory-directory-description">Fabada, fabes y verdinas, merluza y pixín, pote y tortos y otras campañas gastronómicas del concejo.</span>
+            <span className="territory-directory-cta">Explorar jornadas de Llanes <span aria-hidden="true">↗</span></span>
+          </Link>
           <Link className="territory-directory-card" href="/jornadas-gastronomicas/mieres/">
             <span className="territory-directory-kicker">MIERES / MIERES DEL CAMÍN</span>
             <strong>Jornadas gastronómicas en Mieres</strong>
