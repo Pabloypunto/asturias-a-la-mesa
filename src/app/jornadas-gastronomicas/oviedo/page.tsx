@@ -241,6 +241,7 @@ export default async function JornadasOviedoPage() {
         <nav aria-label="Otras secciones gastronómicas">
           <Link href="/jornadas-gastronomicas/">Todas las jornadas gastronómicas <span>↗</span></Link>
           <Link href="/jornadas-gastronomicas/gijon/">Jornadas gastronómicas en Gijón <span>↗</span></Link>
+          <Link href="/jornadas-gastronomicas/mieres/">Jornadas gastronómicas en Mieres <span>↗</span></Link>
           <Link href="/ferias-agroalimentarias/">Ferias agroalimentarias y mercados <span>↗</span></Link>
           <Link href="/calendario/">Calendario gastronómico <span>↗</span></Link>
           <Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico <span>↗</span></Link>
