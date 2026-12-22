@@ -216,21 +216,23 @@ export default async function JornadasOviedoPage() {
         </section>
       )}
 
-      {establecimientosOviedo.length > 0 && (
-        <section className="oviedo-agenda-section oviedo-establishments-section">
+      <section className="oviedo-agenda-section oviedo-establishments-section">
           <span className="eyebrow">DÓNDE DESCUBRIR LA GASTRONOMÍA LOCAL</span>
           <h2>Establecimientos gastronómicos en Oviedo</h2>
           <p>Consulta los establecimientos de Oviedo incluidos en nuestro directorio y las jornadas en las que participan.</p>
-          <div className="oviedo-establishments-list">
-            {establecimientosOviedo.map((item) => (
-              <Link href={`/establecimientos/${item.slug}/`} key={item.slug}>
-                <span>{item.nombre}</span><span aria-hidden="true">↗</span>
-              </Link>
-            ))}
-          </div>
+          {establecimientosOviedo.length > 0 ? (
+            <div className="oviedo-establishments-list">
+              {establecimientosOviedo.map((item) => (
+                <Link href={`/establecimientos/${item.slug}/`} key={item.slug}>
+                  <span>{item.nombre}</span><span aria-hidden="true">↗</span>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p>Estamos incorporando establecimientos de Oviedo al directorio. Mientras tanto, puedes consultar todos los locales gastronómicos que ya tenemos publicados.</p>
+          )}
           <Link className="text-link" href="/establecimientos/">Ver el directorio completo de Asturias ↗</Link>
         </section>
-      )}
 
       <section className="oviedo-agenda-bottom">
         <div>
