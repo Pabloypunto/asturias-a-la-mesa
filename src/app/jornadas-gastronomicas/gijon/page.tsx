@@ -303,6 +303,7 @@ export default async function JornadasGijonPage() {
           <Link href="/jornadas-gastronomicas/">Todas las jornadas gastronómicas <span>↗</span></Link>
           <Link href="/jornadas-gastronomicas/oviedo/">Jornadas gastronómicas en Oviedo <span>↗</span></Link>
           <Link href="/jornadas-gastronomicas/mieres/">Jornadas gastronómicas en Mieres <span>↗</span></Link>
+          <Link href="/jornadas-gastronomicas/llanes/">Jornadas gastronómicas en Llanes <span>↗</span></Link>
           <Link href="/ferias-agroalimentarias/">Ferias agroalimentarias y mercados <span>↗</span></Link>
           <Link href="/calendario/">Calendario gastronómico <span>↗</span></Link>
           <Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico <span>↗</span></Link>
