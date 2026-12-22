@@ -96,7 +96,7 @@ export default async function JornadasLlanesPage() {
       </div>
 
       <header className="oviedo-agenda-hero">
-        <span className="eyebrow">AGENDA GASTRONÓMICA · MIERES / MIERES DEL CAMÍN</span>
+        <span className="eyebrow">AGENDA GASTRONÓMICA · LLANES / ORIENTE DE ASTURIAS</span>
         <h1>Jornadas gastronómicas en Llanes</h1>
         <p className="oviedo-agenda-lead">Una agenda para descubrir las jornadas gastronómicas del concejo de Llanes, desde la fabada, las fabes y las verdinas hasta los pescados del Cantábrico, el pote, los tortos y el cachopo. Consulta las próximas convocatorias y repasa las ediciones anteriores.</p>
         <div className="oviedo-agenda-meta">
@@ -164,7 +164,7 @@ export default async function JornadasLlanesPage() {
                     <Link className="text-link" href={`/jornadas/${edicionAnterior.slug}/`}>Consultar ficha de la última edición <span aria-hidden="true">↗</span></Link>
                   </>
                 ) : (
-                  <span className="oviedo-series-pending">La ficha de la última edición se incorporará a la agenda.</span>
+                  <span className="oviedo-series-pending">No hay una ficha reciente de esta convocatoria en la agenda.</span>
                 )}
               </article>
             );
@@ -219,7 +219,6 @@ export default async function JornadasLlanesPage() {
           <Link href="/jornadas-gastronomicas/oviedo/">Jornadas gastronómicas en Oviedo <span>↗</span></Link>
           <Link href="/jornadas-gastronomicas/gijon/">Jornadas gastronómicas en Gijón <span>↗</span></Link>
           <Link href="/jornadas-gastronomicas/mieres/">Jornadas gastronómicas en Mieres <span>↗</span></Link>
-          <Link href="/jornadas-gastronomicas/gijon/">Jornadas gastronómicas en Gijón <span>↗</span></Link>
           <Link href="/ferias-agroalimentarias/">Ferias agroalimentarias y mercados <span>↗</span></Link>
           <Link href="/calendario/">Calendario gastronómico <span>↗</span></Link>
           <Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico <span>↗</span></Link>
