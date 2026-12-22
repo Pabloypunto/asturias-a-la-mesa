@@ -101,7 +101,7 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
   return <article className="event-detail-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
-    <div className="detail-topline"><Link href={categoriaHref}>{categoriaLabel}</Link><span>/</span>{!esFeria && (evento.concejo || evento.localidad).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase() === "mieres" && <Link href="/jornadas-gastronomicas/mieres/">Todas las jornadas gastronómicas de Mieres ↗</Link>}<Link href="/calendario/">Calendario</Link><span>/</span><span>{evento.localidad}</span></div>
+    <div className="detail-topline"><Link href={categoriaHref}>{categoriaLabel}</Link><span>/</span><Link href="/calendario/">Calendario</Link><span>/</span><span>{evento.localidad}</span></div>
     <header className="detail-hero">
       <div className="detail-hero-copy">
         <span className="eyebrow">CUADERNO DE SABORES · {evento.comarca?.toUpperCase() || "ASTURIAS"}</span>
@@ -179,6 +179,6 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
         </article>)}
       </div>
     </section>}
-    <footer className="detail-footer-links"><Link href={categoriaHref}>← Volver a {esFeria ? "todas las ferias" : "todas las jornadas"}</Link>{!esFeria && (evento.concejo || evento.localidad).trim().toLowerCase() === "oviedo" && <Link href="/jornadas-gastronomicas/oviedo/">Todas las jornadas gastronómicas de Oviedo ↗</Link>}{!esFeria && (evento.concejo || evento.localidad).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase() === "gijon" && <Link href="/jornadas-gastronomicas/gijon/">Todas las jornadas gastronómicas de Gijón ↗</Link>}<Link href="/calendario/">Ver calendario de Asturias ↗</Link><Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico ↗</Link></footer>
+    <footer className="detail-footer-links"><Link href={categoriaHref}>← Volver a {esFeria ? "todas las ferias" : "todas las jornadas"}</Link>{!esFeria && (evento.concejo || evento.localidad).trim().toLowerCase() === "oviedo" && <Link href="/jornadas-gastronomicas/oviedo/">Todas las jornadas gastronómicas de Oviedo ↗</Link>}{!esFeria && (evento.concejo || evento.localidad).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase() === "gijon" && <Link href="/jornadas-gastronomicas/gijon/">Todas las jornadas gastronómicas de Gijón ↗</Link>}{!esFeria && (evento.concejo || evento.localidad).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase() === "mieres" && <Link href="/jornadas-gastronomicas/mieres/">Todas las jornadas gastronómicas de Mieres ↗</Link>}<Link href="/calendario/">Ver calendario de Asturias ↗</Link><Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico ↗</Link></footer>
   </article>;
 }
