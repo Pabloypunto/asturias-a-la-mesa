@@ -13,6 +13,7 @@ Asturias a la Mesa reúne información práctica sobre celebraciones gastronómi
 
 - [Jornadas gastronómicas en Asturias](https://asturias-a-la-mesa.netlify.app/jornadas-gastronomicas/): agenda de jornadas gastronómicas, menús y celebraciones culinarias organizadas por concejo y fecha.
 - [Jornadas gastronómicas en Oviedo](https://asturias-a-la-mesa.netlify.app/jornadas-gastronomicas/oviedo/): página geográfica con celebraciones recurrentes de Oviedo, como el Desarme, las jornadas de callos y las Fabes de la Manxoya.
+- [Jornadas gastronómicas en Llanes](https://asturias-a-la-mesa.netlify.app/jornadas-gastronomicas/llanes/): página geográfica con las jornadas de fabada, fabes y verdinas, merluza y pixín, pote y tortos y campañas gastronómicas de Llanes.
 - [Jornadas gastronómicas en Mieres](https://asturias-a-la-mesa.netlify.app/jornadas-gastronomicas/mieres/): página geográfica con las Jornadas del Pote de Turón, De Callos por Mieres, la Cazuelina y Mieres de Pinchu.
 - [Jornadas gastronómicas en Gijón](https://asturias-a-la-mesa.netlify.app/jornadas-gastronomicas/gijon/): página geográfica con citas como La Mar de Oricios, el Antroxu, Gijón de Pinchos, Gijón/Xixón Sabe a Mar, Gijón de Sidra y las jornadas de cocina tradicional.
 - [Ferias agroalimentarias y mercados](https://asturias-a-la-mesa.netlify.app/ferias-agroalimentarias/): ferias, mercados de productores y encuentros agroalimentarios.
