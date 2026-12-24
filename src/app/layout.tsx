@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   verification: {
     google: "gtSf8MbvQNK0NBQ97ulKbRAVbwistnjhMKp-ine77q4",
   },
+  other: {
+    "google-adsense-account": "ca-pub-9099069819865654",
+  },
   title: {
     default: "Jornadas gastronómicas en Asturias | Asturias a la Mesa",
     template: "%s | Asturias a la Mesa"
