@@ -17,8 +17,8 @@ export default function AvisoLegalPage() {
       <h2>1. Titularidad del sitio web</h2>
       <p><strong>Titular:</strong> Pablo Naves Pérez.</p>
       <p><strong>Domicilio:</strong> Calle Gozón, 1, 33012 Oviedo (Asturias), España.</p>
+      <p><strong>Número de identificación fiscal (NIF):</strong> 71736190H.</p>
       <p><strong>Correo electrónico:</strong> <a href="mailto:pablonape@gmail.com">pablonape@gmail.com</a>.</p>
-      <p><strong>Número de identificación fiscal:</strong> pendiente de incorporar antes de publicar esta versión. La información definitiva deberá coincidir con el dato fiscal real del titular.</p>
 
       <h2>2. Naturaleza y finalidad del sitio</h2>
       <p>Asturias a la Mesa es un proyecto independiente de carácter informativo y divulgativo dedicado a recopilar y difundir información sobre jornadas gastronómicas, ferias, mercados agroalimentarios y establecimientos de Asturias. La web no vende entradas, productos ni servicios ni actúa como organizadora de los eventos publicados.</p>
