@@ -34,5 +34,18 @@ export default async function FeriasPage() {
       <div className="event-card-content"><span className="event-location">{evento.localidad}{evento.concejo ? ` · ${evento.concejo}` : ""}</span><h3><Link href={`/jornadas/${evento.slug}/`}>{evento.nombre}</Link></h3><p>{evento.descripcion_corta}</p><span className="event-dates">{formatDate(evento.fecha_inicio)}{evento.fecha_fin !== evento.fecha_inicio ? ` — ${formatDate(evento.fecha_fin)}` : ""}</span><Link className="text-link" href={`/jornadas/${evento.slug}/`}>Consultar feria <span aria-hidden="true">↗</span></Link></div>
     </article>)}</div> : <div className="empty-state"><h3>Estamos preparando la próxima agenda.</h3><p>Incorporaremos nuevas ferias y mercados cuando sus fechas estén confirmadas.</p></div>}
     <div className="listing-footnote"><h2>También te puede interesar</h2><div><p>Las ferias y los mercados complementan las <Link href="/jornadas-gastronomicas/">jornadas gastronómicas de Asturias</Link>, donde restaurantes y sidrerías elaboran menús alrededor de un producto o una receta.</p><p>Consulta el <Link href="/calendario/">calendario gastronómico</Link> para localizar las citas por mes y la <Link href="/turismo-gastronomico-asturias/">guía de turismo gastronómico en Asturias</Link> para descubrir el territorio a través de sus productos y mercados.</p></div></div>
+    <section className="territory-directory-section">
+      <div className="territory-directory-heading">
+        <span className="eyebrow">AGENDA POR CONCEJOS</span>
+        <h2>Descubre también las jornadas gastronómicas por localidad</h2>
+        <p>Las ferias y mercados forman parte de un calendario más amplio de celebraciones gastronómicas. Explora las agendas locales para conocer sus productos y convocatorias habituales.</p>
+      </div>
+      <div className="territory-directory-grid">
+        <Link className="territory-directory-card" href="/jornadas-gastronomicas/oviedo/"><span className="territory-directory-kicker">CENTRO</span><strong>Jornadas gastronómicas en Oviedo</strong><span className="territory-directory-cta">Consultar agenda ↗</span></Link>
+        <Link className="territory-directory-card" href="/jornadas-gastronomicas/gijon/"><span className="territory-directory-kicker">COSTA CENTRAL</span><strong>Jornadas gastronómicas en Gijón</strong><span className="territory-directory-cta">Consultar agenda ↗</span></Link>
+        <Link className="territory-directory-card" href="/jornadas-gastronomicas/mieres/"><span className="territory-directory-kicker">MONTAÑA CENTRAL</span><strong>Jornadas gastronómicas en Mieres</strong><span className="territory-directory-cta">Consultar agenda ↗</span></Link>
+        <Link className="territory-directory-card" href="/jornadas-gastronomicas/llanes/"><span className="territory-directory-kicker">ORIENTE</span><strong>Jornadas gastronómicas en Llanes</strong><span className="territory-directory-cta">Consultar agenda ↗</span></Link>
+      </div>
+    </section>
   </section>;
 }
