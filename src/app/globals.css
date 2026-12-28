@@ -834,3 +834,70 @@ img{display:block;max-width:100%}
  .agenda-territory-links i{grid-column:3;grid-row:1}
  .agenda-listing-note{margin-top:38px}
 }
+
+
+/* Menú móvil desplegable: navegación compacta y accesible */
+.site-menu{position:relative;display:flex;align-items:center;min-width:0}
+.site-menu>summary{display:none;list-style:none}
+.site-menu>summary::-webkit-details-marker{display:none}
+@media(max-width:620px){
+  .site-header{
+    min-height:76px;
+    align-items:center;
+    flex-wrap:nowrap;
+    gap:16px;
+    padding:12px 20px;
+  }
+  .site-header .brand{font-size:16px;gap:10px}
+  .site-header .brand-mark{width:38px;height:38px;flex:none}
+  .site-menu{margin-left:auto;flex:none}
+  .site-menu>summary{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    min-height:42px;
+    padding:0 12px;
+    border:1px solid var(--line);
+    color:var(--ink);
+    cursor:pointer;
+    font:800 9px/1 var(--sans);
+    letter-spacing:1.1px;
+    text-transform:uppercase;
+    user-select:none;
+  }
+  .site-menu>summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .site-menu-icon{display:flex;flex-direction:column;gap:4px;width:15px}
+  .site-menu-icon i{display:block;width:15px;height:1.5px;background:var(--ink);transition:transform .2s}
+  .site-menu[open] .site-menu-icon i:first-child{transform:translateY(2.75px) rotate(45deg)}
+  .site-menu[open] .site-menu-icon i:last-child{transform:translateY(-2.75px) rotate(-45deg)}
+  .site-header .site-menu nav,
+  .site-header .site-menu:not([open]) nav{display:none}
+  .site-header .site-menu[open] nav{
+    position:absolute;
+    top:calc(100% + 13px);
+    right:0;
+    z-index:20;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:0;
+    width:min(290px,calc(100vw - 40px));
+    padding:9px 18px;
+    background:var(--white);
+    border:1px solid var(--line);
+    box-shadow:0 14px 35px rgba(29,33,29,.13);
+  }
+  .site-header .site-menu[open] nav a{
+    display:block;
+    padding:15px 0;
+    border-bottom:1px solid var(--line);
+    font-size:10px;
+    line-height:1.35;
+    white-space:normal;
+  }
+  .site-header .site-menu[open] nav a:last-child{border-bottom:0}
+  .site-header .site-menu nav a:after{display:none}
+}
+@media(min-width:621px){
+  .site-menu>summary{display:none}
+  .site-menu nav{display:flex;align-items:center;gap:clamp(18px,2.7vw,38px)}
+}
