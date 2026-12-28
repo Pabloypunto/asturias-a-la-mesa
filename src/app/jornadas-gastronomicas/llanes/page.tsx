@@ -67,6 +67,13 @@ export default async function JornadasLlanesPage() {
   const proximas = eventosLlanes
     .filter((evento) => evento.fecha_fin >= hoy)
     .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio));
+  const feriasLocalidad = todosLosEventos
+    .filter((evento) =>
+      normalizePlace(evento.concejo) === "llanes" &&
+      evento.tipo_evento === "feria" &&
+      evento.fecha_fin >= hoy
+    )
+    .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio));
   const seriesLlanes = [
     { match: "fabada, fabes y verdinas", titulo: "Jornadas Gastronómicas de la Fabada, Fabes y Verdinas", producto: "Fabada, fabes y verdinas", descripcion: "Una de las convocatorias gastronómicas vinculadas a la identidad culinaria de Llanes. Reúne restaurantes del concejo alrededor de la fabada, las fabes y las verdinas, desde recetas tradicionales hasta elaboraciones con productos del mar y de temporada.", periodo: "fecha variable; última edición documentada en abril de 2026" },
     { match: "merluza y el pixín", titulo: "Jornadas Gastronómicas de la Merluza y el Pixín", producto: "Merluza y pixín", descripcion: "Una cita dedicada a dos pescados muy presentes en la cocina marinera del concejo. En su segunda edición, celebrada en 2026, participaron trece restaurantes de Llanes y varias localidades próximas.", periodo: "mayo; las jornadas del marisco se sitúan habitualmente entre mayo y junio" },
@@ -134,6 +141,25 @@ export default async function JornadasLlanesPage() {
             <p>Mientras tanto, puedes consultar las <Link href="/jornadas-gastronomicas/">jornadas anunciadas en el resto de Asturias</Link> y el <Link href="/calendario/">calendario gastronómico</Link>.</p>
           </div>
         )}
+      </section>
+
+      <section className="oviedo-agenda-section" aria-labelledby="mercados-llanes">
+        <span className="eyebrow">FERIAS Y MERCADOS</span>
+        <h2 id="mercados-llanes">Ferias agroalimentarias y mercados en Llanes</h2>
+        <p>Además de las jornadas de restaurantes, puedes consultar los mercados y encuentros con producto local que se celebran en el concejo.</p>
+        {feriasLocalidad.length > 0 ? (
+          <div className="oviedo-past-list">
+            {feriasLocalidad.map((evento) => (
+              <article key={evento.slug}>
+                <div><strong>{evento.nombre}</strong><span>{formatDate(evento.fecha_inicio, true)} — {formatDate(evento.fecha_fin, true)}</span></div>
+                <Link href={`/jornadas/${evento.slug}/`}>Ver mercado ↗</Link>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p>En este momento no hay ferias o mercados con fechas futuras confirmadas en Llanes. La agenda se actualizará cuando se publiquen nuevas convocatorias.</p>
+        )}
+        <Link className="text-link" href="/ferias-agroalimentarias/">Ver todas las ferias y mercados de Asturias ↗</Link>
       </section>
 
       <section className="oviedo-agenda-section oviedo-tradition-section">
