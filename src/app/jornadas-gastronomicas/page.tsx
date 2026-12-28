@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getJornadasGastronomicas } from "@/lib/sanity";
+import { getJornadas } from "@/lib/sanity";
 import type { Jornada } from "@/lib/types";
 
 export const revalidate = 300;
@@ -103,7 +103,7 @@ function EventCard({ evento, today }: { evento: Jornada; today: string }) {
 
 export default async function JornadasPage() {
   const today = getTodayInAsturias();
-  const allEvents = await getJornadasGastronomicas();
+  const allEvents = await getJornadas();
   const upcoming = allEvents
     .filter((event) => event.fecha_fin >= today)
     .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio) || a.nombre.localeCompare(b.nombre));
