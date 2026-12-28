@@ -4,14 +4,14 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   // Mantener las URLs canónicas con barra final.
-  // Next.js gestiona automáticamente la redirección permanente.
+  // Next.js gestiona las redirecciones permanentes configuradas.
   trailingSlash: true,
   async redirects() {
     return [
-      { source: "/establecimientos/restaurante-la-consistorial", destination: "/establecimientos/la-consistorial", permanent: true },
-      { source: "/establecimientos/rte-cafe-consistorial", destination: "/establecimientos/la-consistorial", permanent: true },
-      { source: "/establecimientos/vinoteca-planta-14", destination: "/establecimientos/planta-14", permanent: true },
-      { source: "/establecimientos/meson-la-llera", destination: "/establecimientos/la-llera", permanent: true },
+      { source: "/establecimientos/restaurante-la-consistorial", destination: "/establecimientos/la-consistorial", statusCode: 301 },
+      { source: "/establecimientos/rte-cafe-consistorial", destination: "/establecimientos/la-consistorial", statusCode: 301 },
+      { source: "/establecimientos/vinoteca-planta-14", destination: "/establecimientos/planta-14", statusCode: 301 },
+      { source: "/establecimientos/meson-la-llera", destination: "/establecimientos/la-llera", statusCode: 301 },
     ];
   },
   images: {
