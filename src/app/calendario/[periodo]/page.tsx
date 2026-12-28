@@ -64,7 +64,7 @@ export default async function MesCalendarioPage({ params }: Props) {
         <strong>{String(parsed.month + 1).padStart(2, "0")}</strong>
         <span>{parsed.year}</span>
         <div className="calendar-index-rule" />
-        <p>{delMes.length ? "Citas gastronómicas incluidas en la agenda." : "Todavía no hay jornadas confirmadas para este mes."}</p>
+        <p>{delMes.length ? "Citas gastronómicas incluidas en la agenda." : "Todavía no hay eventos gastronómicos confirmados para este mes."}</p>
         <Link href="/calendario/">Ver los doce meses</Link>
       </aside>
     </header>
@@ -84,7 +84,7 @@ export default async function MesCalendarioPage({ params }: Props) {
           </div>
           <Link className="calendar-event-arrow" href={`/jornadas/${e.slug}/`} aria-label={`Ver detalles de ${e.nombre}`}>↗</Link>
         </article>)}
-      </div> : <div className="calendar-empty calendar-month-empty"><span>SIN JORNADAS CONFIRMADAS</span><p>Por el momento no tenemos eventos gastronómicos confirmados para {parsed.nombre} de {parsed.year}. Actualizaremos esta página cuando los organizadores publiquen nuevas fechas.</p><Link href="/jornadas-gastronomicas/">Consultar todas las jornadas →</Link></div>}
+      </div> : <div className="calendar-empty calendar-month-empty"><span>SIN EVENTOS CONFIRMADOS</span><p>Por el momento no tenemos eventos gastronómicos confirmados para {parsed.nombre} de {parsed.year}. Actualizaremos esta página cuando los organizadores publiquen nuevas fechas.</p><Link href="/jornadas-gastronomicas/">Consultar todas las jornadas →</Link></div>}
       <div className="calendar-month-footer"><Link href="/calendario/">← Volver al calendario anual</Link><Link href="/jornadas-gastronomicas/">Ver todas las jornadas →</Link></div>
       <p className="calendar-month-explore">Explora también la agenda por concejo: <Link href="/jornadas-gastronomicas/oviedo/">Oviedo</Link>, <Link href="/jornadas-gastronomicas/gijon/">Gijón</Link>, <Link href="/jornadas-gastronomicas/mieres/">Mieres</Link> y <Link href="/jornadas-gastronomicas/llanes/">Llanes</Link>.</p>
     </main>
