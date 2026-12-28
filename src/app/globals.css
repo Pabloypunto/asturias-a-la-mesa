@@ -901,3 +901,22 @@ img{display:block;max-width:100%}
   .site-menu>summary{display:none}
   .site-menu nav{display:flex;align-items:center;gap:clamp(18px,2.7vw,38px)}
 }
+
+
+/* Navegación responsive: escritorio horizontal y hamburguesa solo en móvil */
+.site-header > .site-nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.7vw, 38px);
+}
+.site-header > .site-menu {
+  display: none;
+}
+@media (max-width: 620px) {
+  .site-header > .site-nav-desktop {
+    display: none;
+  }
+  .site-header > .site-menu {
+    display: block;
+  }
+}
