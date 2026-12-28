@@ -54,9 +54,21 @@ function formatDate(date: string) {
   return new Date(date + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 }
 
+function formatWeekendRange(start: Date, end: Date) {
+  const startMonth = start.toLocaleDateString("es-ES", { month: "long" });
+  const endMonth = end.toLocaleDateString("es-ES", { month: "long" });
+  const startYear = start.getFullYear();
+  const endYear = end.getFullYear();
+  if (startMonth === endMonth && startYear === endYear) {
+    return `Del ${start.getDate()} al ${end.getDate()} de ${endMonth} de ${endYear}`;
+  }
+  return `Del ${start.getDate()} de ${startMonth} de ${startYear} al ${end.getDate()} de ${endMonth} de ${endYear}`;
+}
+
 export default async function HomePage() {
   const eventos = await getJornadas();
   const { start, end } = getWeekendRange();
+  const weekendLabel = formatWeekendRange(start, end);
   const finDeSemana = eventos.filter((evento) => {
     const inicio = new Date(evento.fecha_inicio + "T00:00:00");
     const fin = new Date(evento.fecha_fin + "T23:59:59");
@@ -84,7 +96,7 @@ export default async function HomePage() {
             <span className="eyebrow">PLANES CON SABOR</span>
             <h2>Jornadas gastronómicas este fin de semana</h2>
           </div>
-          <span className="section-aside">Lo que se celebra en Asturias</span>
+          <span className="section-aside">Lo que se celebra en Asturias · {weekendLabel}</span>
         </div>
         {finDeSemana.length > 0 ? (
           <div className="event-grid">
