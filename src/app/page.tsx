@@ -27,7 +27,11 @@ export const metadata: Metadata = {
 };
 
 function getWeekendRange() {
-  const today = new Date();
+  const localParts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const localValues = Object.fromEntries(localParts.map((part) => [part.type, part.value]));
+  const today = new Date(Number(localValues.year), Number(localValues.month) - 1, Number(localValues.day));
   const day = today.getDay();
   const friday = new Date(today);
 
@@ -47,7 +51,7 @@ function getWeekendRange() {
 }
 
 function formatDate(date: string) {
-  return new Date(date + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" });
+  return new Date(date + "T00:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 }
 
 export default async function HomePage() {
@@ -135,6 +139,40 @@ export default async function HomePage() {
             <span className="home-discover-arrow" aria-hidden="true">↗</span>
           </Link>
         </nav>
+      </section>
+
+      <section className="territory-directory-section section">
+        <div className="territory-directory-heading">
+          <span className="eyebrow">AGENDA POR CONCEJOS</span>
+          <h2>Jornadas gastronómicas en las principales localidades</h2>
+          <p>Consulta las celebraciones recurrentes, las últimas ediciones documentadas y las próximas convocatorias de cada concejo.</p>
+        </div>
+        <div className="territory-directory-grid">
+          <Link className="territory-directory-card" href="/jornadas-gastronomicas/oviedo/">
+            <span className="territory-directory-kicker">CENTRO DE ASTURIAS</span>
+            <strong>Jornadas gastronómicas en Oviedo</strong>
+            <span className="territory-directory-description">Desarme, callos al estilo Oviedo y Fabes de la Manxoya.</span>
+            <span className="territory-directory-cta">Explorar Oviedo ↗</span>
+          </Link>
+          <Link className="territory-directory-card" href="/jornadas-gastronomicas/gijon/">
+            <span className="territory-directory-kicker">COSTA CENTRAL</span>
+            <strong>Jornadas gastronómicas en Gijón</strong>
+            <span className="territory-directory-description">Oricios, pinchos, cocina marinera y cultura sidrera.</span>
+            <span className="territory-directory-cta">Explorar Gijón ↗</span>
+          </Link>
+          <Link className="territory-directory-card" href="/jornadas-gastronomicas/mieres/">
+            <span className="territory-directory-kicker">MONTAÑA CENTRAL</span>
+            <strong>Jornadas gastronómicas en Mieres</strong>
+            <span className="territory-directory-description">Pote de Turón, cazuelina, callos y pinchos.</span>
+            <span className="territory-directory-cta">Explorar Mieres ↗</span>
+          </Link>
+          <Link className="territory-directory-card" href="/jornadas-gastronomicas/llanes/">
+            <span className="territory-directory-kicker">ORIENTE DE ASTURIAS</span>
+            <strong>Jornadas gastronómicas en Llanes</strong>
+            <span className="territory-directory-description">Fabes y verdinas, pescados del Cantábrico, pote y tortos.</span>
+            <span className="territory-directory-cta">Explorar Llanes ↗</span>
+          </Link>
+        </div>
       </section>
     </>
   );
