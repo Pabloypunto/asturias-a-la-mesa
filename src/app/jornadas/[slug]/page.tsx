@@ -97,6 +97,20 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
   const esFeria = evento.tipo_evento === "feria";
   const categoriaHref = esFeria ? "/ferias-agroalimentarias/" : "/jornadas-gastronomicas/";
   const categoriaLabel = esFeria ? "Ferias agroalimentarias" : "Jornadas gastronómicas";
+  const concejoNormalizado = (evento.concejo || evento.localidad)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+  const agendaTerritorial = concejoNormalizado === "oviedo"
+    ? { href: "/jornadas-gastronomicas/oviedo/", label: "Oviedo" }
+    : concejoNormalizado === "gijon"
+      ? { href: "/jornadas-gastronomicas/gijon/", label: "Gijón" }
+      : concejoNormalizado === "mieres"
+        ? { href: "/jornadas-gastronomicas/mieres/", label: "Mieres" }
+        : concejoNormalizado === "llanes"
+          ? { href: "/jornadas-gastronomicas/llanes/", label: "Llanes" }
+          : null;
 
   return <article className="event-detail-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
@@ -179,6 +193,11 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
         </article>)}
       </div>
     </section>}
-    <footer className="detail-footer-links"><Link href={categoriaHref}>← Volver a {esFeria ? "todas las ferias" : "todas las jornadas"}</Link>{!esFeria && (evento.concejo || evento.localidad).trim().toLowerCase() === "oviedo" && <Link href="/jornadas-gastronomicas/oviedo/">Todas las jornadas gastronómicas de Oviedo ↗</Link>}{!esFeria && (evento.concejo || evento.localidad).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase() === "gijon" && <Link href="/jornadas-gastronomicas/gijon/">Todas las jornadas gastronómicas de Gijón ↗</Link>}{!esFeria && (evento.concejo || evento.localidad).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase() === "mieres" && <Link href="/jornadas-gastronomicas/mieres/">Todas las jornadas gastronómicas de Mieres ↗</Link>}{!esFeria && (evento.concejo || evento.localidad).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLowerCase() === "llanes" && <Link href="/jornadas-gastronomicas/llanes/">Todas las jornadas gastronómicas de Llanes ↗</Link>}<Link href="/calendario/">Ver calendario de Asturias ↗</Link><Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico ↗</Link></footer>
+    <footer className="detail-footer-links">
+      <Link href={categoriaHref}>← Volver a {esFeria ? "todas las ferias" : "todas las jornadas"}</Link>
+      {agendaTerritorial && <Link href={agendaTerritorial.href}>Agenda gastronómica de {agendaTerritorial.label} ↗</Link>}
+      <Link href="/calendario/">Ver calendario de Asturias ↗</Link>
+      <Link href="/turismo-gastronomico-asturias/">Guía de turismo gastronómico ↗</Link>
+    </footer>
   </article>;
 }
