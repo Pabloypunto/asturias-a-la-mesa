@@ -70,14 +70,20 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <span className="brand-mark">AM</span>
             <span>Asturias a la Mesa</span>
           </Link>
-          <nav aria-label="Navegación principal">
-            <Link href="/">Este fin de semana</Link>
-            <Link href="/jornadas-gastronomicas/">Jornadas</Link>
-            <Link href="/ferias-agroalimentarias/">Ferias y mercados</Link>
-            <Link href="/establecimientos/">Establecimientos</Link>
-            <Link href="/calendario/">Calendario</Link>
-            <Link href="/sobre-nosotros/">El proyecto</Link>
-          </nav>
+          <details className="site-menu">
+            <summary aria-label="Abrir o cerrar el menú de navegación">
+              <span>Menú</span>
+              <span className="site-menu-icon" aria-hidden="true"><i></i><i></i></span>
+            </summary>
+            <nav aria-label="Navegación principal">
+              <Link href="/">Este fin de semana</Link>
+              <Link href="/jornadas-gastronomicas/">Jornadas</Link>
+              <Link href="/ferias-agroalimentarias/">Ferias y mercados</Link>
+              <Link href="/establecimientos/">Establecimientos</Link>
+              <Link href="/calendario/">Calendario</Link>
+              <Link href="/sobre-nosotros/">El proyecto</Link>
+            </nav>
+          </details>
         </header>
         <main>{children}</main>
         <footer className="site-footer">
