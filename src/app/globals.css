@@ -726,3 +726,111 @@ img{display:block;max-width:100%}
     gap: 12px;
   }
 }
+
+
+/* =========================================================
+   AGENDA GASTRONÓMICA | Experiencia editorial y cronológica
+   Estilos exclusivos del índice /jornadas-gastronomicas/
+========================================================= */
+.gastronomic-listing{width:min(1160px,calc(100% - 80px));padding-top:74px;padding-bottom:104px}
+.agenda-listing-hero{padding:10px 0 42px;border-bottom:1px solid var(--ink)}
+.agenda-listing-hero h1{max-width:1000px;margin:22px 0 22px;font:500 clamp(48px,7vw,88px)/.98 var(--serif);letter-spacing:-3.8px}
+.agenda-listing-hero h1 em{color:var(--red);font-weight:500}
+.agenda-listing-intro{max-width:720px;margin:0;color:#5e6259;font-size:15px;line-height:1.9}
+.agenda-listing-paths{display:flex;flex-wrap:wrap;gap:0 30px;margin-top:35px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.agenda-listing-paths a{display:flex;align-items:center;gap:10px;padding:17px 0;color:var(--ink)!important;font-size:10px;font-weight:800;letter-spacing:.35px;text-decoration:none!important;transition:color .2s}
+.agenda-listing-paths a>span:first-child{color:var(--red);font:500 14px var(--serif)}
+.agenda-listing-paths a>span:last-child{color:var(--red);font-size:14px}
+.agenda-listing-paths a:hover{color:var(--red)!important}
+.agenda-listing-count{display:flex;align-items:center;gap:12px;margin-top:27px;color:var(--muted);font-size:10px}
+.agenda-listing-count strong{font:500 36px/.9 var(--serif);color:var(--red)}
+.agenda-listing-count i{width:4px;height:4px;border-radius:50%;background:var(--red);margin:0 5px}
+.agenda-upcoming-section{padding-top:66px}
+.agenda-section-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:32px}
+.agenda-section-heading h2{font:500 clamp(32px,4.2vw,49px)/1.04 var(--serif);letter-spacing:-1.3px;margin:12px 0 0}
+.agenda-section-heading p{max-width:620px;margin:13px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
+.agenda-section-aside{flex:none;padding-bottom:6px;color:var(--muted);font-size:10px;letter-spacing:.5px}
+.agenda-month-group{margin:0 0 42px}
+.agenda-month-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 0 12px;border-bottom:1px solid var(--ink)}
+.agenda-month-heading h3{margin:0;font:500 25px/1.1 var(--serif);text-transform:capitalize}
+.agenda-month-heading span{color:var(--muted);font-size:10px}
+.agenda-event-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}
+.agenda-event-card{display:grid;grid-template-columns:78px minmax(0,1fr);gap:20px;min-width:0;padding:25px 0 27px;border-bottom:1px solid var(--line)}
+.agenda-event-date{align-self:start;display:flex;flex-direction:column;align-items:flex-start;padding:12px 0 0 2px;color:var(--red)}
+.agenda-event-date strong{font:500 54px/.82 var(--serif);letter-spacing:-2.5px}
+.agenda-event-date span{margin-top:9px;font:800 9px var(--sans);letter-spacing:1.1px;text-transform:uppercase}
+.agenda-event-body{min-width:0}
+.agenda-event-overline{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:17px;color:var(--red);font:800 9px/1.4 var(--sans);letter-spacing:.8px;text-transform:uppercase}
+.agenda-event-status{flex:none;color:var(--muted);font-size:8px;letter-spacing:.7px}
+.agenda-event-status:before{content:"";display:inline-block;width:5px;height:5px;margin:0 6px 1px 0;border-radius:50%;background:#a7a397}
+.agenda-event-status.is-live:before{background:#66805d}
+.agenda-event-card h3{margin:10px 0 9px;font:500 clamp(21px,2vw,26px)/1.13 var(--serif);letter-spacing:-.3px}
+.agenda-event-card h3 a{color:var(--ink)!important;text-decoration:none!important}
+.agenda-event-card h3 a:hover{color:var(--red)!important}
+.agenda-event-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+.agenda-event-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;margin-top:16px}
+.agenda-event-range{font-size:10px;font-weight:800;color:var(--ink)}
+.agenda-event-product{padding-left:12px;border-left:1px solid var(--line);font-size:9px;color:var(--muted)}
+.agenda-event-more{display:inline-flex;align-items:center;gap:7px;margin-left:auto;color:var(--red)!important;font-size:9px;font-weight:800;letter-spacing:.5px;text-decoration:none!important;white-space:nowrap}
+.agenda-event-more span{font-size:13px;transition:transform .2s}
+.agenda-event-more:hover span{transform:translate(2px,-2px)}
+.agenda-listing-empty{padding:38px 0 42px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.agenda-listing-empty h3{margin:12px 0;font:500 30px/1.15 var(--serif)}
+.agenda-listing-empty p{max-width:600px;color:var(--muted);font-size:12px;line-height:1.85}
+.agenda-listing-empty>a{display:inline-flex;gap:12px;margin-top:8px;color:var(--red)!important;font-size:10px;font-weight:800;text-decoration:none!important}
+.agenda-archive-section{margin-top:65px;padding-top:35px;border-top:1px solid var(--ink)}
+.agenda-archive-list{border-top:1px solid var(--line)}
+.agenda-archive-item{display:grid;grid-template-columns:135px minmax(0,1fr) 24px;align-items:center;gap:22px;padding:17px 0;border-bottom:1px solid var(--line)}
+.agenda-archive-item>time{color:var(--muted);font-size:10px}
+.agenda-archive-item>div>span{display:block;margin-bottom:5px;color:var(--red);font-size:8px;font-weight:800;letter-spacing:.9px;text-transform:uppercase}
+.agenda-archive-item h3{margin:0;font:500 19px/1.2 var(--serif)}
+.agenda-archive-item h3 a{color:var(--ink)!important;text-decoration:none!important}
+.agenda-archive-item h3 a:hover{color:var(--red)!important}
+.agenda-archive-arrow{color:var(--red)!important;font-size:16px;text-decoration:none!important;text-align:right}
+.agenda-discover-section{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8%;align-items:start;margin-top:90px;padding:42px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.agenda-discover-intro h2{max-width:420px;margin:13px 0;font:500 clamp(30px,3.8vw,43px)/1.06 var(--serif);letter-spacing:-.8px}
+.agenda-discover-intro p{max-width:400px;margin:0;color:var(--muted);font-size:12px;line-height:1.85}
+.agenda-territory-links{border-top:1px solid var(--line)}
+.agenda-territory-links>a{display:grid;grid-template-columns:30px minmax(75px,.45fr) minmax(0,1fr) 18px;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none!important;transition:padding .2s}
+.agenda-territory-links>a:hover{padding-left:6px}
+.agenda-territory-links>a>span{color:var(--red);font:500 14px var(--serif)}
+.agenda-territory-links strong{font:500 20px var(--serif);color:var(--ink)}
+.agenda-territory-links small{color:var(--muted);font-size:10px;line-height:1.5}
+.agenda-territory-links i{font-style:normal;color:var(--red);text-align:right}
+.agenda-listing-note{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8%;align-items:start;margin-top:52px;padding-top:27px;border-top:1px solid var(--line)}
+.agenda-listing-note h2{max-width:390px;margin:12px 0 0;font:500 28px/1.12 var(--serif)}
+.agenda-listing-note p{max-width:620px;margin:0;color:var(--muted);font-size:11px;line-height:1.9}
+@media(max-width:900px){
+ .gastronomic-listing{width:calc(100% - 56px)}
+ .agenda-event-list{grid-template-columns:1fr}
+ .agenda-discover-section,.agenda-listing-note{grid-template-columns:1fr;gap:25px}
+ .agenda-territory-links>a{grid-template-columns:30px minmax(80px,.4fr) minmax(0,1fr) 18px}
+}
+@media(max-width:620px){
+ .gastronomic-listing{width:calc(100% - 40px);padding-top:48px;padding-bottom:70px}
+ .agenda-listing-hero h1{font-size:clamp(43px,12vw,61px);letter-spacing:-2.4px}
+ .agenda-listing-intro{font-size:13px}
+ .agenda-listing-paths{display:grid;grid-template-columns:1fr;gap:0}
+ .agenda-listing-paths a{padding:13px 0}
+ .agenda-listing-count{flex-wrap:wrap}
+ .agenda-upcoming-section{padding-top:48px}
+ .agenda-section-heading{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:24px}
+ .agenda-section-heading h2{font-size:35px}
+ .agenda-month-heading h3{font-size:23px}
+ .agenda-event-card{grid-template-columns:58px minmax(0,1fr);gap:13px;padding:21px 0}
+ .agenda-event-date strong{font-size:43px}
+ .agenda-event-date span{font-size:8px}
+ .agenda-event-overline{align-items:flex-start;flex-direction:column;gap:3px}
+ .agenda-event-card h3{font-size:22px}
+ .agenda-event-bottom{gap:9px}
+ .agenda-event-more{margin-left:0;width:100%;margin-top:4px}
+ .agenda-archive-section{margin-top:48px}
+ .agenda-archive-item{grid-template-columns:1fr 22px;gap:7px 12px}
+ .agenda-archive-item>time{grid-column:1/-1}
+ .agenda-archive-item h3{font-size:18px}
+ .agenda-discover-section{margin-top:60px;padding:30px 0}
+ .agenda-territory-links>a{grid-template-columns:26px minmax(0,1fr) 18px;gap:9px}
+ .agenda-territory-links small{grid-column:2;grid-row:2}
+ .agenda-territory-links i{grid-column:3;grid-row:1}
+ .agenda-listing-note{margin-top:38px}
+}
