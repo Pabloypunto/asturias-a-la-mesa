@@ -75,6 +75,13 @@ export default async function JornadasGijonPage() {
     )
     .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio))
     .slice(0, 4);
+  const feriasLocalidad = todosLosEventos
+    .filter((evento) =>
+      normalizePlace(evento.concejo) === "gijon" &&
+      evento.tipo_evento === "feria" &&
+      evento.fecha_fin >= hoy
+    )
+    .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio));
   const seriesGijon = [
     {
       match: "oricios",
@@ -221,6 +228,25 @@ export default async function JornadasGijonPage() {
           </div>
         </section>
       )}
+
+      <section className="oviedo-agenda-section" aria-labelledby="mercados-gijon">
+        <span className="eyebrow">FERIAS Y MERCADOS</span>
+        <h2 id="mercados-gijon">Ferias agroalimentarias y mercados en Gijón</h2>
+        <p>Además de las jornadas de restaurantes, puedes consultar los mercados y encuentros con producto local que se celebran en el concejo.</p>
+        {feriasLocalidad.length > 0 ? (
+          <div className="oviedo-past-list">
+            {feriasLocalidad.map((evento) => (
+              <article key={evento.slug}>
+                <div><strong>{evento.nombre}</strong><span>{formatDate(evento.fecha_inicio, true)} — {formatDate(evento.fecha_fin, true)}</span></div>
+                <Link href={`/jornadas/${evento.slug}/`}>Ver mercado ↗</Link>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p>En este momento no hay ferias o mercados con fechas futuras confirmadas en Gijón. La agenda se actualizará cuando se publiquen nuevas convocatorias.</p>
+        )}
+        <Link className="text-link" href="/ferias-agroalimentarias/">Ver todas las ferias y mercados de Asturias ↗</Link>
+      </section>
 
       <section className="oviedo-agenda-section oviedo-tradition-section">
         <span className="eyebrow">CELEBRACIONES RECURRENTES</span>
