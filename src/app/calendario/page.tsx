@@ -70,7 +70,7 @@ export default async function CalendarioPage() {
 
       <div className="calendar-month-grid">
         {meses.map((mes, index) => {
-          return <Link className={`calendar-month-cell${index === monthDestacado ? " is-current" : ""}` href={monthHref(index, year)} key={mes}>
+          return <Link className={`calendar-month-cell${index === monthDestacado ? " is-current" : ""}`} href={monthHref(index, year)} key={mes}>
             <span className="calendar-month-number">{String(index + 1).padStart(2, "0")}</span>
             <strong>{mes}</strong>
             <span className="calendar-month-status">{conteos[index] ? `${conteos[index]} ${conteos[index] === 1 ? "evento" : "eventos"}` : "Consultar mes"}</span>
