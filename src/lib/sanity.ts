@@ -111,12 +111,22 @@ const establecimientoProjection = `
 
 export type EstablecimientoListado = Pick<Establecimiento, "nombre" | "slug" | "localidad" | "concejo" | "estado" | "descripcion" | "actualizado_en">;
 
+// Estos registros son fichas duplicadas; sus URL se conservan mediante
+// redirecciones permanentes hacia la ficha principal correspondiente.
+const slugsEstablecimientosDuplicados = new Set([
+  "restaurante-la-consistorial",
+  "rte-cafe-consistorial",
+  "vinoteca-planta-14",
+  "meson-la-llera",
+]);
+
 export async function getEstablecimientos(): Promise<EstablecimientoListado[]> {
-  return sanityClient.fetch(
+  const establecimientos = await sanityClient.fetch<EstablecimientoListado[]>(
     `*[_type == "establecimiento" && defined(slug.current)] | order(nombre asc) {
       nombre, "actualizado_en": _updatedAt, "slug": slug.current, localidad, concejo, estado, descripcion
     }`, {}, cacheOptions
   );
+  return establecimientos.filter((item) => !slugsEstablecimientosDuplicados.has(item.slug));
 }
 
 export async function getEstablecimientoBySlug(slug: string): Promise<Establecimiento | undefined> {
