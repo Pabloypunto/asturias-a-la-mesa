@@ -224,7 +224,6 @@ export default async function JornadasOviedoPage() {
             const proximaEdicion = ediciones
               .filter((evento) => evento.fecha_fin >= hoy)
               .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio))[0];
-            const siguienteAnio = Number(hoy.slice(0, 4)) + (hoy.slice(5) > serie.diaFinHabitual ? 1 : 0);
             const textoProxima = proximaEdicion
               ? `Próximas jornadas confirmadas: del ${formatDate(proximaEdicion.fecha_inicio, true)} al ${formatDate(proximaEdicion.fecha_fin, true)}.`
               : serie.match === "desarme"
