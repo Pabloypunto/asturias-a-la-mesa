@@ -81,7 +81,7 @@ export default async function JornadasOviedoPage() {
       titulo: "Jornadas Gastronómicas del Desarme",
       producto: "El menú tradicional del Desarme",
       descripcion: "La gran cita gastronómica de Oviedo gira en torno a los garbanzos con bacalao y espinacas, los callos al estilo local y el arroz con leche. El 19 de octubre es el día tradicional de esta celebración, declarada Fiesta de Interés Turístico Nacional.",
-      proxima: `Día tradicional: 19 de octubre de ${Number(hoy.slice(0, 4)) + (hoy.slice(5) > "10-19" ? 1 : 0)}. Fechas de las jornadas pendientes de confirmación.`,
+      proxima: `Día tradicional: 19 de octubre. La convocatoria y el programa de cada edición deben confirmarse.`,
       mes: 10,
       diaFinHabitual: "10-19"
     },
@@ -90,7 +90,7 @@ export default async function JornadasOviedoPage() {
       titulo: "Jornadas de los Callos al Estilo Oviedo",
       producto: "Callos al estilo Oviedo",
       descripcion: "Una celebración dedicada a una de las elaboraciones más reconocibles de la cocina ovetense. Los establecimientos participantes ofrecen distintas formas de disfrutar los callos, desde raciones y cazuelitas hasta menús.",
-      proxima: `Próxima edición prevista en marzo de ${Number(hoy.slice(0, 4)) + (hoy.slice(5) > "03-16" ? 1 : 0)}. Fechas pendientes de publicación.`,
+      proxima: `Suele celebrarse en marzo. La próxima convocatoria y sus fechas están pendientes de confirmación.`,
       mes: 3,
       diaFinHabitual: "03-16"
     },
@@ -99,7 +99,7 @@ export default async function JornadasOviedoPage() {
       titulo: "Jornadas Gastronómicas de las Fabes de la Manxoya",
       producto: "Fabes de la Manxoya",
       descripcion: "Estas jornadas ponen el foco en las Fabes de la Manxoya y en el producto agrícola del entorno rural de Oviedo. Su cuarta edición formó parte del calendario gastronómico del concejo en noviembre de 2026.",
-      proxima: `Próxima edición prevista en noviembre de ${Number(hoy.slice(0, 4)) + (hoy.slice(5) > "11-15" ? 1 : 0)}. Fechas pendientes de publicación.`,
+      proxima: `Cuenta con ediciones documentadas en noviembre. La próxima convocatoria y sus fechas están pendientes de confirmación.`,
       mes: 11,
       diaFinHabitual: "11-15"
     }
@@ -130,7 +130,7 @@ export default async function JornadasOviedoPage() {
       <header className="oviedo-agenda-hero">
         <span className="eyebrow">AGENDA GASTRONÓMICA · OVIEDO / UVIÉU</span>
         <h1>Jornadas gastronómicas en Oviedo</h1>
-        <p className="oviedo-agenda-lead">Una agenda para seguir las celebraciones gastronómicas de Oviedo, descubrir los platos que forman parte de su identidad y localizar las próximas citas en restaurantes y establecimientos de la ciudad.</p>
+        <p className="oviedo-agenda-lead">Una agenda para seguir las celebraciones gastronómicas de Oviedo, entender sus platos más ligados a la ciudad y elegir el mejor momento para descubrirlos: del menú del Desarme a las fiestas de primavera y la cultura sidrera.</p>
         <div className="oviedo-agenda-meta">
           <span>{proximas.length} {proximas.length === 1 ? "próxima cita confirmada" : "próximas citas confirmadas"}</span>
           <Link href="/calendario/">Consultar calendario de Asturias ↗</Link>
@@ -187,6 +187,30 @@ export default async function JornadasOviedoPage() {
         <Link className="text-link" href="/ferias-agroalimentarias/">Ver todas las ferias y mercados de Asturias ↗</Link>
       </section>
 
+      <section className="oviedo-agenda-section territory-editorial-section" aria-labelledby="oviedo-gastronomia-guia">
+        <span className="eyebrow">CLAVES DE LA GASTRONOMÍA OVETENSE</span>
+        <h2 id="oviedo-gastronomia-guia">Oviedo también se descubre siguiendo su calendario de mesa</h2>
+        <p>En la capital, algunas de las citas gastronómicas están ligadas a fiestas populares muy concretas. Otras permiten acercarse a recetas que forman parte de la cocina cotidiana de la ciudad. Estas son algunas pistas para elegir cuándo venir y qué buscar.</p>
+        <div className="territory-guide-grid">
+          <article>
+            <span>19 DE OCTUBRE · OTOÑO</span>
+            <h3>El menú del Desarme</h3>
+            <p>Es la celebración más reconocible del calendario ovetense. El menú reúne garbanzos con bacalao y espinacas, callos y arroz con leche. No es solo una jornada de restaurantes: es una tradición compartida que se celebra cada 19 de octubre y que cuenta con reconocimiento turístico nacional.</p>
+          </article>
+          <article>
+            <span>MAYO · FIESTAS DE PRIMAVERA</span>
+            <h3>Ascensión y Martes de Campo</h3>
+            <p>La Ascensión acerca el campo a la ciudad con feria ganadera y mercado agroalimentario; su menú tradicional incluye menestra, carne gobernada y tarta de queso y cerezas. En el Martes de Campo, el protagonismo pasa al bollu preñau y a la comida al aire libre. Son dos momentos distintos para conocer la relación de Oviedo con su entorno rural.</p>
+          </article>
+          <article>
+            <span>COMIENZOS DE JUNIO · SIDRA</span>
+            <h3>La Preba y la calle Gascona</h3>
+            <p>La Preba de la Sidra reúne en Gascona a quienes quieren probar la sidra de la nueva temporada. Es una buena ocasión para acercarse a la cultura sidrera y completar el paseo por las sidrerías de la ciudad, más allá de las jornadas gastronómicas con fechas cerradas.</p>
+          </article>
+        </div>
+        <p className="territory-guide-note">Consejo para organizar la visita: si buscas una celebración con fecha fija, el Desarme se conmemora el 19 de octubre. Para las fiestas de primavera y la Preba, consulta el programa anual antes de desplazarte.</p>
+      </section>
+
       <section className="oviedo-agenda-section oviedo-tradition-section">
         <span className="eyebrow">CELEBRACIONES RECURRENTES</span>
         <h2>Jornadas gastronómicas que vuelven cada año a Oviedo</h2>
@@ -200,12 +224,11 @@ export default async function JornadasOviedoPage() {
             const proximaEdicion = ediciones
               .filter((evento) => evento.fecha_fin >= hoy)
               .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio))[0];
-            const siguienteAnio = Number(hoy.slice(0, 4)) + (hoy.slice(5) > serie.diaFinHabitual ? 1 : 0);
             const textoProxima = proximaEdicion
               ? `Próximas jornadas confirmadas: del ${formatDate(proximaEdicion.fecha_inicio, true)} al ${formatDate(proximaEdicion.fecha_fin, true)}.`
               : serie.match === "desarme"
-                ? `Día tradicional: 19 de octubre de ${siguienteAnio}. Las fechas de las jornadas están pendientes de confirmación.`
-                : `Próxima edición prevista en ${serie.match === "callos" ? "marzo" : "noviembre"} de ${siguienteAnio}. Fechas pendientes de publicación.`;
+                ? `Día tradicional: 19 de octubre. Las fechas y el programa de la próxima edición están pendientes de confirmación.`
+                : `Periodo de referencia: ${serie.match === "callos" ? "marzo" : "noviembre"}. La próxima convocatoria está pendiente de confirmación.`;
             return (
               <article className="oviedo-series-card" key={serie.match}>
                 <span className="eyebrow">{serie.producto}</span>
