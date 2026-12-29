@@ -166,7 +166,7 @@ export default async function JornadasGijonPage() {
       <header className="oviedo-agenda-hero">
         <span className="eyebrow">AGENDA GASTRONÓMICA · GIJÓN / XIXÓN</span>
         <h1>Jornadas gastronómicas en Gijón</h1>
-        <p className="oviedo-agenda-lead">Una agenda para descubrir las celebraciones gastronómicas de Gijón, desde los oricios y los callos hasta los pinchos, los productos del mar y la cultura sidrera. Consulta las próximas convocatorias y repasa las ediciones anteriores.</p>
+        <p className="oviedo-agenda-lead">Una guía de las jornadas gastronómicas de Gijón/Xixón y de los sabores que las explican: producto del Cantábrico, sidra, pinchos y una tradición confitera propia. Consulta las convocatorias confirmadas y descubre qué probar en cada visita.</p>
         <div className="oviedo-agenda-meta">
           <span>{proximas.length} {proximas.length === 1 ? "próxima cita confirmada" : "próximas citas confirmadas"}</span>
           <Link href="/calendario/">Consultar calendario de Asturias ↗</Link>
@@ -248,6 +248,30 @@ export default async function JornadasGijonPage() {
         <Link className="text-link" href="/ferias-agroalimentarias/">Ver todas las ferias y mercados de Asturias ↗</Link>
       </section>
 
+      <section className="oviedo-agenda-section territory-editorial-section" aria-labelledby="gijon-gastronomia-guia">
+        <span className="eyebrow">SABORES QUE DEFINEN XIXÓN</span>
+        <h2 id="gijon-gastronomia-guia">Mar, sidra y tradición dulce: tres formas de conocer Gijón</h2>
+        <p>La agenda de Gijón no se entiende solo por el nombre de sus jornadas. La ciudad combina cocina marinera, cultura sidrera y una tradición confitera muy reconocible. Esta guía ayuda a identificar qué hay detrás de cada tipo de convocatoria.</p>
+        <div className="territory-guide-grid">
+          <article>
+            <span>COCINA MARINERA</span>
+            <h3>Del pescado de costa a los oricios</h3>
+            <p>En las cartas gijonesas conviven pescados y mariscos del Cantábrico: bocartes, parrochas, calamares, pulpo de pedreru, llámpares, chopa y oricios. Cuando una jornada se centra en el producto del mar, fíjate en si propone tapas, raciones o menús: son formatos distintos para probar varias elaboraciones o sentarse a una comida completa.</p>
+          </article>
+          <article>
+            <span>CULTURA SIDRERA</span>
+            <h3>La sidra también forma parte del menú</h3>
+            <p>Gijón mantiene una relación estrecha con las sidrerías y con citas como Gijón de Sidra. La sidra natural acompaña platos como tortos, quesos, chorizo a la sidra y pescados; la cultura sidrera asturiana fue reconocida por la UNESCO como patrimonio cultural inmaterial en 2024.</p>
+          </article>
+          <article>
+            <span>REPOSTERÍA LOCAL</span>
+            <h3>Guarda sitio para el postre</h3>
+            <p>La identidad gastronómica gijonesa también se expresa en sus confiterías. La tarta gijonesa, la charlota y las princesitas son especialidades locales que permiten completar una ruta gastronómica sin limitarla a las jornadas de restaurantes.</p>
+          </article>
+        </div>
+        <p className="territory-guide-note">Una forma sencilla de organizar el recorrido: elige primero una jornada o un producto protagonista, comprueba el formato de la propuesta y reserva tiempo para conocer una sidrería o una confitería de la ciudad.</p>
+      </section>
+
       <section className="oviedo-agenda-section oviedo-tradition-section">
         <span className="eyebrow">CELEBRACIONES RECURRENTES</span>
         <h2>Jornadas gastronómicas que vuelven a Gijón</h2>
@@ -264,7 +288,7 @@ export default async function JornadasGijonPage() {
             const siguienteAnio = Number(hoy.slice(0, 4)) + (hoy.slice(5) > serie.diaFinHabitual ? 1 : 0);
             const textoProxima = proximaEdicion
               ? `Próximas jornadas confirmadas: del ${formatDate(proximaEdicion.fecha_inicio, true)} al ${formatDate(proximaEdicion.fecha_fin, true)}.`
-              : `Próxima edición prevista en ${serie.mes} de ${siguienteAnio}. Fechas pendientes de publicación.`;
+              : `Periodo habitual orientativo: ${serie.mes}. La próxima convocatoria y sus fechas están pendientes de confirmación.`;
             return (
               <article className="oviedo-series-card" key={serie.match}>
                 <span className="eyebrow">{serie.producto}</span>
