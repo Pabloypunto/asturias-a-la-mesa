@@ -173,12 +173,12 @@ export default async function JornadasMieresPage() {
           <article>
             <span>TURÓN · FINAL DE OTOÑO</span>
             <h3>Qué hace singular al pote minero</h3>
-            <p>Las Jornadas del Pote de Turón coinciden tradicionalmente con Santa Bárbara, patrona de los mineros. El pote del valle tiene una identidad reconocible: un caldo más ligero y con fabes deshechas que ayudan a darle cuerpo. La celebración está declarada Fiesta de Interés Turístico del Principado de Asturias.</p>
+            <p>Las Jornadas del Pote de Turón coinciden tradicionalmente con Santa Bárbara, patrona de los mineros. El pote del valle tiene una identidad reconocible: es más caldoso, lleva algo más de grasa y las fabes deshechas ayudan a espesar el caldo. La celebración está declarada Fiesta de Interés Turístico del Principado de Asturias.</p>
           </article>
           <article>
             <span>MIERES · COCINA DE CUCHARA</span>
             <h3>Callos y cazuelinas</h3>
-            <p>«De Callos por Mieres» pone el foco en una receta de cocina lenta y de tradición hostelera. Las jornadas de la Cazuelina, por su parte, permiten descubrir distintas elaboraciones servidas en este recipiente. Son propuestas diferentes: una gira alrededor de un plato concreto y la otra invita a comparar recetas de varios establecimientos.</p>
+            <p>«De Callos por Mieres» pone el foco en una receta de cocina tradicional muy ligada a la hostelería del concejo. Las jornadas de la Cazuelina, por su parte, permiten descubrir distintas elaboraciones servidas en este recipiente. Son propuestas diferentes: una gira alrededor de un plato concreto y la otra invita a comparar recetas de varios establecimientos.</p>
           </article>
           <article>
             <span>MIERES · RECORRIDO DE BARES</span>
