@@ -920,3 +920,22 @@ img{display:block;max-width:100%}
     display: block;
   }
 }
+
+
+/* Guías editoriales propias de las agendas territoriales */
+.territory-editorial-section{padding:36px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.territory-editorial-section>p{max-width:820px}
+.territory-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:30px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.territory-guide-grid article{padding:22px 22px 24px 0}
+.territory-guide-grid article+article{border-left:1px solid var(--line);padding-left:22px}
+.territory-guide-grid article>span{display:block;font-size:9px;line-height:1.5;font-weight:800;letter-spacing:1px;color:var(--red);margin-bottom:13px}
+.territory-guide-grid h3{font:500 23px/1.16 var(--serif);letter-spacing:-.25px;margin:0 0 12px}
+.territory-guide-grid p{font-size:12px;line-height:1.85;color:var(--muted);margin:0}
+.territory-editorial-section .territory-guide-note{max-width:850px;margin:18px 0 0;padding-left:16px;border-left:2px solid var(--red);font-size:12px;line-height:1.8;color:var(--ink)}
+@media(max-width:760px){
+ .territory-editorial-section{padding:28px 0}
+ .territory-guide-grid{grid-template-columns:1fr;margin:22px 0 18px}
+ .territory-guide-grid article{padding:19px 0}
+ .territory-guide-grid article+article{border-left:0;border-top:1px solid var(--line);padding-left:0}
+ .territory-guide-grid h3{font-size:22px}
+}
