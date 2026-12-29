@@ -105,7 +105,7 @@ export default async function JornadasLlanesPage() {
       <header className="oviedo-agenda-hero">
         <span className="eyebrow">AGENDA GASTRONÓMICA · LLANES / ORIENTE DE ASTURIAS</span>
         <h1>Jornadas gastronómicas en Llanes</h1>
-        <p className="oviedo-agenda-lead">Una agenda para descubrir las jornadas gastronómicas del concejo de Llanes, desde la fabada, las fabes y las verdinas hasta los pescados del Cantábrico, el pote, los tortos y el cachopo. Consulta las próximas convocatorias y repasa las ediciones anteriores.</p>
+        <p className="oviedo-agenda-lead">Una agenda para descubrir la cocina de Llanes desde sus dos despensas: el Cantábrico y el interior del concejo. Pescados, mariscos, verdinas, maíz y quesos locales ayudan a entender las jornadas y a organizar una visita con más criterio.</p>
         <div className="oviedo-agenda-meta">
           <span>{proximas.length} {proximas.length === 1 ? "próxima cita confirmada" : "próximas citas confirmadas"}</span>
           <Link href="/calendario/">Consultar calendario de Asturias ↗</Link>
@@ -160,6 +160,30 @@ export default async function JornadasLlanesPage() {
           <p>En este momento no hay ferias o mercados con fechas futuras confirmadas en Llanes. La agenda se actualizará cuando se publiquen nuevas convocatorias.</p>
         )}
         <Link className="text-link" href="/ferias-agroalimentarias/">Ver todas las ferias y mercados de Asturias ↗</Link>
+      </section>
+
+      <section className="oviedo-agenda-section territory-editorial-section" aria-labelledby="llanes-gastronomia-guia">
+        <span className="eyebrow">DEL CANTÁBRICO A LA SIERRA DEL CUERA</span>
+        <h2 id="llanes-gastronomia-guia">Llanes sabe a mar, a maíz y a producto de proximidad</h2>
+        <p>La cocina llanisca reúne productos de la costa y del interior del concejo. Esa combinación explica que su calendario gastronómico alterne jornadas de pescado y marisco con otras dedicadas a las legumbres, la harina de maíz y las recetas tradicionales.</p>
+        <div className="territory-guide-grid">
+          <article>
+            <span>LA COSTA · PESCADO Y MARISCO</span>
+            <h3>Qué buscar en una jornada marinera</h3>
+            <p>Pixín, merluza, xáragu, bonito, bocartes y mariscos del Cantábrico forman parte de la despensa local. Si el establecimiento identifica el producto como «Pescado de Rula», el distintivo señala pescado o marisco procedente de la pesca artesanal de bajura de la costa asturiana.</p>
+          </article>
+          <article>
+            <span>EL INTERIOR · FABES Y MAÍZ</span>
+            <h3>Verdinas, tortos y pantruque</h3>
+            <p>Las verdinas tienen una vinculación especial con el valle de Ardisana y suelen prepararse con pescado, marisco o caza. Los tortos y la borona preñada muestran la importancia histórica del maíz; además, la fabada llanisca puede incorporar pantruque, una elaboración de harina de maíz.</p>
+          </article>
+          <article>
+            <span>QUESOS Y REPOSTERÍA</span>
+            <h3>Un final muy local</h3>
+            <p>El concejo cuenta con quesos de perfiles distintos, como el fresco de Porrúa, el queso de Vidiago y el ahumado de Pría. Para terminar, merece la pena buscar las especialidades de las confiterías llaniscas, entre ellas los conocidos Cubos de Chocolate inspirados en los Cubos de la Memoria.</p>
+          </article>
+        </div>
+        <p className="territory-guide-note">Para aprovechar una jornada, comprueba si los restaurantes participantes están en la villa o en pueblos del concejo como Barro, Cué, San Roque del Acebal o Vidiago. Así podrás organizar mejor los desplazamientos y no confundir una cita del concejo con una actividad concentrada en el centro de Llanes.</p>
       </section>
 
       <section className="oviedo-agenda-section oviedo-tradition-section">
