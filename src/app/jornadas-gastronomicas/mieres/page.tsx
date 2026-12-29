@@ -127,7 +127,7 @@ export default async function JornadasMieresPage() {
       <header className="oviedo-agenda-hero">
         <span className="eyebrow">AGENDA GASTRONÓMICA · MIERES / MIERES DEL CAMÍN</span>
         <h1>Jornadas gastronómicas en Mieres</h1>
-        <p className="oviedo-agenda-lead">Una agenda para descubrir las celebraciones gastronómicas del concejo de Mieres, desde el pote minero de Turón y los callos hasta las cazuelinas y los pinchos. Consulta las próximas convocatorias y repasa las ediciones anteriores.</p>
+        <p className="oviedo-agenda-lead">Una agenda para recorrer la gastronomía de Mieres y sus valles: del pote minero de Turón a los callos, las cazuelinas y los pinchos. Aquí encontrarás las próximas convocatorias y las claves para entender qué hace singular a cada celebración.</p>
         <div className="oviedo-agenda-meta">
           <span>{proximas.length} {proximas.length === 1 ? "próxima cita confirmada" : "próximas citas confirmadas"}</span>
           <Link href="/calendario/">Consultar calendario de Asturias ↗</Link>
@@ -165,6 +165,30 @@ export default async function JornadasMieresPage() {
         )}
       </section>
 
+      <section className="oviedo-agenda-section territory-editorial-section" aria-labelledby="mieres-gastronomia-guia">
+        <span className="eyebrow">COCINA Y MEMORIA DEL TERRITORIO</span>
+        <h2 id="mieres-gastronomia-guia">En Mieres, la gastronomía también cuenta la historia de sus valles</h2>
+        <p>Las jornadas del concejo tienen personalidad propia porque no se concentran en una sola localidad ni en un único formato. El pote de Turón conecta la cocina con la memoria minera; las citas del centro de Mieres invitan a recorrer bares, sidrerías y restaurantes.</p>
+        <div className="territory-guide-grid">
+          <article>
+            <span>TURÓN · FINAL DE OTOÑO</span>
+            <h3>Qué hace singular al pote minero</h3>
+            <p>Las Jornadas del Pote de Turón coinciden tradicionalmente con Santa Bárbara, patrona de los mineros. El pote del valle tiene una identidad reconocible: un caldo más ligero y con fabes deshechas que ayudan a darle cuerpo. La celebración está declarada Fiesta de Interés Turístico del Principado de Asturias.</p>
+          </article>
+          <article>
+            <span>MIERES · COCINA DE CUCHARA</span>
+            <h3>Callos y cazuelinas</h3>
+            <p>«De Callos por Mieres» pone el foco en una receta de cocina lenta y de tradición hostelera. Las jornadas de la Cazuelina, por su parte, permiten descubrir distintas elaboraciones servidas en este recipiente. Son propuestas diferentes: una gira alrededor de un plato concreto y la otra invita a comparar recetas de varios establecimientos.</p>
+          </article>
+          <article>
+            <span>MIERES · RECORRIDO DE BARES</span>
+            <h3>La cocina en formato pequeño</h3>
+            <p>Mieres de Pinchu propone otro ritmo: recorrer varios locales y probar creaciones individuales. Es una opción práctica para quien quiere conocer distintos establecimientos en una misma salida, sin plantear la visita como una comida de menú.</p>
+          </article>
+        </div>
+        <p className="territory-guide-note">Si vienes por las Jornadas del Pote, la visita puede completarse con el patrimonio industrial del valle de Turón, incluido el Pozu Santa Bárbara. Comprueba previamente los horarios y condiciones de visita de los equipamientos.</p>
+      </section>
+
       <section className="oviedo-agenda-section oviedo-tradition-section">
         <span className="eyebrow">CELEBRACIONES RECURRENTES</span>
         <h2>Jornadas gastronómicas que vuelven cada año a Mieres</h2>
@@ -181,7 +205,7 @@ export default async function JornadasMieresPage() {
             const siguienteAnio = Number(hoy.slice(0, 4)) + (hoy.slice(5) > serie.diaFinHabitual ? 1 : 0);
             const textoProxima = proximaEdicion
               ? `Próximas jornadas confirmadas: del ${formatDate(proximaEdicion.fecha_inicio, true)} al ${formatDate(proximaEdicion.fecha_fin, true)}.`
-              : `Próxima edición prevista en ${serie.mes} de ${siguienteAnio}. Fechas pendientes de publicación.`;
+              : `Periodo habitual orientativo: ${serie.mes}. La próxima convocatoria y sus fechas están pendientes de confirmación.`;
             return (
               <article className="oviedo-series-card" key={serie.match}>
                 <span className="eyebrow">{serie.producto}</span>
