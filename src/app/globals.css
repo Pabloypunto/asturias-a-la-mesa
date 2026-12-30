@@ -941,16 +941,13 @@ img{display:block;max-width:100%}
 }
 
 
-/* Conexión editorial con Asturias en Pareja: bloque independiente de la agenda */
-.couple-discovery-section{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(0,1.45fr);gap:8%;align-items:start;padding-top:48px;padding-bottom:58px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.couple-discovery-index{padding-top:7px;color:var(--red);font:800 9px/1.8 var(--sans);letter-spacing:1.6px}
-.couple-discovery-copy{max-width:790px}
-.couple-discovery-copy h2{max-width:700px;margin:12px 0 17px;font:500 clamp(31px,4vw,47px)/1.08 var(--serif);letter-spacing:-1.1px}
-.couple-discovery-copy>p{max-width:690px;margin:0;color:var(--muted);font-size:13px;line-height:1.9}
-.couple-discovery-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:30px;padding-top:19px;border-top:1px solid var(--line)}
-.couple-discovery-footer>span{display:flex;flex-direction:column;gap:5px}
-.couple-discovery-footer strong{font:500 22px/1.1 var(--serif)}
-.couple-discovery-footer small{color:var(--muted);font-size:9px;letter-spacing:.35px}
-.couple-discovery-footer>a{display:inline-flex;align-items:center;gap:14px;flex:none;padding:12px 15px;border:1px solid var(--red);color:var(--red);font-size:9px;font-weight:800;letter-spacing:.65px;text-transform:uppercase;transition:background .2s,color .2s}
-.couple-discovery-footer>a:hover{background:var(--red);color:white}
-@media(max-width:760px){.couple-discovery-section{grid-template-columns:1fr;gap:16px;padding-top:35px;padding-bottom:42px}.couple-discovery-footer{align-items:flex-start;flex-direction:column;gap:18px}.couple-discovery-footer>a{max-width:100%}}
+/* Conexión editorial con Asturias en Pareja: composición alineada con la agenda territorial */
+.couple-discovery-section{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7%;align-items:start;padding:62px 0 70px;border-top:1px solid var(--ink);margin-top:62px}
+.couple-discovery-heading h2{font:500 clamp(30px,3.8vw,43px)/1.08 var(--serif);letter-spacing:-.8px;margin:12px 0 16px}
+.couple-discovery-heading p{font-size:13px;line-height:1.85;color:var(--muted);max-width:440px;margin:0}
+.couple-discovery-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.couple-discovery-card strong{font:500 clamp(23px,2.4vw,30px)/1.15 var(--serif);color:var(--ink)}
+.couple-discovery-card>span{font-size:12px;line-height:1.8;color:var(--muted)}
+.couple-discovery-card>a{display:flex;gap:14px;align-items:center;margin-top:3px;padding-bottom:7px;border-bottom:1px solid var(--red);font:800 10px var(--sans);letter-spacing:.7px;text-transform:uppercase;color:var(--red);transition:padding .2s}
+.couple-discovery-card>a:hover{padding-left:8px}
+@media(max-width:760px){.couple-discovery-section{grid-template-columns:1fr;gap:24px;padding:48px 0 54px;margin-top:48px}}

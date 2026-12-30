@@ -188,15 +188,15 @@ export default async function HomePage() {
       </section>
 
       <section className="couple-discovery-section section" aria-labelledby="couple-discovery-title">
-        <div className="couple-discovery-index" aria-hidden="true">OTRA FORMA<br />DE DESCUBRIR<br />ASTURIAS</div>
-        <div className="couple-discovery-copy">
-          <span className="eyebrow">MÁS ALLÁ DE LA MESA</span>
+        <div className="couple-discovery-heading">
+          <span className="eyebrow">OTRA FORMA DE DESCUBRIR ASTURIAS</span>
           <h2 id="couple-discovery-title">Una buena mesa también puede ser el comienzo de un viaje.</h2>
           <p>Hay lugares a los que merece la pena ir por su gastronomía, pero también quedarse para descubrir todo lo que los rodea. Si estáis pensando en una escapada, podéis encontrar rutas, alojamientos y experiencias para recorrer Asturias a vuestro ritmo.</p>
-          <div className="couple-discovery-footer">
-            <span><strong>Asturias en Pareja</strong><small>Rutas · Escapadas · Alojamientos · Experiencias</small></span>
-            <a href="https://asturias-en-pareja.netlify.app/" target="_blank" rel="noopener noreferrer">Descubrir Asturias en pareja <span aria-hidden="true">↗</span></a>
-          </div>
+        </div>
+        <div className="couple-discovery-card">
+          <strong>Asturias en Pareja</strong>
+          <span>Rutas · Escapadas · Alojamientos · Experiencias</span>
+          <a href="https://asturias-en-pareja.netlify.app/" target="_blank" rel="noopener noreferrer">Descubrir Asturias en pareja <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </>
