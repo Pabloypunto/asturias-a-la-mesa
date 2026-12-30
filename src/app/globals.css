@@ -939,3 +939,18 @@ img{display:block;max-width:100%}
  .territory-guide-grid article+article{border-left:0;border-top:1px solid var(--line);padding-left:0}
  .territory-guide-grid h3{font-size:22px}
 }
+
+
+/* Conexión editorial con Asturias en Pareja: bloque independiente de la agenda */
+.couple-discovery-section{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(0,1.45fr);gap:8%;align-items:start;padding-top:48px;padding-bottom:58px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.couple-discovery-index{padding-top:7px;color:var(--red);font:800 9px/1.8 var(--sans);letter-spacing:1.6px}
+.couple-discovery-copy{max-width:790px}
+.couple-discovery-copy h2{max-width:700px;margin:12px 0 17px;font:500 clamp(31px,4vw,47px)/1.08 var(--serif);letter-spacing:-1.1px}
+.couple-discovery-copy>p{max-width:690px;margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+.couple-discovery-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:30px;padding-top:19px;border-top:1px solid var(--line)}
+.couple-discovery-footer>span{display:flex;flex-direction:column;gap:5px}
+.couple-discovery-footer strong{font:500 22px/1.1 var(--serif)}
+.couple-discovery-footer small{color:var(--muted);font-size:9px;letter-spacing:.35px}
+.couple-discovery-footer>a{display:inline-flex;align-items:center;gap:14px;flex:none;padding:12px 15px;border:1px solid var(--red);color:var(--red);font-size:9px;font-weight:800;letter-spacing:.65px;text-transform:uppercase;transition:background .2s,color .2s}
+.couple-discovery-footer>a:hover{background:var(--red);color:white}
+@media(max-width:760px){.couple-discovery-section{grid-template-columns:1fr;gap:16px;padding-top:35px;padding-bottom:42px}.couple-discovery-footer{align-items:flex-start;flex-direction:column;gap:18px}.couple-discovery-footer>a{max-width:100%}}
