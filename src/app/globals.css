@@ -951,3 +951,9 @@ img{display:block;max-width:100%}
 .couple-discovery-card>a{display:flex;gap:14px;align-items:center;margin-top:3px;padding-bottom:7px;border-bottom:1px solid var(--red);font:800 10px var(--sans);letter-spacing:.7px;text-transform:uppercase;color:var(--red);transition:padding .2s}
 .couple-discovery-card>a:hover{padding-left:8px}
 @media(max-width:760px){.couple-discovery-section{grid-template-columns:1fr;gap:24px;padding:48px 0 54px;margin-top:48px}}
+
+
+/* Información práctica de las fichas de jornadas */
+.detail-directions-link{display:block;width:max-content;max-width:100%;margin-top:7px;color:#a8b69b;font-size:10px;font-weight:800;text-decoration:underline;text-decoration-color:rgba(168,182,155,.55);text-underline-offset:3px}
+.detail-facts dd a:not(.detail-directions-link){color:#f1eee5;text-decoration:underline;text-decoration-color:rgba(241,238,229,.45);text-underline-offset:3px}
+.detail-facts dd a:hover{color:#a8b69b}
