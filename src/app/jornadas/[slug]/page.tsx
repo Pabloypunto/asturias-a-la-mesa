@@ -142,7 +142,6 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
       <div className="detail-article">
         {descripcionAmpliada && <section className="detail-story">
           <span className="eyebrow">EL CONTEXTO DE LA CITA</span>
-          <h2>{evento.producto_protagonista ? `Una celebración dedicada a ${evento.producto_protagonista.toLowerCase()}.` : "Qué hace especial esta celebración."}</h2>
           <p>{descripcionAmpliada}</p>
         </section>}
         {(evento.menu || evento.producto_protagonista) && <section className="detail-food-note">
@@ -174,7 +173,7 @@ export default async function JornadaPage({ params }: { params: Promise<{ slug: 
             {evento.precio && <div><dt>Precio</dt><dd>{evento.precio}</dd></div>}
             {evento.direccion && <div><dt>Dirección</dt><dd>{evento.direccion}{mapsUrl && <a className="detail-directions-link" href={mapsUrl} target="_blank" rel="noopener noreferrer">Ver cómo llegar ↗</a>}</dd></div>}
             {evento.horario && <div><dt>Horario</dt><dd>{evento.horario}</dd></div>}
-            {evento.telefono && <div><dt>Teléfono</dt><dd><a href={`tel:${evento.telefono.replace(/[^\d+]/g, "")}`}>{evento.telefono}</a></dd></div>}
+            {evento.telefono && <div><dt>Teléfono</dt><dd>{evento.telefono.replace(/[^\d+]/g, "") ? <a href={`tel:${evento.telefono.replace(/[^\d+]/g, "")}`}>{evento.telefono}</a> : evento.telefono}</dd></div>}
           </dl>
           <p className="detail-advice">{esFeria ? "Antes de desplazarte, comprueba los horarios y la programación en la fuente oficial." : "Antes de acudir, confirma horarios, disponibilidad y condiciones de reserva con la organización o los establecimientos."}</p>
           {evento.reservas_url && <a className="detail-reserve-link" href={evento.reservas_url} target="_blank" rel="noreferrer">Información y reservas ↗</a>}
